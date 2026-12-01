@@ -1,0 +1,1030 @@
+{
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T00:52:01.319Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-01T00:52:01.319Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 230,
+    "deduped": 230,
+    "published": 39
+  },
+  "mode": "article",
+  "headline": "CISA confirms exploitation of Rejetto HFS and TYPO3, as an AI-driven credential campaign hits 400 organizations",
+  "standfirst": "Two KEV additions, a 9.8 WordPress plugin flaw under active attack, a 9.1 TLS client bug in Erlang/OTP and a credential-less RabbitMQ takeover path make this a day for asset inventories rather than headlines — four primary CVEs across the eight selected stories, with the loudest item still the least documented.",
+  "bodyMarkdown": "## Actively exploited\n\nAn automated, AI-powered credential theft campaign dubbed React2Keys has taken more than 50,000 credentials from 19,000 hosts across 400 organizations [[s25]]. That ratio of hosts to victims implies broad, shallow spraying rather than deep targeting — but the supplied excerpt does not name the initial-access vector, so any specific entry-point claim should be treated as unconfirmed until the full report is available. Analysis: what the volume does support is that credential harvesting no longer needs per-target operator effort; defenders should assume reuse of anything that touched an exposed host.\n\nCISA added two vulnerabilities to its KEV catalog on evidence of active exploitation [[s28]]. CVE-2026-61500 is the sharper of the pair: a critical 9.3 (CVSS 4.0) weakness in Rejetto HTTP File Server 3.0.0 through 3.2.0, which derives its session-cookie signing key from Math.random() and leaks outputs of the same generator to unauthenticated clients at login — enough to recover the key and forge an administrator session, then reach code execution through server_code configuration. The second, CVE-2026-125160, is a medium-severity 6.3 information-disclosure bug in TYPO3 CMS (CWE-209): a failed upload exposes the storage path and the unguessable per-session folder, letting an attacker derive public URLs of uploaded files and, where executable file types are permitted and the recommended CSP is absent, reach cross-site scripting. Both are marked known exploited; ransomware use is listed as unknown for both. CISA's federal remediation deadlines differ for the two, and neither date is a universal patch cut-off.\n\nSeparately, attackers are actively exploiting CVE-2026-125812, a 9.8 path-traversal flaw in the WP Rocket plugin that allows arbitrary PHP execution on WordPress sites running versions before 3.24.2 [[s17]]. Unauthenticated remote exploitation of a plugin this widely deployed is the practical concern; the CVE is not in KEV, so catalog absence is not evidence that exploitation is contained.\n\nThe Cacti SQL injection being tracked as \"4HTTP2SHELL\" is also now exploited in real attacks, with unauthenticated users able to execute commands on the monitoring server [[s12]]. No CVE identifier was supplied for it, which complicates matching against scanner output.\n\n## Breaches\n\nThe SAT and AP administrator's systems used for account creation and financial aid application submission were breached, with password resets initiated in some cases and \"sophisticated AI tools\" cited in the account [[s13]]. The supplied details stop short of describing the intrusion mechanism, so the AI framing should be read as the victim's characterization, not an established technique.\n\nA breach at a DNS provider and registrar exposed the AWS keys customers had stored with it, along with contact data and password hashes from its mail service; the company found an unauthorized login to its own AWS account the same morning customers reported unauthorized use of their stored keys [[s18]]. Analysis: credentials held by a third party on a customer's behalf turn one provider compromise into many downstream cloud incidents, and the reported key misuse suggests that cascade has already begun.\n\n## Vulnerabilities\n\nA critical 9.1 (CVSS 4.0) flaw in the Erlang/OTP TLS client, CVE-2026-124286, lets an on-path attacker impersonate any server to a TLS 1.2 or DTLS client [[s38]]. When a server sends no Certificate message and an unsigned ServerKeyExchange, the handshake code treats the signature algorithm as anonymous, verification returns true, and certificate path validation, verify_fun and the hostname check never run — while connect returns success under verify_peer. TLS 1.3 clients are unaffected. OTP releases from 17.0 before 27.3.4.14, 28.5.0.9 and 29.0.3 are affected, corresponding to ssl before 11.2.12.10, 11.6.0.8 and 11.7.3. It is not in KEV, and exploitation would require an attacker already positioned on the network path.\n\nRabbitMQ deployments using the management plugin's OAuth2 login can be taken over by anyone who can reach the management port, which is enough to mint privileged access tokens without credentials, tracked as GHSA-cfvg-5q96-8mhm [[s26]]. Fixed releases 4.4.1 and 4.3.8 have been available since November 16; no CVE ID was supplied. Exposure of management interfaces remains the deciding factor.",
+  "selected": [
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+      "publishedAt": "2026-11-30T12:39:54.000Z",
+      "excerpt": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations"
+      ],
+      "cves": [],
+      "id": "s25",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "An automated, AI-driven campaign weaponized the critical React2Shell Next.js flaw to pull 50,000+ credentials from 400 organizations, showing credential theft now scales at machine speed."
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "excerpt": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-61500 Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability CVE-2026-125160 TYPO3 CMS Information Disclosure Vulnerability These types of vulnerabilities are a frequent attack vector for malicious…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-125160",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "TYPO3",
+            "product": "TYPO3 CMS",
+            "vulnerabilityName": "TYPO3 CMS Information Disclosure Vulnerability",
+            "dateAdded": "2026-11-30",
+            "shortDescription": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-14",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+            "cwes": [
+              "CWE-209"
+            ]
+          },
+          "nvd": {
+            "description": "Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form.\n\nIf a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.",
+            "cvss": {
+              "version": "4.0",
+              "score": 6.3,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-209"
+            ],
+            "published": "2026-11-17T11:17:25.030",
+            "lastModified": "2026-11-30T21:17:17.607",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://github.com/TYPO3/typo3/commit/9a6ee621672ab2b5cdf49dd9f32ff83dc69b941e",
+                "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/TYPO3/typo3/commit/a85657b507e3f4c6fb62a94c1a41ad13441af655",
+                "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/TYPO3/typo3/commit/aecfd9afaffdb9c924df7b62ef39aacd26a34c3c",
+                "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                "tags": []
+              },
+              {
+                "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
+                "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                "tags": []
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125160",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.11.30",
+              "dateReleased": "2026-11-30T19:44:39.2733Z",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125812%2CCVE-2026-125160%2CCVE-2026-61500%2CCVE-2026-124286",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-61500",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Rejetto",
+            "product": "HTTP File Server (HFS)",
+            "vulnerabilityName": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+            "dateAdded": "2026-11-30",
+            "shortDescription": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-03",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "This vulnerability affects an open-source component, third-party library, protocol, or proprietary implementation that could be used by different products. For more information, please see: https://github.com/rejetto/hfs/releases/tag/v3.2.1 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+            "cwes": [
+              "CWE-338"
+            ]
+          },
+          "nvd": {
+            "description": "Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "disclosure@vulncheck.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-338"
+            ],
+            "published": "2026-07-13T18:16:29.903",
+            "lastModified": "2026-11-30T21:17:31.697",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              },
+              {
+                "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": []
+              },
+              {
+                "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.11.30",
+              "dateReleased": "2026-11-30T19:44:39.2733Z",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125812%2CCVE-2026-125160%2CCVE-2026-61500%2CCVE-2026-124286",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            }
+          }
+        }
+      ],
+      "id": "s28",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "CISA confirms in-the-wild exploitation for a critical Rejetto HFS cookie-forgery flaw (due in three days) and a TYPO3 information-disclosure bug, forcing immediate patching of internet-facing file servers and CMS installs."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+      "publishedAt": "2026-11-30T16:20:14.000Z",
+      "excerpt": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-125812",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "audit@patchstack.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-22"
+            ],
+            "published": "2026-11-25T13:17:26.063",
+            "lastModified": "2026-11-25T16:17:38.840",
+            "vulnStatus": "Deferred",
+            "references": [
+              {
+                "url": "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve",
+                "source": "audit@patchstack.com",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "bleepingcomputer",
+                "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.11.30",
+              "dateReleased": "2026-11-30T19:44:39.2733Z",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125812%2CCVE-2026-125160%2CCVE-2026-61500%2CCVE-2026-124286",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            }
+          }
+        }
+      ],
+      "id": "s17",
+      "section": "exploited",
+      "rank": 3,
+      "angle": "Active attacks on the 9.8-severity CVE-2026-125812 in the widely deployed WP Rocket plugin let unauthenticated intruders run code on unpatched WordPress sites today."
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "SAT Administrator College Board Breached in AI-Assisted Attack",
+      "url": "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
+      "publishedAt": "2026-11-30T18:27:07.000Z",
+      "excerpt": "The attackers accessed systems used for account creation and financial aid application submissions and initiated password resets in some cases. The post SAT Administrator College Board Breached in AI-Assisted Attack appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack"
+      ],
+      "cves": [],
+      "id": "s13",
+      "section": "breaches",
+      "rank": 4,
+      "angle": "The SAT/AP administrator's account and financial-aid systems were breached using 'sophisticated AI tools' — a marquee victim showing AI-assisted intrusion against education platforms."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+      "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+      "publishedAt": "2026-11-30T16:02:56.000Z",
+      "excerpt": "A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys. Anyone who keeps an AWS key in",
+      "canonicalUrl": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html"
+      ],
+      "cves": [],
+      "id": "s18",
+      "section": "breaches",
+      "rank": 5,
+      "angle": "easyDNS exposed customer AWS keys and easyMail hashes, with misuse of stored keys already reported — a third-party single point of failure that cascades into customers' clouds."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+      "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "publishedAt": "2026-11-30T05:46:07.000Z",
+      "excerpt": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a",
+      "canonicalUrl": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-124286",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "Improper Verification of Cryptographic Signature vulnerability in Erlang OTP ssl (ssl_handshake module) allows an on-path attacker to impersonate any server to a TLS 1.2 or DTLS client.\n\nWhen a server sends no Certificate message and a ServerKeyExchange without a signature, ssl_handshake:decode_server_key/3 reports the signature algorithm as anon, and ssl_handshake:verify_signature/5 returns true for anon without a public key. The client does not require a certificate for a certificate-authenticated key exchange, so the handshake completes for the ecdhe_rsa, ecdhe_ecdsa, dhe_rsa and dhe_dss key exchanges with a cipher suite the client offered. Certificate path validation, verify_fun and the hostname check do not run, and ssl:connect/3 returns {ok, Socket} with {verify, verify_peer} set. The TLS 1.3 client is not affected.\n\nThis issue affects OTP from OTP 17.0 before OTP 27.3.4.14, OTP 28.5.0.9, and OTP 29.0.3, corresponding to ssl from 5.3.4 before 11.2.12.10, 11.6.0.8, and 11.7.3.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.1,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-347"
+            ],
+            "published": "2026-11-24T15:17:15.807",
+            "lastModified": "2026-11-24T19:12:16.707",
+            "vulnStatus": "Awaiting Analysis",
+            "references": [
+              {
+                "url": "https://cna.erlef.org/cves/CVE-2026-124286.html",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/erlang/otp/commit/74782afedd9090bad0ab1dede237a2389e94743f",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/erlang/otp/commit/938a5246a52d30897b4f47439352da4425ea6fc5",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/erlang/otp/commit/d9a931963d3d49c7f73ea509221c9c66737977c7",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              },
+              {
+                "url": "https://osv.dev/vulnerability/EEF-CVE-2026-124286",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              },
+              {
+                "url": "https://www.erlang.org/doc/system/versions.html#order-of-versions",
+                "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.11.30",
+              "dateReleased": "2026-11-30T19:44:39.2733Z",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125812%2CCVE-2026-125160%2CCVE-2026-61500%2CCVE-2026-124286",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-124286",
+              "retrievedAt": "2026-12-01T00:52:01.319Z"
+            }
+          }
+        }
+      ],
+      "id": "s38",
+      "section": "vulnerabilities",
+      "rank": 6,
+      "angle": "A 9.1-severity Erlang/OTP TLS client flaw skips certificate verification, letting on-path attackers impersonate HTTPS servers for a huge installed base; fixed OTP/ssl versions are named."
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks",
+      "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+      "publishedAt": "2026-11-30T18:38:45.000Z",
+      "excerpt": "The SQL injection bug could allow unauthenticated users to execute commands on the Cacti server. The post ‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks"
+      ],
+      "cves": [],
+      "id": "s12",
+      "section": "exploited",
+      "rank": 7,
+      "angle": "The '4HTTP2SHELL' SQL injection in Cacti is now exploited in real attacks, giving unauthenticated intruders a path to command execution on monitoring servers."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials",
+      "url": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
+      "publishedAt": "2026-11-30T12:23:02.000Z",
+      "excerpt": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a",
+      "canonicalUrl": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html"
+      ],
+      "cves": [],
+      "id": "s26",
+      "section": "vulnerabilities",
+      "rank": 8,
+      "angle": "RabbitMQ deployments with the management plugin's OAuth2 login can be taken over via token minting without credentials; fixes 4.4.1 and 4.3.8 have been available since November 16."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "New Google Authenticator update locks iOS 27 users out of accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/",
+      "publishedAt": "2026-11-30T23:16:29.000Z",
+      "excerpt": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes"
+      ],
+      "cves": [],
+      "id": "s1"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Android Fraud Toolkit Puts 182 Banks in Crosshairs",
+      "url": "https://www.darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs",
+      "publishedAt": "2026-11-30T22:09:52.000Z",
+      "excerpt": "Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing.",
+      "canonicalUrl": "https://darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+      "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+      "publishedAt": "2026-11-30T22:00:04.000Z",
+      "excerpt": "We identified and analyzed a campaign by a threat actor group targeting internet-exposed industrial control systems (ICS). The post The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks"
+      ],
+      "cves": [],
+      "id": "s3"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Google to stop blocking search history for users who opt not to share it for AI training",
+      "url": "https://therecord.media/google-allows-search-history-users-opt-out-ai-training",
+      "publishedAt": "2026-11-30T21:30:00.000Z",
+      "excerpt": "Since the summer, Google users who didn't want their search results to train AI have lost those results. After protests, the company says it has a new, user-friendly policy.",
+      "canonicalUrl": "https://therecord.media/google-allows-search-history-users-opt-out-ai-training",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/google-allows-search-history-users-opt-out-ai-training"
+      ],
+      "cves": [],
+      "id": "s4"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Turnitin confirms student data exposed in education platform breach",
+      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+      "publishedAt": "2026-11-30T21:26:26.000Z",
+      "excerpt": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach"
+      ],
+      "cves": [],
+      "id": "s5"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Ghana warns of cyberattacks on financial system amid banking disruptions",
+      "url": "https://therecord.media/ghana-cyberattack-financial-system",
+      "publishedAt": "2026-11-30T21:15:00.000Z",
+      "excerpt": "Ghana’s financial system is facing multiple cybersecurity incidents that have impacted dozens of banks, the country’s central bank warned.",
+      "canonicalUrl": "https://therecord.media/ghana-cyberattack-financial-system",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/ghana-cyberattack-financial-system"
+      ],
+      "cves": [],
+      "id": "s6"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "The CISO's Evolving Role: From Risk to Resilience",
+      "url": "https://www.darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience",
+      "publishedAt": "2026-11-30T20:48:18.000Z",
+      "excerpt": "In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed.",
+      "canonicalUrl": "https://darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "German drugstore dm discloses Bazaarvoice customer data breach",
+      "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+      "publishedAt": "2026-11-30T20:18:59.000Z",
+      "excerpt": "German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach"
+      ],
+      "cves": [],
+      "id": "s8"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "'React2Keys' Campaign Plunders Org Credentials via React2Shell",
+      "url": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
+      "publishedAt": "2026-11-30T19:36:32.000Z",
+      "excerpt": "An attacker automated the exploitation of the critical 'React2Shell' Next.js flaw, harvesting tens of thousands of credentials from cloud, AI, and CI/CD systems across 400-plus organizations.",
+      "canonicalUrl": "https://darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/application-security/react2keys-campaign-credentials-react2shell"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "The Importance of Open Source for Securing AI Workloads: KubeCon 2026 Highlights",
+      "url": "https://www.darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026",
+      "publishedAt": "2026-11-30T19:15:23.000Z",
+      "excerpt": "Key takeaways for security teams from the cloud-native community with new open source tools for secure agentic AI adoption.",
+      "canonicalUrl": "https://darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026"
+      ],
+      "cves": [],
+      "id": "s10"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
+      "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
+      "publishedAt": "2026-11-30T18:55:41.000Z",
+      "excerpt": "pCloud says attackers could see user emails and an encrypted copy of pCloud Pass data but not the master passwords protecting it. The post pCloud Says Hackers Accessed Encrypted Password Manager Data appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data"
+      ],
+      "cves": [],
+      "id": "s11"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware",
+      "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+      "publishedAt": "2026-11-30T17:53:41.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed details of a technique called Weight2Shell that causes two machines running the same artificial intelligence (AI) model and loading identical weights to produce different behavior. The demonstration, detailed by CertiK, aims to subvert the assumption that two systems loading the same weights get the same model. The Web3 security services provider",
+      "canonicalUrl": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html"
+      ],
+      "cves": [],
+      "id": "s14"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "College Board says ‘sophisticated AI tools’ used to breach user accounts",
+      "url": "https://therecord.media/cyberattack-college-board-ai",
+      "publishedAt": "2026-11-30T16:45:00.000Z",
+      "excerpt": "The nonprofit behind the SAT and AP exams suffered a cyberattack involving hackers using “sophisticated AI tools.”",
+      "canonicalUrl": "https://therecord.media/cyberattack-college-board-ai",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/cyberattack-college-board-ai"
+      ],
+      "cves": [],
+      "id": "s15"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps",
+      "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
+      "publishedAt": "2026-11-30T16:38:52.000Z",
+      "excerpt": "A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today. A typical infected box quietly runs 6 to 8 bandwidth-sharing programs from legitimate platforms such as Pawns.app, Honeygain, and Repocket, which pay for traffic routed through home internet",
+      "canonicalUrl": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Kazakh education platform has 2nd cyberattack, this time aimed at students",
+      "url": "https://therecord.media/kazakhstan-bilimclass-second-breach",
+      "publishedAt": "2026-11-30T15:55:00.000Z",
+      "excerpt": "The widely used Kazakh education software BilimClass suffered a breach over the weekend that briefly prompted a shutdown.",
+      "canonicalUrl": "https://therecord.media/kazakhstan-bilimclass-second-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/kazakhstan-bilimclass-second-breach"
+      ],
+      "cves": [],
+      "id": "s19"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "'TrojanPony' Targets AI Coding Tools, Sends Malware Galloping Across 400+ Repos",
+      "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+      "publishedAt": "2026-11-30T15:48:50.000Z",
+      "excerpt": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading.",
+      "canonicalUrl": "https://darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos"
+      ],
+      "cves": [],
+      "id": "s20"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "⚡ Weekly Recap: 1Password Breach, iPhone Attacks, Drupal Exploits, and the Encryption Backdoor Battle",
+      "url": "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
+      "publishedAt": "2026-11-30T15:16:38.000Z",
+      "excerpt": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate",
+      "canonicalUrl": "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html"
+      ],
+      "cves": [],
+      "id": "s21"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "AI agents can cut security corners—and you wouldn’t even notice",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
+      "publishedAt": "2026-11-30T15:01:11.000Z",
+      "excerpt": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice"
+      ],
+      "cves": [],
+      "id": "s22"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Moscow court orders psychiatric treatment for programmer behind Russian Post hack",
+      "url": "https://therecord.media/russia-post-cyberattack-sentencing",
+      "publishedAt": "2026-11-30T15:00:00.000Z",
+      "excerpt": "A Moscow court has ordered a computer programmer to undergo mandatory psychiatric treatment for his role in a 2021 cyberattack on Russia’s state-owned postal service.",
+      "canonicalUrl": "https://therecord.media/russia-post-cyberattack-sentencing",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/russia-post-cyberattack-sentencing"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Insurance provider Pacific Blue Cross investigates cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+      "publishedAt": "2026-11-30T13:08:08.000Z",
+      "excerpt": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack"
+      ],
+      "cves": [],
+      "id": "s24"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks",
+      "url": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+      "publishedAt": "2026-11-30T12:04:14.000Z",
+      "excerpt": "China-based cybersecurity company ThreatBook, which acquired open-source artificial intelligence (AI) penetration testing platform CyberStrikeAI toward the end of September 2026, said it's immediately discontinuing the tool following its abuse by threat actors. \"The platform and related projects have been permanently removed from open source communities such as GitHub,\" ThreatBook said in a",
+      "canonicalUrl": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html"
+      ],
+      "cves": [],
+      "id": "s27"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "excerpt": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to automate stages of offensive cyber…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+      ],
+      "cves": [],
+      "id": "s29"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Quantum and Cybersecurity – Everything You Wanted to Know, but Were Afraid to Ask",
+      "url": "https://www.securityweek.com/quantum-and-cybersecurity-everything-you-wanted-to-know-but-were-afraid-to-ask/",
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "excerpt": "Quantum computing is an emerging technology with the potential for huge benefits and not insignificant risk to today’s encryption. The post Quantum and Cybersecurity – Everything You Wanted to Know, but Were Afraid to Ask appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/quantum-and-cybersecurity-everything-you-wanted-to-know-but-were-afraid-to-ask",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/quantum-and-cybersecurity-everything-you-wanted-to-know-but-were-afraid-to-ask"
+      ],
+      "cves": [],
+      "id": "s30"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Com group leader gets 14.5 years for blackmailing young girls",
+      "url": "https://www.bleepingcomputer.com/news/security/com-group-leader-gets-145-years-for-blackmailing-young-girls/",
+      "publishedAt": "2026-11-30T11:24:10.000Z",
+      "excerpt": "One of the leaders of \"The Com,\" an online cybercrime collective that targets children and teenagers, has been sentenced to 14 and a half years in prison for blackmailing an undisclosed number of young girls. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/com-group-leader-gets-145-years-for-blackmailing-young-girls",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/com-group-leader-gets-145-years-for-blackmailing-young-girls"
+      ],
+      "cves": [],
+      "id": "s31"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry",
+      "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+      "publishedAt": "2026-11-30T10:43:14.000Z",
+      "excerpt": "RubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the metadata of a gem upload. In local testing, the registry's maintainers chained the flaw with a memory corruption bug in Ruby's regexp compiler and reached remote code execution, they said in an",
+      "canonicalUrl": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html"
+      ],
+      "cves": [],
+      "id": "s32"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "RuneScape dev discloses breach, warns players to change passwords",
+      "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
+      "publishedAt": "2026-11-30T10:10:14.000Z",
+      "excerpt": "Jagex, the British video game developer and publisher behind RuneScape and Old School RuneScape, told players that attackers stole their data after breaching its systems. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach"
+      ],
+      "cves": [],
+      "id": "s33"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Boston Scientific Data Breach Exposes 177,000 People",
+      "url": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
+      "publishedAt": "2026-11-30T10:02:45.000Z",
+      "excerpt": "The data breach was discovered on May 12 and was the result of a voice phishing (vishing) attack. The post Boston Scientific Data Breach Exposes 177,000 People appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/boston-scientific-data-breach-exposes-177000-people",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/boston-scientific-data-breach-exposes-177000-people"
+      ],
+      "cves": [],
+      "id": "s34"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "easyDNS data breach exposes customer personal info, AWS keys",
+      "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+      "publishedAt": "2026-11-30T08:53:56.000Z",
+      "excerpt": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys"
+      ],
+      "cves": [],
+      "id": "s35"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
+      "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "publishedAt": "2026-11-30T08:51:11.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote",
+      "canonicalUrl": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html"
+      ],
+      "cves": [],
+      "id": "s36"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+      "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+      "publishedAt": "2026-11-30T08:22:53.000Z",
+      "excerpt": "The United Kingdom's Department for Work and Pensions took its systems offline due to a deliberate cyberattack. The post UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack"
+      ],
+      "cves": [],
+      "id": "s37"
+    },
+    {
+      "sourceId": "microsoft-security",
+      "sourceKind": "rss",
+      "title": "Defending against ARTEX with Microsoft Perception",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+      "publishedAt": "2026-11-29T18:15:41.000Z",
+      "excerpt": "ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes. The post Defending against ARTEX with Microsoft Perception appeared first on Microsoft Security Blog.",
+      "canonicalUrl": "https://microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception"
+      ],
+      "cves": [],
+      "id": "s39"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 10312,
+    "outputTokens": 4937,
+    "estimatedCostUsd": 0.002829624
+  }
+}
