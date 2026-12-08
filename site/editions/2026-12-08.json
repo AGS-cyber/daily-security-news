@@ -1,0 +1,1862 @@
+{
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T01:07:44.611Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-08T01:07:44.611Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 230,
+    "deduped": 229,
+    "published": 38
+  },
+  "mode": "article",
+  "headline": "Unpatched Exchange zero-day leads exploited trio as HashiCorp and DoorDash details emerge",
+  "standfirst": "An actively exploited, unpatched Exchange Server flaw in Outlook Web Access is the day’s lead, with CISA also flagging an exploited Azure API Management privilege-escalation bug and NHN Cloud confirming a hypervisor breach. HashiCorp, LG Energy Solution and DoorDash dominate breach coverage, TeamViewer ships a maximum-severity fix, and CrowdStrike describes an LLM-assisted intrusion against Apereo CAS.",
+  "bodyMarkdown": "## Actively exploited\n\nMicrosoft says attackers are exploiting CVE-2026-145693, a previously unknown flaw in Outlook Web Access on on-premises Exchange Server, with no patch available [[s35]]. A crafted email can run malicious JavaScript in the reader’s webmail session when opened and other interaction conditions are met; the CVSS 3.1 score is 9.3 Critical and the vector requires user interaction, so this is not zero-click [[s35]]. NVD lists multiple Exchange Server 2016 cumulative updates as vulnerable configuration. CISA KEV membership is confirmed, and its federal remediation deadline falls days after addition; that deadline is not universal, and the excerpt does not say which mitigations are required. Analysis: with exploitation underway and no patch, the supplied record points to mitigations rather than waiting for a fix.\n\nCISA ordered federal agencies to mitigate CVE-2026-139934, an incorrect-authorization flaw in Azure API Management scored 9.8 Critical, after exploitation to steal API credentials [[s32]]. The vector is network-reachable with no privileges or user interaction and permits privilege elevation; KEV membership is confirmed, with a short federal due date. Analysis: credential theft makes the API estate and its stored secrets the priority.\n\nNHN Cloud confirmed that attackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers, in what the item describes as a hypervisor breach [[s4]]. No CVE IDs, affected driver versions, initial-access details or tenant-impact finding are supplied. Analysis: hypervisor compromise matters because it can cross tenant isolation, but the excerpt does not establish that tenant data was accessed.\n\n## Breaches\n\nHashiCorp had two bot accounts compromised to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers; release-signing credentials were likely stolen [[s8]]. The qualification matters: the excerpt does not confirm which signing keys were used or what, if anything, was published. Analysis: suspected release-signing theft is a supply-chain verification problem for consumers, but no malicious release is supplied.\n\nLG Energy Solution is gradually restarting some factories after a cyberattack halted manufacturing worldwide [[s21]]. The item does not identify the malware, actor or affected systems; the concrete facts are a global production stop and only partial resumption.\n\nHIBP has received 274 million unique email addresses allegedly obtained from the recently disclosed DoorDash hack [[s15]]. That is an alleged dataset scale, not confirmation that all addresses belong to distinct customers or that DoorDash has verified the total; no initial figure from the company is supplied.\n\n## Vulnerabilities\n\nTeamViewer released updates for all supported platforms fixing CVE-2026-125690, a vulnerability chain in Remote, Tensor and ONE clients that could allow an unauthenticated attacker to execute code over the network [[s22]]. NVD scores it 10.0 Critical with no privileges or user interaction required; fixed versions are available, while technical details are withheld. No actual exploitation is reported in the supplied text, and the KEV field is a confirmed catalog miss—not proof that exploitation has not occurred.\n\n## Research\n\nCrowdStrike describes an unknown actor using an LLM-assisted, human-guided workflow against three entities, including compromise of Apereo CAS servers and theft of roughly 9,000 MFA secrets [[s10]]. The reported campaign was said to become faster and more technically complex with each target. The excerpt is truncated and does not supply initial access, tooling or attribution beyond “unknown.” Analysis: the agentic-tempo framing is the researchers’ account, not an established pattern.",
+  "selected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "publishedAt": "2026-12-07T06:16:21.000Z",
+      "excerpt": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects",
+      "canonicalUrl": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-145693",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": "Exchange Server",
+            "vulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+            "dateAdded": "2026-12-07",
+            "shortDescription": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-10",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "Immediately apply and verify Microsoft’s recommended mitigations. Apply the permanent security update as soon as it becomes available. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 ; https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588?utm_source=chatgpt.com ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+            "cwes": [
+              "CWE-79"
+            ]
+          },
+          "nvd": {
+            "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-79"
+            ],
+            "published": "2026-12-07T19:17:39.013",
+            "lastModified": "2026-12-07T20:43:33.173",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Patch",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "56728785-188C-470A-9692-E6C7235109CA",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_10:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "63E362CB-CF75-4B7E-A4B1-D6D84AFCBB68",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_11:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9BE04790-85A2-4078-88CE-1787BC5172E7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_12:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CCF101BE-27FD-4E2D-A694-C606BD3D1ED7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_13:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4DF5BDB5-205D-4B64-A49A-0152AFCF4A13",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_14:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "55284CF7-0D04-4216-83FE-4B1F9CA94207",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_15:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CA2CE223-AA49-49E6-AC32-59270EFF55AD",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_16:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4830D6A9-AF74-480C-8F69-8648CD619980",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_17:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "079E1E3F-FF25-4B0D-AC98-191D6455A014",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_18:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "29805EC7-6403-44B9-91EC-109C087E98EB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_19:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "28FCA0E8-7D27-4746-9731-91B834CA3E64",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "996163E7-6F3F-4D3B-AEA4-62A7F7E1F54D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_20:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "19C1EE0C-B8DD-4B91-BE4B-1C42D72FB718",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_21:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3BE427A4-B0C2-4064-8234-29426325C348",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_22:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "449CE85B-E599-44D3-A7C1-5133F6A55E86",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_23:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FF76AEDA-E574-40ED-B64F-8FDEF8CAC802",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FE401B0A-DDE4-4A36-8E27-6DB14E094BE2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_4:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "450319C4-7C8F-43B7-B7F8-80DA4F1F2817",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_5:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "23015889-48AF-40A5-862F-290E73A54E77",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_6:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4FC34516-D7E7-4AD9-9B45-5474831548E0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_7:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "5211792E-5292-41C0-B7E9-8AA63EC606EE",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_8:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "075E907F-AF2F-4C31-86C7-51972BE412A1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_9:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "69AF19DC-3D65-49A8-A85F-511085CDF27B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "051DE6C4-7456-4C42-BC51-253208AADB4E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_10:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B4185347-EEDD-4239-9AB3-410E2EC89D2A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_11:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "435343A4-BF10-461A-ABF2-D511A5FBDA75",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_12:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B23C8E3E-5243-4DA6-B9AA-F6053084B55E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_13:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "583745C7-B802-4CBE-BD88-B5B9AF9B5371",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_14:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8C98993B-82A5-48CC-947F-896CEA0CDB7F",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_15:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7166BCE0-1D55-46B2-96B9-250AB4BB6291",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "EE320413-D2C9-4B28-89BF-361B44A3F0FF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "104F96DC-E280-4E0A-8586-B043B55888C2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_4:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "73B3B3FE-7E85-4B86-A983-2C410FFEF4B8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_5:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8A9FB275-7F17-48B2-B528-BE89309D2AF5",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_6:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D4AB3C25-CEA8-4D66-AEE4-953C8B17911A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_7:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "36CE5C6D-9A04-41F5-AE7C-265779833649",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_8:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "44ECF39A-1DE1-4870-A494-06A53494338D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_9:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "71CDF29B-116B-4DE2-AFD0-B62477FF0AEB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server_subscription_edition:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7000E249-58EC-497E-8881-C5F28DCB0887",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": "15.02.2562.057",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+                "field": "title"
+              },
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.07",
+              "dateReleased": "2026-12-07T17:52:49.0146Z",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125690%2CCVE-2026-145693%2CCVE-2026-139934%2CCVE-2026-129817",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            }
+          }
+        }
+      ],
+      "id": "s35",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "An unpatched Exchange Server zero-day in Outlook Web Access is under active attack and now in CISA KEV, giving defenders only days to mitigate internet-facing on-prem mailboxes."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+      "publishedAt": "2026-12-07T09:34:17.000Z",
+      "excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-139934",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": "Azure API Management (APIM)",
+            "vulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+            "dateAdded": "2026-12-04",
+            "shortDescription": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-07",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "Additional vendor guidance must be followed to ensure full remediation, including rotating affected credentials and secrets and investigating unexpected activity on systems and services they grant access to. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934 ; https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478 ; https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security#viewing-impacted-resources-for-security-advisories-on-the-service-health-portal ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+            "cwes": [
+              "CWE-863"
+            ]
+          },
+          "nvd": {
+            "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-863"
+            ],
+            "published": "2026-12-04T00:19:11.340",
+            "lastModified": "2026-12-05T05:19:30.687",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:azure_api_management:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9D393838-2241-4E50-B1CA-496B99A39171",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "bleepingcomputer",
+                "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.07",
+              "dateReleased": "2026-12-07T17:52:49.0146Z",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125690%2CCVE-2026-145693%2CCVE-2026-139934%2CCVE-2026-129817",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            }
+          }
+        }
+      ],
+      "id": "s32",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "CISA's KEV listing and mitigation order for the Azure API Management privilege-escalation flaw follow confirmed credential theft, making cloud API estates the immediate priority."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "HashiCorp GitHub breach exposes keys used to publish software",
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+      "publishedAt": "2026-12-07T18:25:28.000Z",
+      "excerpt": "Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software"
+      ],
+      "cves": [],
+      "id": "s8",
+      "section": "breaches",
+      "rank": 3,
+      "angle": "Compromise of HashiCorp bot accounts likely yielded release-signing credentials across a dozen repositories, a supply-chain risk for every Vault and Terraform consumer."
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Battery giant LG Energy Solution restarts some factories after cyberattack halts production",
+      "url": "https://therecord.media/lg-energy-cyberattack-factories",
+      "publishedAt": "2026-12-07T13:00:00.000Z",
+      "excerpt": "South Korean battery giant LG Energy Solution said it is gradually resuming production at its factories after a cyberattack forced the company to halt manufacturing operations worldwide.",
+      "canonicalUrl": "https://therecord.media/lg-energy-cyberattack-factories",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/lg-energy-cyberattack-factories"
+      ],
+      "cves": [],
+      "id": "s21",
+      "section": "breaches",
+      "rank": 4,
+      "angle": "LG Energy Solution is only partially restarting after a worldwide production halt, showing ransomware-era attacks can still stop physical manufacturing cold."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "DoorDash hack allegedly exposed 274 million email addresses",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+      "publishedAt": "2026-12-07T14:51:42.000Z",
+      "excerpt": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses"
+      ],
+      "cves": [],
+      "id": "s15",
+      "section": "breaches",
+      "rank": 5,
+      "angle": "274 million unique addresses surfaced via HIBP from the DoorDash incident put the breach's true scale far beyond the initial disclosure."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+      "publishedAt": "2026-12-07T22:15:18.000Z",
+      "excerpt": "Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach"
+      ],
+      "cves": [],
+      "id": "s4",
+      "section": "exploited",
+      "rank": 6,
+      "angle": "NHN Cloud confirms its hypervisor infrastructure was breached through NVIDIA GPU driver flaws, a reminder that hardware-driver attack surface crosses tenant boundaries."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "publishedAt": "2026-12-07T12:56:26.000Z",
+      "excerpt": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
+      "canonicalUrl": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-125690",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "A chain of vulnerabilities in TeamViewer Remote,\nTensor and ONE clients could allow an unauthenticated attacker to achieve\nremote code execution (RCE). Fixed versions are available for all affected\nproducts and platforms. Users are strongly advised to update immediately.\nFurther technical details are withheld temporarily to reduce the risk of\nexploitation.",
+            "cvss": {
+              "version": "3.1",
+              "score": 10,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+              "source": "psirt@teamviewer.com",
+              "type": "Secondary"
+            },
+            "cwes": [],
+            "published": "2026-12-07T10:17:23.153",
+            "lastModified": "2026-12-07T10:17:23.153",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+                "source": "psirt@teamviewer.com",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.07",
+              "dateReleased": "2026-12-07T17:52:49.0146Z",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125690%2CCVE-2026-145693%2CCVE-2026-139934%2CCVE-2026-129817",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            }
+          }
+        }
+      ],
+      "id": "s22",
+      "section": "vulnerabilities",
+      "rank": 7,
+      "angle": "TeamViewer shipped fixes for a CVSS 10.0 chain allowing unauthenticated remote code execution, with technical detail withheld, so patching remote-access clients is urgent."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+      "publishedAt": "2026-12-07T17:50:04.000Z",
+      "excerpt": "An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack \"faster and more technically complex than the last.\" According to CrowdStrike Counter Adversary Operations (CAO), the \"human guided agentic attack\" took place between October 4 and 9, 2026, and involved the attacker compromising the Apereo",
+      "canonicalUrl": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+      ],
+      "cves": [],
+      "id": "s10",
+      "section": "research",
+      "rank": 8,
+      "angle": "CrowdStrike's account of an LLM-assisted, human-guided intrusion against Apereo CAS that stole ~9,000 MFA secrets is an early concrete case of agentic attack tempo."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "Palo Alto Networks AI Security Research Accepted to the NeurIPS 2026 Main Conference",
+      "url": "https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/",
+      "publishedAt": "2026-12-07T23:00:42.000Z",
+      "excerpt": "Palo Alto Networks brings two original AI security papers to NeurIPS 2026, introducing new ways to test model alignment and safeguard AI evaluators. The post Palo Alto Networks AI Security Research Accepted to the NeurIPS 2026 Main Conference appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research"
+      ],
+      "cves": [],
+      "id": "s1"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "CISA Adds Critical Azure API Flaw to KEV Catalog",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog",
+      "publishedAt": "2026-12-07T22:53:21.000Z",
+      "excerpt": "Microsoft already had issued a platform-side fix for the vulnerability in November, but key details remain unavailable.",
+      "canonicalUrl": "https://darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers flood GitHub with fake Windows apps to spread infostealers",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
+      "publishedAt": "2026-12-07T22:32:02.000Z",
+      "excerpt": "Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware in ClickFix attacks. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks"
+      ],
+      "cves": [],
+      "id": "s3"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "FBI: Artex Won't Wait for Human-Speed Containment Measures",
+      "url": "https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures",
+      "publishedAt": "2026-12-07T21:35:47.000Z",
+      "excerpt": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.",
+      "canonicalUrl": "https://darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures"
+      ],
+      "cves": [],
+      "id": "s5"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Under pressure from Australia, Meta says it has removed 1.5 million under-16 accounts",
+      "url": "https://therecord.media/australia-under-16-social-media-ban-meta",
+      "publishedAt": "2026-12-07T20:44:00.000Z",
+      "excerpt": "A year into Australia's trailblazing ban of social media usage by children under 16, Meta says it's blocked more than a million accounts.",
+      "canonicalUrl": "https://therecord.media/australia-under-16-social-media-ban-meta",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/australia-under-16-social-media-ban-meta"
+      ],
+      "cves": [],
+      "id": "s6"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "LG Energy Solution cyberattack disrupts global production",
+      "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+      "publishedAt": "2026-12-07T20:30:40.000Z",
+      "excerpt": "LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Access Reviews Are Compliance Theater; Here's What Actually Reduces Risk",
+      "url": "https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk",
+      "publishedAt": "2026-12-07T18:20:28.000Z",
+      "excerpt": "Most of today's access reviews focus on compliance rather than effectiveness. This is what you should do instead.",
+      "canonicalUrl": "https://darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "UN Refugee Agency says 660,000 impacted by data breach",
+      "url": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
+      "publishedAt": "2026-12-07T16:22:00.000Z",
+      "excerpt": "A UNHCR spokesperson told Recorded Future News that the data includes “names, email, employment and other personal details and, for some people, information about their health and the care they received.”",
+      "canonicalUrl": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees"
+      ],
+      "cves": [],
+      "id": "s11"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+      "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "publishedAt": "2026-12-07T16:12:42.000Z",
+      "excerpt": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get",
+      "canonicalUrl": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
+      ],
+      "cves": [],
+      "id": "s12"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day",
+      "publishedAt": "2026-12-07T15:55:18.000Z",
+      "excerpt": "An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions.",
+      "canonicalUrl": "https://darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day"
+      ],
+      "cves": [],
+      "id": "s13"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+      "url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/",
+      "publishedAt": "2026-12-07T15:00:10.000Z",
+      "excerpt": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem"
+      ],
+      "cves": [],
+      "id": "s14"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Greece takes tax portal offline amid investigation into cyberattack",
+      "url": "https://therecord.media/greece-tax-portal-myaade-disruption",
+      "publishedAt": "2026-12-07T14:32:00.000Z",
+      "excerpt": "Greece’s online tax portal, myAADE, was temporarily taken offline for nearly three hours on Saturday. Officials have so far found no evidence that citizens’ personal data was leaked.",
+      "canonicalUrl": "https://therecord.media/greece-tax-portal-myaade-disruption",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/greece-tax-portal-myaade-disruption"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Reddit agrees to nearly $19 million fine over alleged UK online child safety violations",
+      "url": "https://therecord.media/reddit-online-safety-uk-fine",
+      "publishedAt": "2026-12-07T14:30:00.000Z",
+      "excerpt": "The social media platform Reddit has agreed to abandon its appeal to overturn a nearly $19 million fine from the U.K.’s data protection regulator for allegedly failing to protect children from harm.",
+      "canonicalUrl": "https://therecord.media/reddit-online-safety-uk-fine",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/reddit-online-safety-uk-fine"
+      ],
+      "cves": [],
+      "id": "s17"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Method Security Hits $1.4 Billion Valuation With $140 Million Series B",
+      "url": "https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/",
+      "publishedAt": "2026-12-07T14:26:42.000Z",
+      "excerpt": "The company will expand its engineering and deployment teams to reach more finance and national security organizations in the US. The post Method Security Hits $1.4 Billion Valuation With $140 Million Series B appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b"
+      ],
+      "cves": [],
+      "id": "s18"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It",
+      "url": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+      "publishedAt": "2026-12-07T13:44:30.000Z",
+      "excerpt": "Attackers using AI only have to change one thing to beat a single-stage detection. An AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics mid-intrusion, move low and slow, or distribute activity across alerts that nobody has time to review. Detection needs to account for how these behaviors relate, across",
+      "canonicalUrl": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html"
+      ],
+      "cves": [],
+      "id": "s19"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "DOJ Outlines How Prosecutors Will Assess Corporate AI Safeguards",
+      "url": "https://www.securityweek.com/doj-outlines-how-prosecutors-will-assess-corporate-ai-safeguards/",
+      "publishedAt": "2026-12-07T13:25:47.000Z",
+      "excerpt": "Prosecutors will weigh AI access controls, third-party risk, record retention and security testing when judging compliance programs. The post DOJ Outlines How Prosecutors Will Assess Corporate AI Safeguards appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/doj-outlines-how-prosecutors-will-assess-corporate-ai-safeguards",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/doj-outlines-how-prosecutors-will-assess-corporate-ai-safeguards"
+      ],
+      "cves": [],
+      "id": "s20"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "US Power Giant NRG Reveals Customer Data Theft",
+      "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+      "publishedAt": "2026-12-07T12:49:10.000Z",
+      "excerpt": "The LockBit ransomware group claimed it hacked the systems of NRG subsidiary Direct Energy just days earlier. The post US Power Giant NRG Reveals Customer Data Theft appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/us-power-giant-nrg-reveals-customer-data-theft",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/us-power-giant-nrg-reveals-customer-data-theft"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "TeamViewer urges customers to patch max severity RCE chain",
+      "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "publishedAt": "2026-12-07T12:21:42.000Z",
+      "excerpt": "Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain"
+      ],
+      "cves": [],
+      "id": "s24"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Mixpanel Resets Credentials in Response to Cyberattack",
+      "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+      "publishedAt": "2026-12-07T12:00:38.000Z",
+      "excerpt": "Hackers exploited a vulnerability in third-party, open source software to access its systems. The post Mixpanel Resets Credentials in Response to Cyberattack appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack"
+      ],
+      "cves": [],
+      "id": "s25"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-145693",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": "Exchange Server",
+            "vulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+            "dateAdded": "2026-12-07",
+            "shortDescription": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-10",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "Immediately apply and verify Microsoft’s recommended mitigations. Apply the permanent security update as soon as it becomes available. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 ; https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588?utm_source=chatgpt.com ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+            "cwes": [
+              "CWE-79"
+            ]
+          },
+          "nvd": {
+            "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-79"
+            ],
+            "published": "2026-12-07T19:17:39.013",
+            "lastModified": "2026-12-07T20:43:33.173",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Patch",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "56728785-188C-470A-9692-E6C7235109CA",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_10:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "63E362CB-CF75-4B7E-A4B1-D6D84AFCBB68",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_11:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9BE04790-85A2-4078-88CE-1787BC5172E7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_12:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CCF101BE-27FD-4E2D-A694-C606BD3D1ED7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_13:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4DF5BDB5-205D-4B64-A49A-0152AFCF4A13",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_14:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "55284CF7-0D04-4216-83FE-4B1F9CA94207",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_15:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CA2CE223-AA49-49E6-AC32-59270EFF55AD",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_16:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4830D6A9-AF74-480C-8F69-8648CD619980",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_17:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "079E1E3F-FF25-4B0D-AC98-191D6455A014",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_18:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "29805EC7-6403-44B9-91EC-109C087E98EB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_19:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "28FCA0E8-7D27-4746-9731-91B834CA3E64",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "996163E7-6F3F-4D3B-AEA4-62A7F7E1F54D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_20:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "19C1EE0C-B8DD-4B91-BE4B-1C42D72FB718",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_21:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3BE427A4-B0C2-4064-8234-29426325C348",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_22:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "449CE85B-E599-44D3-A7C1-5133F6A55E86",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_23:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FF76AEDA-E574-40ED-B64F-8FDEF8CAC802",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FE401B0A-DDE4-4A36-8E27-6DB14E094BE2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_4:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "450319C4-7C8F-43B7-B7F8-80DA4F1F2817",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_5:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "23015889-48AF-40A5-862F-290E73A54E77",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_6:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4FC34516-D7E7-4AD9-9B45-5474831548E0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_7:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "5211792E-5292-41C0-B7E9-8AA63EC606EE",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_8:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "075E907F-AF2F-4C31-86C7-51972BE412A1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_9:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "69AF19DC-3D65-49A8-A85F-511085CDF27B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "051DE6C4-7456-4C42-BC51-253208AADB4E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_10:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B4185347-EEDD-4239-9AB3-410E2EC89D2A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_11:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "435343A4-BF10-461A-ABF2-D511A5FBDA75",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_12:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B23C8E3E-5243-4DA6-B9AA-F6053084B55E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_13:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "583745C7-B802-4CBE-BD88-B5B9AF9B5371",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_14:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8C98993B-82A5-48CC-947F-896CEA0CDB7F",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_15:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7166BCE0-1D55-46B2-96B9-250AB4BB6291",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "EE320413-D2C9-4B28-89BF-361B44A3F0FF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "104F96DC-E280-4E0A-8586-B043B55888C2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_4:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "73B3B3FE-7E85-4B86-A983-2C410FFEF4B8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_5:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8A9FB275-7F17-48B2-B528-BE89309D2AF5",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_6:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D4AB3C25-CEA8-4D66-AEE4-953C8B17911A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_7:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "36CE5C6D-9A04-41F5-AE7C-265779833649",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_8:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "44ECF39A-1DE1-4870-A494-06A53494338D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_9:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "71CDF29B-116B-4DE2-AFD0-B62477FF0AEB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:exchange_server_subscription_edition:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7000E249-58EC-497E-8881-C5F28DCB0887",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": "15.02.2562.057",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.07",
+              "dateReleased": "2026-12-07T17:52:49.0146Z",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125690%2CCVE-2026-145693%2CCVE-2026-139934%2CCVE-2026-129817",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            }
+          }
+        }
+      ],
+      "id": "s26"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
+      "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+      "publishedAt": "2026-12-07T11:39:40.000Z",
+      "excerpt": "Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family. \"Poland was ruled for years by an organized criminal group,\" Tusk wrote in an X post, referring to the Law and Justice (",
+      "canonicalUrl": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html"
+      ],
+      "cves": [],
+      "id": "s27"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "NRG Energy discloses data breach exposing customer information",
+      "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+      "publishedAt": "2026-12-07T11:18:27.000Z",
+      "excerpt": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information"
+      ],
+      "cves": [],
+      "id": "s28"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
+      "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+      "publishedAt": "2026-12-07T11:03:36.000Z",
+      "excerpt": "Tracked as CVE-2026-139934, the flaw could allow a remote, unauthorized attacker to perform operations with admin privileges. The post CISA Adds Exploited Azure API Management Vulnerability to KEV appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-139934",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": "Azure API Management (APIM)",
+            "vulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+            "dateAdded": "2026-12-04",
+            "shortDescription": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-07",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "Additional vendor guidance must be followed to ensure full remediation, including rotating affected credentials and secrets and investigating unexpected activity on systems and services they grant access to. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934 ; https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478 ; https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security#viewing-impacted-resources-for-security-advisories-on-the-service-health-portal ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+            "cwes": [
+              "CWE-863"
+            ]
+          },
+          "nvd": {
+            "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-863"
+            ],
+            "published": "2026-12-04T00:19:11.340",
+            "lastModified": "2026-12-05T05:19:30.687",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:azure_api_management:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9D393838-2241-4E50-B1CA-496B99A39171",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "securityweek",
+                "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.07",
+              "dateReleased": "2026-12-07T17:52:49.0146Z",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125690%2CCVE-2026-145693%2CCVE-2026-139934%2CCVE-2026-129817",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            }
+          }
+        }
+      ],
+      "id": "s29"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Critical PingIDM Vulnerabilities Exploited in Attacks",
+      "url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
+      "publishedAt": "2026-12-07T10:49:47.000Z",
+      "excerpt": "The flaws allow attackers to elevate their privileges and execute arbitrary scripts on the IDM server. The post Critical PingIDM Vulnerabilities Exploited in Attacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks"
+      ],
+      "cves": [],
+      "id": "s30"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256",
+      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+      "publishedAt": "2026-12-07T09:35:00.000Z",
+      "excerpt": "Anthropic and OpenAI say AI models uncovered flaws in the math behind existing cryptography as browser makers prepare to drop P-256. The post OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256 appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256"
+      ],
+      "cves": [],
+      "id": "s31"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
+      "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "publishedAt": "2026-12-07T08:28:10.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications",
+      "canonicalUrl": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+      ],
+      "cves": [],
+      "id": "s33"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Microsoft Warns of Exploited Exchange Zero-Day",
+      "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+      "publishedAt": "2026-12-07T07:48:45.000Z",
+      "excerpt": "The flaw allows an unauthenticated attacker to read a recipient’s emails or send mail on their behalf. The post Microsoft Warns of Exploited Exchange Zero-Day appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/microsoft-warns-of-exploited-exchange-zero-day",
+      "alsoCoveredBy": [
+        {
+          "sourceId": "bleepingcomputer",
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+        }
+      ],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/microsoft-warns-of-exploited-exchange-zero-day",
+        "https://bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks"
+      ],
+      "cves": [],
+      "id": "s34"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "publishedAt": "2026-12-07T05:42:14.000Z",
+      "excerpt": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication. At a high level, the issue allows authorization rules on the API to be bypassed,",
+      "canonicalUrl": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-129817",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "** UNSUPPORTED WHEN ASSIGNED ** Improper Authentication vulnerability in Apache Submarine.\n\n\n\nThis issue affects Apache Submarine: all versions. Authorization rules on the API can be bypassed.\n\n\n\nAs this project is retired, we do not plan to release a version that fixes this issue. Users are recommended to find an alternative or restrict access to the instance to trusted users.\n\n\n\nNOTE: This vulnerability only affects products that are no longer supported by the maintainer.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-287"
+            ],
+            "published": "2026-11-27T15:17:36.963",
+            "lastModified": "2026-12-03T20:17:35.190",
+            "vulnStatus": "Deferred",
+            "references": [
+              {
+                "url": "https://lists.apache.org/thread.html/y4n0wx1lt849s9nrq6ylc4vf5hn38dgq",
+                "source": "security@apache.org",
+                "tags": []
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/11/27/9",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.07",
+              "dateReleased": "2026-12-07T17:52:49.0146Z",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-125690%2CCVE-2026-145693%2CCVE-2026-139934%2CCVE-2026-129817",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-129817",
+              "retrievedAt": "2026-12-08T01:07:44.611Z"
+            }
+          }
+        }
+      ],
+      "id": "s36"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+      "publishedAt": "2026-12-06T21:27:55.000Z",
+      "excerpt": "An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers"
+      ],
+      "cves": [],
+      "id": "s37"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Liberty Mutual investigates data breach after hackers email customers",
+      "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+      "publishedAt": "2026-12-06T21:01:30.000Z",
+      "excerpt": "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers"
+      ],
+      "cves": [],
+      "id": "s38"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 14959,
+    "outputTokens": 10115,
+    "estimatedCostUsd": 0.004930044000000001
+  }
+}
