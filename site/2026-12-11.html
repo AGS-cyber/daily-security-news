@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8eJjJoGewI/PAw1tfDgUX01ZwrPFqoQKNueaGjOsRXk='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b08">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22108%22%20height%3D%22108%22%20viewBox%3D%220%200%20108%20108%22%3E%0A%3Cpath%20d%3D%22M0%2C0h108v108h-108z%22%20fill%3D%22%23080b08%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%237dffa4%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate(54%2054)%20scale(1.45)%20translate(-54%20-54)%22%3E%0A%3Cpath%20d%3D%22M%2054%2044%20C%2054%2036%2043%2032.5%2036%2036%20C%2029.5%2039.5%2029.5%2048%2037.5%2052%20C%2046%2056%2054%2059.5%2053%2066.5%20C%2052%2073.5%2040.5%2075.5%2033%2071%22%2F%3E%0A%3Cpath%20d%3D%22M%2041.5%2027%20L%2041.5%2080%22%2F%3E%0A%3Cpath%20d%3D%22M%2064.5%2071.5%20L%2078.5%2071.5%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+<title>NemesIIS mass exploitation anchors a crowded KEV day — 11 December 2026</title>
+<style>
+:root { color-scheme: dark;
+  --bg:#080b08; --fg:#c9f5d5; --bright:#7dffa4; --muted:#6aa87f; --dim:#4a7f5e;
+  --rule:#1e3327; --link:#79dfff; --warn:#ffb642; --warn-bg:#1e1505; --warn-fg:#ffdca6;
+  --note:#79dfff; --note-bg:#06181f;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scrollbar-color: var(--dim) var(--bg);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--fg); line-height: 1.6; font-family: var(--mono); font-size: 1rem;
+  overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at 50% -10%, #0f1c13 0%, var(--bg) 60%) no-repeat; }
+::selection { background: var(--bright); color: var(--bg); }
+main, header, footer { max-width: 76ch; margin: 0 auto; padding: 0 1rem; }
+main:focus { outline: none; }
+.skip { position: absolute; left: .5rem; top: -4rem; z-index: 10; padding: .5rem .75rem;
+  background: var(--bright); color: var(--bg); border: 0; }
+.skip:focus { top: .5rem; }
+header { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-top: 1.25rem; padding-bottom: .6rem; }
+header .brand { color: var(--bright); font-weight: 700; }
+header .brand::before { content: "root@sec:~$ "; color: var(--dim); font-weight: 400; }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+.nav a { border-bottom: 0; padding: .15rem 0; }
+.nav a::before { content: "["; color: var(--dim); }
+.nav a::after { content: "]"; color: var(--dim); }
+.nav a[aria-current="page"] { color: var(--bright); font-weight: 700; }
+.nav a:hover::before, .nav a:hover::after, .nav a:focus-visible::before, .nav a:focus-visible::after {
+  color: inherit; }
+a { color: var(--link); text-decoration: none; border-bottom: 1px dotted currentColor; }
+a:hover, a:focus-visible { background: var(--link); color: var(--bg); border-bottom-color: transparent; }
+:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+h1 { font-size: 1.4rem; line-height: 1.35; margin: 1.5rem 0 .75rem; color: var(--bright); }
+h1::before { content: "$ "; color: var(--dim); font-weight: 400; }
+h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 .5rem; color: var(--bright); }
+strong { color: var(--bright); }
+hr { border: 0; border-top: 1px dashed var(--rule); margin: 2rem 0; }
+code { color: var(--warn); }
+pre { border: 1px solid var(--rule); padding: .75rem; overflow-x: auto; }
+.summary { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+.summary::before { content: "// "; color: var(--dim); }
+.summary .warn { color: var(--warn); font-weight: 700; }
+.edition-status { border-left: 2px solid var(--dim); padding: .1rem 0 .1rem .9rem; margin: 0 0 1.5rem;
+  font-size: .875rem; color: var(--muted); }
+.edition-status p { margin: 0 0 .35rem; }
+.edition-status .kind { color: var(--fg); }
+.edition-status[data-state="due"], .edition-status[data-state="stale"],
+.edition-status[data-state="future"], .edition-status[data-state="invalid"] { border-left-color: var(--warn); }
+.age-status p { margin: .35rem 0 0; }
+.age-status .warn-line { color: var(--warn-fg); background: var(--warn-bg); border: 1px solid var(--warn);
+  padding: .5rem .75rem; }
+.age-status .warn-line strong { color: var(--warn); }
+.toc { margin: .35rem 0 0; }
+.toc ul { display: inline; list-style: none; margin: 0; padding: 0; }
+.toc li { display: inline; }
+.toc li + li::before { content: " \00B7 "; color: var(--dim); }
+.notice, .degraded { border: 1px solid; padding: .75rem 1rem; margin: 1.25rem 0; font-size: .9rem; }
+.notice::before, .degraded::before { display: block; letter-spacing: .12em; font-size: .75rem;
+  margin-bottom: .4rem; }
+.notice { border-color: var(--note); background: var(--note-bg); }
+.notice::before { content: "[ NOTICE ]"; color: var(--note); }
+.notice h2 { color: var(--note); font-size: .95rem; }
+.degraded { border-color: var(--warn); background: var(--warn-bg); color: var(--warn-fg); }
+.degraded::before { content: "[ !! DEGRADED ]"; color: var(--warn); }
+.degraded h2 { color: var(--warn); font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
+.degraded ul, .notice ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.degraded li, .notice li { padding-left: 2ch; text-indent: -2ch; }
+.degraded li::before { content: "! "; color: var(--warn); }
+.notice li::before { content: "- "; color: var(--note); }
+.standfirst { color: var(--fg); margin: 0 0 1.75rem; padding-left: 1rem; border-left: 2px solid var(--dim); }
+.article h2 { margin: 2rem 0 .75rem; }
+.article h2::before { content: "## "; color: var(--dim); }
+.article p { margin: 0 0 1.1rem; }
+.article ul, .article ol { padding-left: 2ch; }
+.article li { margin: 0 0 .35rem; }
+.article li::marker { color: var(--dim); }
+.block { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1.25rem; }
+.block > h2::before, .stories-block > h2::before { content: "## "; color: var(--dim); }
+.stories-block { margin-top: 1.5rem; }
+.block-intro { color: var(--muted); font-size: .875rem; margin: 0 0 1rem; }
+ol.stories { list-style: none; margin: 0; padding: 0; }
+ol.stories > li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.story-title { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; }
+.story-title::before { content: "[" attr(data-n) "] "; color: var(--dim); font-weight: 400; }
+.meta { color: var(--muted); font-size: .875rem; margin: 0 0 .45rem; }
+.excerpt { margin: .4rem 0 0; }
+.also { font-size: .875rem; color: var(--muted); margin: .5rem 0 0; }
+.filters { border: 1px solid var(--rule); padding: .75rem; margin: 0 0 1rem; font-size: .875rem; }
+.filters .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: flex-end; }
+.filters .field { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 1 1 12rem; }
+.filters label { color: var(--muted); }
+.filters input, .filters select, .filters button { font: inherit; font-size: 1rem; color: var(--fg); background: #0d140e;
+  border: 1px solid var(--dim); border-radius: 0; padding: .4rem .5rem; min-height: 2.75rem; max-width: 100%; }
+.filters button { cursor: pointer; color: var(--link); border-color: var(--link); flex: 0 0 auto; }
+.filters button:hover, .filters button:focus-visible { background: var(--link); color: var(--bg); }
+.filters .count { margin: .6rem 0 0; color: var(--fg); }
+.filters[data-active="true"] .count { color: var(--bright); }
+.filters .empty { padding: .5rem 0 0; }
+.vuln-list { list-style: none; margin: 0; padding: 0; }
+.vuln-list > li { color: var(--muted); font-size: .875rem; padding: .2rem 0; }
+.vuln-meta { margin: .35rem 0 0; }
+.vuln-meta > li::before { content: "> "; color: var(--dim); }
+.vuln-head span + span::before { content: " \00B7 "; color: var(--dim); }
+.vuln-summary .vuln-list > li { border-left: 2px solid var(--rule); padding: .5rem 0 .5rem .75rem; margin: 0 0 .75rem; }
+.vuln-summary .vuln-list > li.prio-known_exploited { border-left-color: var(--warn); }
+.vuln-summary .vuln-list > li.prio-critical { border-left-color: var(--bright); }
+.vuln-summary p { margin: .25rem 0; }
+.vuln-head { color: var(--fg); }
+.vuln-action { color: var(--fg); }
+.flag { color: var(--warn); }
+.coverage, .vuln-evidence { margin: .5rem 0; font-size: .875rem; color: var(--muted); }
+.coverage summary, .vuln-evidence summary { cursor: pointer; color: var(--link); padding: .2rem 0; }
+.vuln-evidence p { margin: .4rem 0; }
+.sources ul { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
+.sources li { padding: .3rem 0; border-top: 1px dashed var(--rule); color: var(--muted); }
+.sources .tag { display: inline-block; min-width: 9ch; color: var(--fg); }
+.sources .src-failed .tag, .sources .src-empty .tag, .sources .src-unknown .tag { color: var(--warn); }
+.sources p { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem; }
+table.cal { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 0 0 2rem; }
+table.cal caption { text-align: left; color: var(--bright); font-size: 1.05rem; padding: 1.5rem 0 .6rem; }
+table.cal caption::before { content: "## "; color: var(--dim); }
+table.cal caption .count { color: var(--muted); font-size: .875rem; }
+table.cal th { font-weight: 400; font-size: .75rem; letter-spacing: .1em; color: var(--muted);
+  padding: .35rem 0; text-align: center; }
+table.cal th abbr { text-decoration: none; }
+table.cal td { border: 1px solid var(--rule); padding: 0; text-align: center; font-size: .9rem; }
+table.cal td.pad { border-color: transparent; }
+table.cal td span, table.cal td a { display: block; padding: .6rem 0; }
+table.cal td.off { border-style: dashed; }
+table.cal td.off span { color: var(--muted); }
+table.cal td a { border-bottom: 0; }
+table.cal td a.article { color: var(--bright); font-weight: 700; }
+table.cal td.latest { outline: 2px dashed var(--muted); outline-offset: -4px; }
+table.cal td a:hover, table.cal td a:focus-visible { background: var(--link); color: var(--bg); }
+table.cal td a.article:hover, table.cal td a.article:focus-visible { background: var(--bright); }
+.legend { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem;
+  padding-bottom: 3rem; color: var(--muted); font-size: .875rem; }
+footer::before { content: "// "; color: var(--dim); }
+.empty { color: var(--muted); padding: 1rem 0; }
+.empty::before { content: "# "; color: var(--dim); }
+@media (max-width: 30rem) {
+  body { font-size: .95rem; }
+  h1 { font-size: 1.2rem; }
+  main, header, footer { padding: 0 .75rem; }
+  table.cal td { font-size: .85rem; }
+}
+@media print {
+  .skip, .filters, .nav { display: none !important; }
+  body { background: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<span class="brand">daily-security-news</span>
+<nav class="nav" aria-label="Site">
+<a href="index.html">latest</a>
+<a href="archive.html">archive</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>NemesIIS mass exploitation anchors a crowded KEV day</h1>
+<section class="edition-status" aria-label="Edition date and status" data-age data-role="edition" data-generated-at="2026-12-11T05:09:05.748Z">
+<p class="summary">8 of 60 stories written up · 12 sources configured; feeds 12 with entries · <a href="#edition-sources">source status</a> · generated 05:09 UTC</p>
+<p><strong>Edition 11 December 2026</strong> &middot; Generated <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time><span data-age-out hidden> (<span data-age-text></span>)</span>. Scheduled daily at 12:00 UTC; publication can be delayed.</p>
+<p class="kind"><strong>Stored edition</strong>: the permanent page for 11 December 2026. It is not updated after generation, so newer editions may exist; see <a href="index.html">latest</a> or the <a href="archive.html">archive</a>.</p>
+<div class="age-status" role="status"><p class="warn-line" data-age-when="future" hidden><strong>Clock mismatch.</strong> This page’s generation time is later than this device’s clock, so its age cannot be shown. Check the device’s date and time.</p><p class="warn-line" data-age-when="invalid" hidden><strong>Age unknown.</strong> The stored generation time could not be read.</p></div>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#edition-article">Article</a></li><li><a href="#edition-vulns">Vulnerability intelligence (7)</a></li><li><a href="#edition-stories-h">Also collected (52)</a></li><li><a href="#edition-sources">Source status</a></li></ul></nav>
+</section>
+
+<p class="standfirst">A critical .NET Framework code-injection flaw is being exploited at scale, with CISA noting known ransomware use, while fresh KEV entries cover Fortinet, Cisco, Palo Alto, Windows IIS, TeamCity and Linux kernel flaws. State unemployment portals and an FBI data theft lead the breach news, and researchers document new ICS malware used against water utilities.</p>
+<div class="article" id="edition-article">
+<h2>Actively exploited</h2>
+<p>The lead is CVE-2026-142748, a CVSS 9.8 Critical code-injection flaw in .NET Framework and ASP.NET/IIS deployments dubbed NemesIIS, now under mass exploitation against more than 2,200 hosts after public disclosure <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts</a>. NVD describes network code execution requiring no privileges or user interaction. CISA&#39;s KEV entry flags known ransomware campaign use; that is a risk signal, and the supplied evidence does not show ransomware in these attacks. A federal remediation deadline applies under CISA&#39;s guidance. <strong>Analysis:</strong> unauthenticated RCE, mass exploitation and a ransomware-associated KEV entry make this the clear priority.</p>
+<p>Fortinet&#39;s FortiManager and FortiAnalyzer authentication bypass, CVE-2026-147577, is also under active exploitation <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation</a>. The excerpt gives CVSS 9.6 and NVD gives 9.8; both are Critical. The CWE-287 flaw may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP/HTTPS requests. NVD lists FortiManager, FortiAnalyzer and cloud editions at 8.0.1–8.0.2 and 7.6.8 as affected. KEV ransomware use is unknown.</p>
+<p>CISA&#39;s four-entry KEV update includes three detailed in the supplied excerpt <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a>. CVE-2026-0342 is a High (8.3) PAN-OS SAML flaw that can let an unauthenticated attacker cause firewall denial of service—repeated attempts can force maintenance mode—or make unauthorized requests to internal services; Cloud NGFW is not affected. CVE-2026-105519 is a High (8.1), high-complexity IIS path-equivalence flaw that can lead to network code execution. CVE-2026-136858 is a Critical (9.1) TeamCity authentication bypass during agent registration that allows takeover of authorized build agents; versions before 2026.3, 2026.2.3 and 2026.1.7 are affected. All three are KEV-listed.</p>
+<p>Cisco Secure Email Gateway&#39;s AsyncOS Anti-Spam code-injection flaw, CVE-2026-131530, is being exploited for root command execution <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html">Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access</a>. CVSS is 6.5 (Medium), but Cisco rates the advisory Critical because chained weaknesses can raise impact to root. An attacker can send a crafted email with code hidden in SMTP headers, with no authentication required. It is KEV-listed.</p>
+<p>The Linux kernel BPF reuseport race condition CVE-2026-52910 is High (7.8) and needs local access with low privileges, but can yield root code execution <a href="https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/">Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV</a>. The story links targeting to LLM-assisted attacks without further supplied detail. NVD lists multiple kernel branches from 4.5 onward, plus some Red Hat Enterprise Linux and Siemens SIMATIC configurations. It is KEV-listed.</p>
+<h2>Breaches</h2>
+<p>Texas&#39;s workforce agency has confirmed a cyber incident behind a days-long unemployment portal outage, and Maryland has also confirmed an incident, amid reports of hijacked claimant accounts and attacks on unemployment systems in at least 17 states <a href="https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/">Texas, Maryland confirm cyber incidents as unemployment sites go dark</a>. The U.S. Labor Department has opened a criminal probe. No cause or actor was supplied; <strong>Analysis:</strong> the account-hijacking reports point at identity exposure, but that remains unconfirmed.</p>
+<p>The FBI told Congress that at least 100,000 people had sensitive data compromised in an attack by the ShinyHunters extortion gang, and warned the true total will likely be significantly higher <a href="https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/">ShinyHunters FBI breach exposed sensitive data of at least 100,000 people</a>. No vulnerability details were supplied.</p>
+<h2>Research</h2>
+<p>TurnTag, a newly documented ICS malware family, was used in attacks on the U.S. water sector and manipulated values in Rockwell Automation CompactLogix and ControlLogix controllers <a href="https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/">New TurnTag ICS malware changed settings in attacks on water utilities</a>. No CVE, attribution or remediation detail was supplied. <strong>Analysis:</strong> direct controller manipulation is more consequential than commodity IT malware, but operational impact is not established.</p>
+
+</div>
+<section class="block vuln-summary" id="edition-vulns" aria-labelledby="edition-vulns-h">
+<h2 id="edition-vulns-h">Vulnerability intelligence</h2>
+<p class="block-intro">CVEs named in the stories this article covers that CISA lists as known exploited (KEV) or NVD rates High or Critical: KEV listings first, then by NVD CVSS score. Each source is shown as retrieved at the time given, not live.</p>
+<ul class="vuln-list"><li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span><span>CISA ransomware use: Known</span></p><p>Mentioned in: <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts</a> (The Hacker News)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">CVE-2026-147577</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation</a> (The Hacker News)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-13 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">CVE-2026-136858</a></span><span>CVSS 9.1 (3.1)</span><span>Critical</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a> (CISA Advisories)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-13 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">CVE-2026-0342</a></span><span>CVSS 8.3 (4.0)</span><span>High</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a> (CISA Advisories)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-24 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">CVE-2026-105519</a></span><span>CVSS 8.1 (3.1)</span><span>High</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a> (CISA Advisories)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-13 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">CVE-2026-52910</a></span><span>CVSS 7.8 (3.1)</span><span>High</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/">Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV</a> (SecurityWeek)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a></span><span>CVSS 6.5 (3.1)</span><span>Medium</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html">Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access</a> (The Hacker News)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+</section>
+<section class="block" aria-labelledby="edition-stories-h">
+<h2 id="edition-stories-h">Also collected in this edition</h2>
+<div class="filters" role="search" aria-label="Filter these stories" data-filters data-filter-target="edition-stories" hidden>
+<div class="controls">
+<div class="field"><label for="edition-stories-q">Search text</label><input id="edition-stories-q" type="search" data-filter="q" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label for="edition-stories-priority">Vulnerability priority</label><select id="edition-stories-priority" data-filter="priority"><option value="">All stories (52)</option><option value="cve">Mentions any CVE (11)</option><option value="high">High, Critical or CISA KEV (10)</option><option value="critical">Critical or CISA KEV (10)</option><option value="known_exploited">CISA KEV (known exploited) (8)</option></select></div>
+<div class="field"><label for="edition-stories-source">Source</label><select id="edition-stories-source" data-filter="source"><option value="">All sources (52)</option><option value="bleepingcomputer">BleepingComputer (11)</option><option value="cisa-advisories">CISA Advisories (8)</option><option value="talos">Cisco Talos (2)</option><option value="darkreading">Dark Reading (5)</option><option value="projectzero">Google Project Zero (1)</option><option value="microsoft-security">Microsoft Security (1)</option><option value="securelist">Securelist (1)</option><option value="securityweek">SecurityWeek (9)</option><option value="thehackernews">The Hacker News (9)</option><option value="therecord">The Record (5)</option></select></div><button type="button" data-filter-reset>Reset filters</button>
+</div>
+<p class="count" role="status" data-filter-count>Showing all 52 stories.</p>
+<p class="empty" data-filter-empty hidden>No stories match. Choose “Reset filters” to show all 52 stories again.</p>
+</div>
+<ol class="stories" id="edition-stories">
+<li id="s1" data-story data-source="talos" data-priority="known_exploited">
+<p class="story-title" data-n="01"><a href="https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/">Microsoft Releases Update to Address CVE-2026-105519</a></p>
+<p class="meta">Cisco Talos · <time datetime="2026-12-11T01:30:30.000Z">11 December 2026 01:30 UTC</time></p>
+<p class="excerpt">Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS. This critical remote code execution (RCE) vulnerability has already been exploited in the wild and organizations should apply the applicable patches immediately. It has also been added to the</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">CVE-2026-105519</a></span><span>CVSS 8.1 (3.1)</span><span>High</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-13 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s2" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="02"><a href="https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/">Exposed ransomware server reveals 238 compromised FortiGate firewalls</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T23:15:51.000Z">10 December 2026 23:15 UTC</time></p>
+<p class="excerpt">An exposed ransomware staging server has revealed a threat actor&#39;s compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks. [...]</p>
+
+</li>
+<li id="s3" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="03"><a href="https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/">New Palo Alto Networks PAN-OS flaw actively targeted in attacks</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T22:37:40.000Z">10 December 2026 22:37 UTC</time></p>
+<p class="excerpt">Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances. [...]</p>
+
+</li>
+<li id="s4" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="04"><a href="https://therecord.media/researchers-find-novel-paragon-spyware-persistent-snooping-thailand">Researchers find novel Paragon spyware allowing unique ‘persistent’ snooping</a></p>
+<p class="meta">The Record · <time datetime="2026-12-10T22:01:00.000Z">10 December 2026 22:01 UTC</time></p>
+<p class="excerpt">Researchers said the phone of Thai opposition politician Natthaphong Ruengpanyawut was infected with a dangerous new spyware strain.</p>
+
+</li>
+<li id="s5" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="05"><a href="https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games">Researchers Trick Offensive AI Agents Into Playing Video Games</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-10T21:43:49.000Z">10 December 2026 21:43 UTC</time></p>
+<p class="excerpt">The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.</p>
+
+</li>
+<li id="s7" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="06"><a href="https://www.darkreading.com/endpoint-security/who-knew-dna-good-secure-data-storage">Who Knew DNA Could Secure Data Storage?</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-10T20:38:29.000Z">10 December 2026 20:38 UTC</time></p>
+<p class="excerpt">New futuristic technology can replace hard drives and tapes with blocks of DNA to cope with artificial intelligence-driven data growth and heightened security concerns.</p>
+
+</li>
+<li id="s8" data-story data-source="microsoft-security" data-priority="none">
+<p class="story-title" data-n="07"><a href="https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424">From first alert to verified outcome: How to operationalize Microsoft Perception</a></p>
+<p class="meta">Microsoft Security · <time datetime="2026-12-10T20:37:18.000Z">10 December 2026 20:37 UTC</time></p>
+<p class="excerpt">How to operationalize Microsoft Perception in five steps: get ready, start with your SOC, expand into proactive protection, validate your first week, and measure impact. The post From first alert to verified outcome: How to operationalize Microsoft Perception appeared first on Microsoft Security Blog.</p>
+
+</li>
+<li id="s9" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="08"><a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/">Microsoft releases emergency patch for new IIS zero-day exploited in attacks</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T20:18:19.000Z">10 December 2026 20:18 UTC</time></p>
+<p class="excerpt">Microsoft has released emergency out-of-band security updates to patch a new critical Internet Information Services (IIS) vulnerability that attackers exploited in zero-day attacks. [...]</p>
+
+</li>
+<li id="s11" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="09"><a href="https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk">Sharing Isn&#39;t Caring: Break One System, Chill a Whole Industry</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-10T19:38:50.000Z">10 December 2026 19:38 UTC</time></p>
+<p class="excerpt">Entire industries are increasingly relying on the same operational technology and software supply chains, which is driving up the economic impact of cyberattacks, experts warn.</p>
+
+</li>
+<li id="s12" data-story data-source="talos" data-priority="none">
+<p class="story-title" data-n="10"><a href="https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/">Planning for the holidays, and your next cybersecurity event</a></p>
+<p class="meta">Cisco Talos · <time datetime="2026-12-10T19:00:00.000Z">10 December 2026 19:00 UTC</time></p>
+<p class="excerpt">Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team&#39;s hard work during this busy season.</p>
+
+</li>
+<li id="s13" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="11"><a href="https://therecord.media/national-cyber-director-trump">Trump cyber chief nominee vows to address escalating threats, dodges questions about 2020 election</a></p>
+<p class="meta">The Record · <time datetime="2026-12-10T18:45:00.000Z">10 December 2026 18:45 UTC</time></p>
+<p class="excerpt">President Donald Trump’s nominee to be the next White House cyber czar offered vague plans on how to address the rise of AI-enabled hacks and restore the hollowed-out federal cyber workforce.</p>
+
+</li>
+<li id="s15" data-story data-source="thehackernews" data-priority="known_exploited">
+<p class="story-title" data-n="12"><a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html">Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T18:18:28.000Z">10 December 2026 18:18 UTC</time></p>
+<p class="excerpt">Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. &quot;An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">CVE-2026-0342</a></span><span>CVSS 8.3 (4.0)</span><span>High</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-24 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s16" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="13"><a href="https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html">ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T18:07:02.000Z">10 December 2026 18:07 UTC</time></p>
+<p class="excerpt">How much of a cyber attack can happen without anything looking out of place? Quite a bit, judging by this week&#39;s stories. Even a genuine website, a routine software update, or a tool meant to stop malware can end up helping the wrong people. There’s also a strange gap between what attackers are already doing with AI and what researchers are still trying to understand about it. Meanwhile, some</p>
+
+</li>
+<li id="s17" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="14"><a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html">Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T17:43:18.000Z">10 December 2026 17:43 UTC</time></p>
+<p class="excerpt">Unpatched flaws in orjson, a widely used JSON library for Python, can let attackers run their own code and change what applications read from the JSON they parse, the security firm Trail of Bits and OpenAI said today. The attacks work when an application serializes or parses data that an attacker can influence, and both teams demonstrated them in testing. No fixed orjson release exists, and the</p>
+
+</li>
+<li id="s18" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="15"><a href="https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/">Threat hunting with Wazuh: Finding threats that evade detection</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T17:28:06.000Z">10 December 2026 17:28 UTC</time></p>
+<p class="excerpt">Attackers increasingly use stolen credentials, legitimate system tools, and cloud services to evade automated security detection. Wazuh explains how proactive threat hunting can uncover compromised AWS access keys, eBPF-based Linux attacks, and Windows persistence techniques. [...]</p>
+
+</li>
+<li id="s19" data-story data-source="bleepingcomputer" data-priority="known_exploited">
+<p class="story-title" data-n="16"><a href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/">Fortinet warns of critical FortiManager flaw exploited in attacks</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T17:14:11.000Z">10 December 2026 17:14 UTC</time></p>
+<p class="excerpt">Fortinet is warning customers that hackers are exploiting a critical authentication bypass vulnerability (CVE-2026-147577) in FortiManager and FortiAnalyzer. [...]</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">CVE-2026-147577</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-13 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s20" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="17"><a href="https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches">Raskin demands answers from FBI director over hacks that compromised sensitive data</a></p>
+<p class="meta">The Record · <time datetime="2026-12-10T17:09:00.000Z">10 December 2026 17:09 UTC</time></p>
+<p class="excerpt">In a letter addressed to Patel on Wednesday, Rep. Jamie Raskin of Maryland asked him to appear before the committee by the end of the year.</p>
+
+</li>
+<li id="s21" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="18"><a href="https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another">Emperador Ransomware Attack Spills From One Company to Another</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-10T16:33:02.000Z">10 December 2026 16:33 UTC</time></p>
+<p class="excerpt">The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.</p>
+
+</li>
+<li id="s22" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="19"><a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html">Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T16:23:21.000Z">10 December 2026 16:23 UTC</time></p>
+<p class="excerpt">Two flaws in the Linux kernel&#39;s TCP/IP code can let an ordinary local user gain root on an unpatched machine, security researcher Hyunwoo Kim reported yesterday. His exploits did not need a user namespace, a kernel feature that defenders often restrict to make this kind of attack harder. Fixes for both are already in the main Linux branches. The flaws sit in how the kernel handles network</p>
+
+</li>
+<li id="s23" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="20"><a href="https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/">Exploitation of NemesIIS .NET Framework Flaw Surges</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T15:31:31.000Z">10 December 2026 15:31 UTC</time></p>
+<p class="excerpt">More than 2,200 servers across over 2,000 organizations have been affected as attackers diversify their payloads. The post Exploitation of NemesIIS .NET Framework Flaw Surges appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s25" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="21"><a href="https://therecord.media/nestle-data-breach-two-groups-claim-hack">Nestlé confirms data breach after two hacking groups claim responsibility</a></p>
+<p class="meta">The Record · <time datetime="2026-12-10T14:21:00.000Z">10 December 2026 14:21 UTC</time></p>
+<p class="excerpt">Two cybercrime groups claimed data breaches of food and beverage giant Nestlé. The Swiss company confirmed a data breach but did not offer more specifics.</p>
+
+</li>
+<li id="s26" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="22"><a href="https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms">Major Australian grocery chain takes down online platforms following cyber incident</a></p>
+<p class="meta">The Record · <time datetime="2026-12-10T14:10:00.000Z">10 December 2026 14:10 UTC</time></p>
+<p class="excerpt">The company’s CEO said at a press conference that there is no timeframe for when systems will be restored.</p>
+
+</li>
+<li id="s27" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="23"><a href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/">Nestlé confirms cyberattack impacting customer, partner data</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T14:04:41.000Z">10 December 2026 14:04 UTC</time></p>
+<p class="excerpt">Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners. [...]</p>
+
+</li>
+<li id="s29" data-story data-source="securelist" data-priority="known_exploited">
+<p class="story-title" data-n="24"><a href="https://securelist.com/tr/cve-2026-142748-nemesiis/122238/">Critical RCE vulnerability in Microsoft IIS ASP.NET (CVE-2026-142748)</a></p>
+<p class="meta">Securelist · <time datetime="2026-12-10T14:00:31.000Z">10 December 2026 14:00 UTC</time></p>
+<p class="excerpt">Analysis of the critical NemesIIS RCE vulnerability (CVE-2026-142748, CVSS 9.8) in .NET Framework-based ASP.NET: affected IIS and Windows Server versions, attack mechanics, and detection methods.</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span><span>CISA ransomware use: Known</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s30" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="25"><a href="https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/">Nestle Confirms Hackers Accessed Employee and Consumer Data</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T13:25:16.000Z">10 December 2026 13:25 UTC</time></p>
+<p class="excerpt">The food and beverage giant is notifying affected individuals and authorities after confirming unauthorized access to company data. The post Nestle Confirms Hackers Accessed Employee and Consumer Data appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s31" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="26"><a href="https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/">AI Attacks Hit at Least 17 States’ Unemployment Systems and 7 Take Portals Offline, AP Source Says</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T12:29:25.000Z">10 December 2026 12:29 UTC</time></p>
+<p class="excerpt">The outages follow several high-profile cyberattacks that appeared to involve artificial intelligence tools, which have grown dramatically in capability. The post AI Attacks Hit at Least 17 States’ Unemployment Systems and 7 Take Portals Offline, AP Source Says appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s32" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="27"><a href="https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/">ChatGPT web and Codex are experiencing outages, OpenAI is rolling out a fix</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T12:15:11.000Z">10 December 2026 12:15 UTC</time></p>
+<p class="excerpt">ChatGPT is experiencing elevated errors on the web, with users reporting difficulties loading conversations, accessing Projects, GPTs, and other features. OpenAI has also confirmed problems affecting Codex Web. [...]</p>
+
+</li>
+<li id="s33" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="28"><a href="https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/">10th Known ICS Malware ‘Turntag’ Hit Hundreds of PLCs</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T12:14:25.000Z">10 December 2026 12:14 UTC</time></p>
+<p class="excerpt">The newly documented Turntag malware was used in a campaign that targeted over 2,000 industrial controllers worldwide. The post 10th Known ICS Malware ‘Turntag’ Hit Hundreds of PLCs appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s35" data-story data-source="cisa-advisories" data-priority="known_exploited">
+<p class="story-title" data-n="29"><a href="https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching">Critical Vulnerability Impacting ASP.NET and .NET Framework Requires Immediate Patching</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">Purpose CISA strongly urges organizations to patch a critical vulnerability affecting ASP.NET on Microsoft .NET Framework hosted on Internet Information Services (IIS). CVE-2026-142748, known as “NemesIIS,” is a code-injection vulnerability that can allow unauthenticated remote code execution by sending a specially crafted HTTP request to an affected IIS/ASP.NET server, including default…</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span><span>CISA ransomware use: Known</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s36" data-story data-source="cisa-advisories" data-priority="none">
+<p class="story-title" data-n="30"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01">Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition. The following versions of Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition are affected: AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17| =5.0.0| =4.0.17| =5.0.0| =4.0.17| =5.0.0| =4.0.23| =5.0.0| =4.0.0| =5.0.0| =3.4.6| =4.0.17| =5.0.0|…</p>
+
+</li>
+<li id="s37" data-story data-source="cisa-advisories" data-priority="critical">
+<p class="story-title" data-n="31"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02">CyberPower Systems PowerPanel Business Edition (PPBE)</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to upload and execute arbitrary code. The following versions of CyberPower Systems PowerPanel Business Edition (PPBE) are affected: PowerPanel Business 4.12.4 (CVE-2026-120992, CVE-2026-123004) CVSS Vendor Equipment v3 9.1 CyberPower PowerPanel Business 2 Vulnerabilities Unrestricted Upload of File with…</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123004">CVE-2026-123004</a></span><span>CVSS 9.4 (4.0)</span><span>Critical</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123004">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120992">CVE-2026-120992</a></span><span>CVSS 8.2 (4.0)</span><span>High</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120992">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s38" data-story data-source="cisa-advisories" data-priority="cve">
+<p class="story-title" data-n="32"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-03">Dynon SkyView HDX EFIS</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to execute unauthorized commands, which would impact the confidentiality, integrity, and availability of the product. The following versions of Dynon SkyView HDX EFIS are affected: SkyView HDX SV-HDX1100 &lt;=16.7.2.12073 (CVE-2026-126927, CVE-2026-126928, CVE-2026-126929, CVE-2026-126930) SkyView HDX…</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span>CVE-2026-126927</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126927">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span>CVE-2026-126928</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126928">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span>CVE-2026-126929</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126929">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span>CVE-2026-126930</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126930">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s39" data-story data-source="cisa-advisories" data-priority="none">
+<p class="story-title" data-n="33"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04">Sungrow Logger1000A</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of these vulnerabilities could allow for an attacker to execute arbitrary code, gain unauthorized access to privileged accounts, or access hard-coded credentials. The following versions of Sungrow Logger1000A are affected: Logger1000A CVSS Vendor Equipment v3 9.9 Sungrow Logger1000A 4 Vulnerabilities Use of Hard-coded Credentials, Hidden Functionality,…</p>
+
+</li>
+<li id="s40" data-story data-source="cisa-advisories" data-priority="critical">
+<p class="story-title" data-n="34"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05">Sunhillo Sureline</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device. The following versions of Sunhillo Sureline are affected: Sureline &lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2026-112352, CVE-2026-119676, CVE-2026-91031) CVSS Vendor Equipment v3 9.8 Sunhillo…</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112352">CVE-2026-112352</a></span><span>CVSS 9.1 (4.0)</span><span>Critical</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112352">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112350">CVE-2026-112350</a></span><span>CVSS 8.7 (4.0)</span><span>High</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112350">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112351">CVE-2026-112351</a></span><span>CVSS 8.7 (4.0)</span><span>High</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112351">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span>CVE-2026-105819</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105819">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span>CVE-2026-119676</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119676">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span>CVE-2026-91031</span><span>NVD record not found</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-91031">NVD</a>: not in retrieved source; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s41" data-story data-source="cisa-advisories" data-priority="none">
+<p class="story-title" data-n="35"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06">Systerel S2OPC</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry. The following versions of Systerel S2OPC are affected: S2OPC &gt;=1.0.0| =1.0.0|&lt;1.7.4 Product Status: known_affected Remediations Vendor fix Systerel recommends users update to S2OPC 1.7.4 (https://gitlab.com/systerel/S2OPC/-/work_items/1847). Only Discovery Server deployments are…</p>
+
+</li>
+<li id="s42" data-story data-source="cisa-advisories" data-priority="none">
+<p class="story-title" data-n="36"><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01">Mindray TE5, TE7, TE7 Max Ultrasound Machines</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-10T12:00:00.000Z">10 December 2026 12:00 UTC</time></p>
+<p class="excerpt">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to utilize an insecure update mechanism, obtain sensitive information, and use hard-coded credentials. The following versions of Mindray TE5, TE7, TE7 Max Ultrasound Machines are affected: TE7 Max =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0| =5.0.0|…</p>
+
+</li>
+<li id="s43" data-story data-source="securityweek" data-priority="known_exploited">
+<p class="story-title" data-n="37"><a href="https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/">Fortinet Warns of Exploited FortiManager Vulnerability</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T11:32:54.000Z">10 December 2026 11:32 UTC</time></p>
+<p class="excerpt">Tracked as CVE-2026-147577, the critical-severity improper authentication flaw can be exploited via crafted HTTP or HTTPS requests. The post Fortinet Warns of Exploited FortiManager Vulnerability appeared first on SecurityWeek.</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">CVE-2026-147577</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-13 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s44" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="38"><a href="https://www.darkreading.com/vulnerabilities-threats/glucose-monitor-bugs-fatal-overdoses">Glucose Monitor Bugs Could Open Door to Fatal Overdoses</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-10T11:20:00.000Z">10 December 2026 11:20 UTC</time></p>
+<p class="excerpt">Diabetes monitors can be hacked, but certain Chinese IoT vendors aren&#39;t rushing to fix them. This poses a real, if not likely, risk to diabetes patients, especially those using automatic insulin pumps.</p>
+
+</li>
+<li id="s45" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="39"><a href="https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html">The Hacker&#39;s Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T11:19:29.000Z">10 December 2026 11:19 UTC</time></p>
+<p class="excerpt">Your security team sees PowerShell running on an endpoint. It&#39;s a legitimate Windows utility, used every day by IT administrators. But this time, it could be an attacker. How would your team tell the difference? In Bitdefender&#39;s 2025 analysis of 700,000 incidents, living-off-the-land (LOTL) binaries appeared in 84% of attacks. Yet malicious activity represents only a tiny fraction of everyday</p>
+
+</li>
+<li id="s46" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="40"><a href="https://www.securityweek.com/2027-prediction-the-agentic-ai-pendulum-swings-back-toward-human-control/">2027 Prediction: The Agentic AI Pendulum Swings Back Toward Human Control</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T11:00:00.000Z">10 December 2026 11:00 UTC</time></p>
+<p class="excerpt">Organizations will increasingly recognize that maximizing autonomy without establishing appropriate safeguards introduces a level of risk that can outweigh the anticipated productivity gains. The post 2027 Prediction: The Agentic AI Pendulum Swings Back Toward Human Control appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s47" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="41"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/">Microsoft fixes printing issues triggered by security updates</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T10:52:26.000Z">10 December 2026 10:52 UTC</time></p>
+<p class="excerpt">Microsoft has fixed a known issue that breaks printing for documents with complex formatting after installing the November 2026 Windows security updates. [...]</p>
+
+</li>
+<li id="s48" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="42"><a href="https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/">F5 Patches Exploited BIG-IP APM, AI Security Vulnerabilities</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T10:47:11.000Z">10 December 2026 10:47 UTC</time></p>
+<p class="excerpt">The security defects could lead to remote code execution (RCE) or server-side request forgery (SSRF) attacks. The post F5 Patches Exploited BIG-IP APM, AI Security Vulnerabilities appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s49" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="43"><a href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html">Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T10:45:54.000Z">10 December 2026 10:45 UTC</time></p>
+<p class="excerpt">Microsoft haș disclosed details of a ClickFix campaign targeting cryptocurrency users to install a malicious browser extension and abuse a legitimate artificial intelligence (AI) coding agent. &quot;The campaign uses a fake CAPTCHA to instruct targets to paste a PowerShell command into the Windows Run dialog box,&quot; the tech giant said. &quot;The command downloads an installer that adds a malicious PDF</p>
+
+</li>
+<li id="s50" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="44"><a href="https://www.securityweek.com/xage-security-raises-65-million-to-expand-zero-trust-platform/">Xage Security Raises $65 Million to Expand Zero Trust Platform</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T10:00:00.000Z">10 December 2026 10:00 UTC</time></p>
+<p class="excerpt">The critical infrastructure security company extends its access controls to enterprise AI agents. The post Xage Security Raises $65 Million to Expand Zero Trust Platform appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s51" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="45"><a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/">Cisco warns of new Secure Email Gateway zero-day exploited in attacks</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T09:44:22.000Z">10 December 2026 09:44 UTC</time></p>
+<p class="excerpt">Cisco warned customers to patch an actively exploited AsyncOS zero-day flaw that lets attackers gain root-level command execution on Secure Email Gateways. [...]</p>
+
+</li>
+<li id="s52" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="46"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/">Microsoft confirms Bluetooth issues after December Windows updates</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T08:40:20.000Z">10 December 2026 08:40 UTC</time></p>
+<p class="excerpt">Microsoft has confirmed that this month&#39;s Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices. [...]</p>
+
+</li>
+<li id="s54" data-story data-source="projectzero" data-priority="none">
+<p class="story-title" data-n="47"><a href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html">Testing ubiquitous binary formats, Part 1: zlib(s)</a></p>
+<p class="meta">Google Project Zero · <time datetime="2026-12-10T08:00:00.000Z">10 December 2026 08:00 UTC</time></p>
+<p class="excerpt">Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases. With both of these methods, I noticed that verifying assumptions I had about the codebase (by writing tests…</p>
+
+</li>
+<li id="s55" data-story data-source="securityweek" data-priority="known_exploited">
+<p class="story-title" data-n="48"><a href="https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/">Cisco Warns of Another Exploited Secure Email Gateway Vulnerability</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-10T07:40:54.000Z">10 December 2026 07:40 UTC</time></p>
+<p class="excerpt">The vulnerability, tracked as CVE-2026-131530, can be exploited by an unauthenticated remote attacker to execute arbitrary code with root privileges. The post Cisco Warns of Another Exploited Secure Email Gateway Vulnerability appeared first on SecurityWeek.</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a></span><span>CVSS 6.5 (3.1)</span><span>Medium</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s56" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="49"><a href="https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/">Critical NemesIIS Microsoft flaw now widely exploited in attacks</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-10T07:35:31.000Z">10 December 2026 07:35 UTC</time></p>
+<p class="excerpt">Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday. [...]</p>
+
+</li>
+<li id="s57" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="50"><a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html">Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T07:27:01.000Z">10 December 2026 07:27 UTC</time></p>
+<p class="excerpt">A critical flaw in Apache HTTP Server&#39;s HTTP/2 module allows a remote attacker to corrupt the server&#39;s memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client&#39;s address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation</p>
+
+</li>
+<li id="s58" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="51"><a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T06:41:22.000Z">10 December 2026 06:41 UTC</time></p>
+<p class="excerpt">Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET</p>
+
+</li>
+<li id="s59" data-story data-source="thehackernews" data-priority="known_exploited">
+<p class="story-title" data-n="52"><a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-10T06:25:53.000Z">10 December 2026 06:25 UTC</time></p>
+<p class="excerpt">Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. &quot;When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a></span><span>CVSS 8.5 (4.0)</span><span>High</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">NVD</a>: record found; retrieved <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-23 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+</ol>
+</section>
+<section class="block sources" id="edition-sources" aria-labelledby="edition-sources-h">
+<h2 id="edition-sources-h">Source status</h2>
+<p>All 12 configured sources have a recorded result: 12 with entries, 0 empty, 0 failed. Failures are listed first.</p>
+<p>Counts precede date validation, deduplication and the seven-day news window. A successful fetch does not establish that a source has new reporting.</p>
+<ul><li class="src-ok"><span class="tag">FETCHED</span> Krebs on Security: 10 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> BleepingComputer: 15 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> The Hacker News: 50 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> The Record: 5 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> SecurityWeek: 10 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Dark Reading: 50 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> CISA Advisories: 30 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Google Project Zero: 10 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Securelist: 10 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Cisco Talos: 15 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Unit 42: 15 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Microsoft Security: 10 entries collected; checked <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>.</li></ul>
+<p>No collected entries were excluded during normalization.</p>
+</section>
+</main>
+<footer>Edition generated <time datetime="2026-12-11T05:09:05.748Z">11 December 2026 05:09 UTC</time>; this page shows that run and is not regenerated with newer data. Stored record: <a href="editions/2026-12-11.json">editions/2026-12-11.json</a>.</footer>
+<script>(function () {
+"use strict";
+var ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+var GRACE = 7200000;
+var SKEW = 300000;
+var DAY = 86400000;
+var RANK = { none: 0, cve: 1, high: 2, critical: 3, known_exploited: 4 };
+function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function parseTime(value) {
+  if (typeof value !== "string" || !ISO.test(value)) return NaN;
+  var ms = Date.parse(value);
+  return isFinite(ms) ? ms : NaN;
+}
+function result(state, ageMs) { return { state: state, ageMs: ageMs }; }
+function ageState(role, generatedMs, dueMs, nowMs) {
+  var hasGen = isFinite(generatedMs);
+  var hasDue = role !== "edition" && isFinite(dueMs);
+  if (!isFinite(nowMs)) return result("invalid", NaN);
+  if (hasGen && generatedMs - nowMs > SKEW) return result("future", NaN);
+  if (hasDue && dueMs - nowMs > 1.5 * DAY) return result("future", NaN);
+  var age = hasGen ? Math.max(0, nowMs - generatedMs) : NaN;
+  if (!hasDue) return result(hasGen ? "ok" : "invalid", age);
+  if (nowMs < dueMs) return result("current", age);
+  if (nowMs < dueMs + GRACE) return result("due", age);
+  return result("stale", age);
+}
+function plural(n, unit) { return n + " " + unit + (n === 1 ? "" : "s"); }
+function formatAge(ms) {
+  if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "";
+  var minutes = Math.floor(ms / 60000);
+  if (minutes < 1) return "less than a minute ago";
+  if (minutes < 60) return plural(minutes, "minute") + " ago";
+  var hours = Math.floor(minutes / 60);
+  if (hours < 48) return plural(hours, "hour") + " ago";
+  return plural(Math.floor(hours / 24), "day") + " ago";
+}
+function queryTokens(query) {
+  var parts = String(query == null ? "" : query).toLowerCase().split(/\s+/);
+  var out = [];
+  for (var i = 0; i < parts.length && out.length < 20; i++) if (parts[i]) out.push(parts[i]);
+  return out;
+}
+function storyMatches(story, filter) {
+  var want = filter.priority || "";
+  if (want && own(RANK, want)) {
+    var have = own(RANK, story.priority) ? RANK[story.priority] : 0;
+    if (want === "known_exploited" ? story.priority !== "known_exploited" : have < RANK[want]) return false;
+  }
+  if (filter.source && story.source !== filter.source) return false;
+  for (var i = 0; i < filter.tokens.length; i++) {
+    if (story.text.indexOf(filter.tokens[i]) === -1) return false;
+  }
+  return true;
+}
+function countText(shown, total) {
+  var noun = total === 1 ? " story." : " stories.";
+  if (total === 0) return "There are no stories in this list.";
+  if (shown === total) return "Showing all " + total + noun;
+  if (shown === 0) return "No stories match these filters (0 of " + total + ").";
+  return "Showing " + shown + " of " + total + noun;
+}
+var logic = {
+  parseTime: parseTime, ageState: ageState, formatAge: formatAge,
+  queryTokens: queryTokens, storyMatches: storyMatches, countText: countText
+};
+
+if (typeof document === "undefined" || !document.querySelectorAll) return;
+var ages = [];
+var filters = [];
+function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i]); }
+function show(el, on) { if (el && el.hidden === on) el.hidden = !on; }
+function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+function refreshAges() {
+  var now = Date.now();
+  each(ages, function (box) {
+    var r = logic.ageState(
+      box.getAttribute("data-role") || "edition",
+      logic.parseTime(box.getAttribute("data-generated-at")),
+      logic.parseTime(box.getAttribute("data-next-due")),
+      now
+    );
+    if (box.getAttribute("data-state") !== r.state) box.setAttribute("data-state", r.state);
+    var text = logic.formatAge(r.ageMs);
+    each(box.querySelectorAll("[data-age-text]"), function (el) { setText(el, text); });
+    each(box.querySelectorAll("[data-age-out]"), function (el) { show(el, text !== ""); });
+    each(box.querySelectorAll("[data-age-when]"), function (el) {
+      show(el, el.getAttribute("data-age-when") === r.state);
+    });
+  });
+}
+function bindFilters(box) {
+  var list = document.getElementById(box.getAttribute("data-filter-target") || "");
+  if (!list) return;
+  var q = box.querySelector('[data-filter="q"]');
+  var priority = box.querySelector('[data-filter="priority"]');
+  var source = box.querySelector('[data-filter="source"]');
+  var reset = box.querySelector("[data-filter-reset]");
+  var count = box.querySelector("[data-filter-count]");
+  var empty = box.querySelector("[data-filter-empty]");
+  var stories = [];
+  each(list.querySelectorAll("li[data-story]"), function (el) {
+    stories.push({
+      el: el,
+      text: String(el.textContent || "").toLowerCase(),
+      source: el.getAttribute("data-source") || "",
+      priority: el.getAttribute("data-priority") || "none"
+    });
+  });
+  function value(el) { return el ? String(el.value || "") : ""; }
+  function apply() {
+    var f = { tokens: logic.queryTokens(value(q)), priority: value(priority), source: value(source) };
+    var shown = 0;
+    each(stories, function (s) {
+      var ok = logic.storyMatches(s, f);
+      if (ok) shown++;
+      show(s.el, ok);
+    });
+    setText(count, logic.countText(shown, stories.length));
+    show(empty, shown === 0 && stories.length > 0);
+    var active = f.tokens.length > 0 || f.priority !== "" || f.source !== "";
+    box.setAttribute("data-active", active ? "true" : "false");
+  }
+  if (q) q.addEventListener("input", apply);
+  each([priority, source], function (el) {
+    if (!el) return;
+    el.addEventListener("change", apply);
+    el.addEventListener("input", apply);
+  });
+  if (reset) reset.addEventListener("click", function () {
+    if (q) q.value = "";
+    if (priority) priority.value = "";
+    if (source) source.value = "";
+    apply();
+  });
+  filters.push(apply);
+  box.hidden = false;
+  apply();
+}
+each(document.querySelectorAll("[data-age]"), function (el) { ages.push(el); });
+each(document.querySelectorAll("[data-filters]"), bindFilters);
+refreshAges();
+function resume() {
+  refreshAges();
+  each(filters, function (apply) { apply(); });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
+window.addEventListener("pageshow", resume);
+window.addEventListener("focus", refreshAges);
+if (ages.length) setInterval(function () { if (!document.hidden) refreshAges(); }, 60000);
+})();</script>
+</body>
+</html>
