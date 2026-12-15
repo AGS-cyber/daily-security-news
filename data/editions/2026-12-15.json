@@ -1,0 +1,2081 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T09:21:24.601Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-15T09:21:24.601Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 230,
+    "deduped": 230,
+    "published": 47
+  },
+  "mode": "article",
+  "headline": "Self-spreading NemesIIS attacks and AI-targeting Vite backdoor lead the day",
+  "standfirst": "Two critical, CISA KEV-listed flaws are driving active attacks: NemesIIS in Microsoft .NET Framework, now automated by self-spreading malware, and a Vite development-server bug used to plant an implant aimed at AI coding tools. Alongside them are reported US government server compromises, an Akira ransomware takedown, EU sanctions over refrigeration sabotage, a supply-chain worm targeting AI agents, a Microsoft 365 spoofing flaw and a Barnes & Noble breach.",
+  "bodyMarkdown": "## Actively exploited\n\nAttacks against the NemesIIS flaw are now being automated. Self-spreading malware scans for and exploits Microsoft IIS and ASP.NET systems vulnerable to CVE-2026-142748, according to [[s1]]. The CVE is a critical 9.8 code-injection flaw in Microsoft .NET Framework (CWE-94), with a network attack vector and no privileges or user interaction required; CISA lists it as known exploited and records known ransomware campaign use. The KEV required action calls for vendor mitigations under CISA's BOD 26-04 risk-based guidance and forensic triage requirements.\n\nSeparately, a report says US government servers were hacked via the NemesIIS flaw, with a Chinese-speaking actor likely using Artex to plant webshells as ransomware groups began exploiting it [[s37]]. The supplied excerpt hedges the actor attribution, so it should be treated as a lead rather than a confirmed attribution; the editorial suggestion of state links is not supported by the excerpt.\n\nThe second KEV-listed bug is CVE-2026-140097 in Vite, a critical 9.1 improper-escaping flaw (CWE-116, CVSS 4.0). Attackers are exploiting it to deliver an implant designed to steal credentials and tokens associated with AI coding tools including Claude Code, Codex, Google Antigravity and Gemini CLI [[s46]]. NVD describes the issue as affecting a network-exposed Vite development server, where request-derived module identifiers are embedded into generated JavaScript without escaping; fixed releases are supplied for multiple Vite branches and vite-plus. CISA lists it as known exploited, while ransomware campaign use is recorded as unknown.\n\n## Industry\n\nAn international law enforcement operation against the Akira ransomware group arrested a suspected member in Romania, seized or disrupted more than 300 servers and domains, and seized more than €3 million in cryptocurrency and fiat currency [[s17]]. The excerpt does not detail which systems were disrupted or how the suspect is alleged to have participated.\n\nThe EU sanctioned a military cyber unit of Iran's Islamic Revolutionary Guard Corps and three of its officers over attacks that disrupted refrigeration systems at about 700 French supermarkets [[s22]]. Analysis: the sanctions are notable for targeting an attributed cyber-physical disruption rather than only data theft, but the supplied excerpt does not give the evidentiary basis or operational impact.\n\n## Research\n\nA new variant of the Shai-Hulud supply-chain worm targets AI coding-agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far [[s19]]. Analysis: the focus on AI coding agents echoes the Vite campaign's targeting of developer tooling, but the supplied excerpts do not establish a link between the two.\n\n## Vulnerabilities\n\nA flaw in Microsoft 365 email authentication dubbed SoftSeal reportedly let attackers send more than 10 million phishing emails impersonating more than 100 well-known brands while passing the service's authentication checks [[s26]]. The excerpt does not say whether the flaw has been fixed or how the bypass worked.\n\n## Breaches\n\nBarnes & Noble warned customers that their data was exposed after hackers breached one of its service providers [[s5]]. The excerpt does not specify the provider, the number of customers affected or the categories of data involved. Analysis: the disclosure is another example of third-party exposure, but its severity cannot be assessed from the supplied details.",
+  "selected": [
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "publishedAt": "2026-12-15T08:55:30.000Z",
+      "excerpt": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-142748",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": ".NET Framework",
+            "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Known",
+            "notes": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+            "cwes": [
+              "CWE-94"
+            ]
+          },
+          "nvd": {
+            "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-94"
+            ],
+            "published": "2026-12-08T18:23:30.160",
+            "lastModified": "2026-12-14T20:18:34.387",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Patch",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://nemesiis.org",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.aikido.dev/blog/nemesiis",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mitigation",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.slcyber.io/research/nemesiis",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": []
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.6.2:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A16AD2B0-2189-4E8E-B7FC-CE598CA1CB2D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "734112B3-1383-4BE3-8721-C0F84566B764",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.1:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "36B0E40A-84EF-4099-A395-75D6B8CDA196",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "A529CED5-0DF0-4203-85C0-894CAF37E159",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_25h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "9CCAC090-0001-4ED9-897A-EB4500A39E7C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_26h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "99532A23-C809-4BE1-BB05-44EDA733F1C2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "C2145B2C-E779-4CB3-8D0E-0786DD5A7EE1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6E2DA6A8-9E5A-4C3A-9AE8-33A8840FE2A8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:9.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B0523BA7-CAAD-42E4-8EE0-EE126FF673A9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:sipass:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C60632FD-C0A8-42BD-91F5-0C692FDB8CDC",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siport:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "538F4260-60CD-47C8-8E90-0E09953F1D7E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siveillance_video:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2A04A208-D305-4AE9-AEDB-DF089A2FDF88",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "bleepingcomputer",
+                "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.11",
+              "dateReleased": "2026-12-11T20:18:40.5654Z",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-142748%2CCVE-2026-140097%2CCVE-2026-145705",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            }
+          }
+        }
+      ],
+      "id": "s1",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "Self-spreading malware is now automating exploitation of the CISA KEV-listed, critical NemesIIS flaw in Microsoft .NET Framework, raising the risk of rapid self-propagation."
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "publishedAt": "2026-12-14T11:03:06.000Z",
+      "excerpt": "A Chinese-speaking actor likely leveraged Artex to plant webshells as ransomware groups started exploiting NemesIIS. The post US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks"
+      ],
+      "cves": [],
+      "id": "s37",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "Reported US government server compromises tied to NemesIIS show the flaw escalating into state-linked and ransomware exploitation."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "publishedAt": "2026-12-14T07:57:25.000Z",
+      "excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability",
+      "canonicalUrl": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-140097",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Vite",
+            "product": "Vite",
+            "vulnerabilityName": "Vite Improper Encoding or Escaping of Output Vulnerability",
+            "dateAdded": "2026-12-11",
+            "shortDescription": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-14",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "This vulnerability could affect an open-source component, third-party library, protocol, or proprietary implementation that could be used by different products. For more information, please see: ; https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+            "cwes": [
+              "CWE-116"
+            ]
+          },
+          "nvd": {
+            "description": "Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:<suffix> and __vite-optional-peer-dep:<suffix> virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.1,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-116"
+            ],
+            "published": "2026-11-30T23:17:24.230",
+            "lastModified": "2026-12-14T14:52:23.253",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/blob/v8.1.7/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/blob/v8.2.5/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/pull/24043",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Issue Tracking",
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/pull/24044",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Issue Tracking",
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v6.4.6",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v7.3.8",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v8.1.7",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v8.2.5",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Exploit",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Exploit",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "0E065C55-EDDD-49EB-9261-4CE15F74DFF3",
+                "versionStartIncluding": "4.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "6.4.6"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "307FDCF3-C081-431D-8249-09DF7266C251",
+                "versionStartIncluding": "7.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "7.3.8"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2F0E4082-C55D-4BEC-AB0B-227A6CA87D8D",
+                "versionStartIncluding": "8.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.1.7"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CBCBF193-C1AF-41D4-9DAC-3FA42BD9539C",
+                "versionStartIncluding": "8.2.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.2.5"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "01535F07-EB0E-4629-9976-0351F08B2F2D",
+                "versionStartIncluding": "8.3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.3.7"
+              },
+              {
+                "criteria": "cpe:2.3:a:voidzero:vite\\+:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "02833DF6-1882-47C0-B50A-0AE6210BEAF9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "1.5.1"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.11",
+              "dateReleased": "2026-12-11T20:18:40.5654Z",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-142748%2CCVE-2026-140097%2CCVE-2026-145705",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            }
+          }
+        }
+      ],
+      "id": "s46",
+      "section": "exploited",
+      "rank": 3,
+      "angle": "Attackers are exploiting the critical Vite flaw to plant a backdoor aimed at stealing credentials and tokens from AI coding tools including Claude Code and Codex."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "publishedAt": "2026-12-14T16:36:17.000Z",
+      "excerpt": "An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million in cryptocurrency and fiat currency. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains"
+      ],
+      "cves": [],
+      "id": "s17",
+      "section": "industry",
+      "rank": 4,
+      "angle": "A global operation has seized or disrupted more than 300 Akira servers and domains and arrested a suspect in Romania, dealing a major blow to one of the most active ransomware gangs."
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+      "publishedAt": "2026-12-14T15:33:19.000Z",
+      "excerpt": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+      "canonicalUrl": "https://darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
+      ],
+      "cves": [],
+      "id": "s19",
+      "section": "research",
+      "rank": 5,
+      "angle": "A new Shai-Hulud variant is targeting AI coding-agent configuration files, with hundreds of repositories already affected in a fast-moving software supply-chain campaign."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+      "publishedAt": "2026-12-14T14:04:56.000Z",
+      "excerpt": "Attackers sent more than 10 million phishing emails impersonating well-known brands that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails"
+      ],
+      "cves": [],
+      "id": "s26",
+      "section": "vulnerabilities",
+      "rank": 6,
+      "angle": "Microsoft 365's SoftSeal flaw reportedly let attackers bypass email authentication to spoof more than 100 brands in tens of millions of phishing emails."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Barnes & Noble discloses data breach exposing customer info",
+      "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+      "publishedAt": "2026-12-15T07:29:12.000Z",
+      "excerpt": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info"
+      ],
+      "cves": [],
+      "id": "s5",
+      "section": "breaches",
+      "rank": 7,
+      "angle": "Barnes & Noble's disclosure shows customer data exposed through a service-provider breach, underscoring third-party risk at a major retailer."
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "EU sanctions Iranian cyber unit over fridge sabotage attacks in France",
+      "url": "https://therecord.media/iran-cyberattacks-france-eu",
+      "publishedAt": "2026-12-14T14:30:00.000Z",
+      "excerpt": "The European Union sanctioned a military cyber unit of Iran’s Islamic Revolutionary Guard Corps and three of its officers over attacks that disrupted refrigeration systems at about 700 French supermarkets.",
+      "canonicalUrl": "https://therecord.media/iran-cyberattacks-france-eu",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/iran-cyberattacks-france-eu"
+      ],
+      "cves": [],
+      "id": "s22",
+      "section": "industry",
+      "rank": 8,
+      "angle": "EU sanctions on an IRGC cyber unit over sabotage of refrigeration at about 700 French supermarkets mark an escalation in attributing and punishing cyber-physical attacks."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "securelist",
+      "sourceKind": "rss",
+      "title": "Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT",
+      "url": "https://securelist.com/tr/valleyrat-targets-belarus/122281/",
+      "publishedAt": "2026-12-15T08:48:06.000Z",
+      "excerpt": "We break down a ValleyRAT attack chain targeting a Belarusian organization, possibly the work of the Silver Fox APT group.",
+      "canonicalUrl": "https://securelist.com/tr/valleyrat-targets-belarus/122281",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securelist.com/tr/valleyrat-targets-belarus/122281"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft pushes emergency hotpatch for Windows startup issues",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
+      "publishedAt": "2026-12-15T08:47:51.000Z",
+      "excerpt": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues"
+      ],
+      "cves": [],
+      "id": "s3"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel",
+      "url": "https://www.securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel/",
+      "publishedAt": "2026-12-15T07:56:38.000Z",
+      "excerpt": "Israeli youngsters are conscripted into the Israel Defense Forces for a period of 32 months. Alon Noy stayed for around 150 months. The post Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel"
+      ],
+      "cves": [],
+      "id": "s4"
+    },
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "Booba Project: A New Extortion Group Targeting Healthcare",
+      "url": "https://unit42.paloaltonetworks.com/booba-project-extortion/",
+      "publishedAt": "2026-12-14T23:00:26.000Z",
+      "excerpt": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/booba-project-extortion",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/booba-project-extortion"
+      ],
+      "cves": [],
+      "id": "s6"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+      "publishedAt": "2026-12-14T22:32:08.000Z",
+      "excerpt": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
+      "canonicalUrl": "https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "publishedAt": "2026-12-14T21:56:54.000Z",
+      "excerpt": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites"
+      ],
+      "cves": [],
+      "id": "s8"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "publishedAt": "2026-12-14T20:59:49.000Z",
+      "excerpt": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "StormBamboo Uses Nepali Disaster to Phish Tibetans",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans",
+      "publishedAt": "2026-12-14T20:49:59.000Z",
+      "excerpt": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+      "canonicalUrl": "https://darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans"
+      ],
+      "cves": [],
+      "id": "s10"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
+      "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
+      "publishedAt": "2026-12-14T20:00:00.000Z",
+      "excerpt": "An alleged key operator behind the Kazu ransomware gang was arrested in Morocco after several law enforcement agencies partnered to dismantle the group’s operation this weekend.",
+      "canonicalUrl": "https://therecord.media/ransomware-kazu-morocco-arrest",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/ransomware-kazu-morocco-arrest"
+      ],
+      "cves": [],
+      "id": "s11"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "publishedAt": "2026-12-14T19:32:22.000Z",
+      "excerpt": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure"
+      ],
+      "cves": [],
+      "id": "s12"
+    },
+    {
+      "sourceId": "microsoft-security",
+      "sourceKind": "rss",
+      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "publishedAt": "2026-12-14T18:45:07.000Z",
+      "excerpt": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog.",
+      "canonicalUrl": "https://microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds"
+      ],
+      "cves": [],
+      "id": "s13"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "International law enforcement maneuver takes down Akira ransomware gang",
+      "url": "https://therecord.media/akira-ransomware-takedown",
+      "publishedAt": "2026-12-14T17:09:00.000Z",
+      "excerpt": "A three-year operation by multiple countries disrupted the Akira ransomware gang, one of the most effective cybercrime groups since emerging in 2023.",
+      "canonicalUrl": "https://therecord.media/akira-ransomware-takedown",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/akira-ransomware-takedown"
+      ],
+      "cves": [],
+      "id": "s14"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "publishedAt": "2026-12-14T17:01:55.000Z",
+      "excerpt": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of",
+      "canonicalUrl": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+      ],
+      "cves": [],
+      "id": "s15"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "publishedAt": "2026-12-14T16:52:05.000Z",
+      "excerpt": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a",
+      "canonicalUrl": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+      "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "publishedAt": "2026-12-14T15:37:39.000Z",
+      "excerpt": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to",
+      "canonicalUrl": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+      ],
+      "cves": [],
+      "id": "s18"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Backup is now a security control: Building the 2027 MSP stack",
+      "url": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
+      "publishedAt": "2026-12-14T15:01:11.000Z",
+      "excerpt": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack"
+      ],
+      "cves": [],
+      "id": "s20"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Moscow film school suspends instructor after hackers expose sexual harassment allegations",
+      "url": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
+      "publishedAt": "2026-12-14T14:45:00.000Z",
+      "excerpt": "The incident unfolded on Saturday evening when unidentified hackers replaced the university’s homepage with a list of demands, accusing the instructor of using his position to pursue sexual relationships with first-year female students, pressuring them to send intimate photographs and sending them explicit images of himself.",
+      "canonicalUrl": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment"
+      ],
+      "cves": [],
+      "id": "s21"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Suspected Kazu Ransomware Operator Arrested in Morocco",
+      "url": "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/",
+      "publishedAt": "2026-12-14T14:27:10.000Z",
+      "excerpt": "Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Social Security Administration cuts links to state systems",
+      "url": "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment",
+      "publishedAt": "2026-12-14T14:24:00.000Z",
+      "excerpt": "The SSA said it was “temporarily suspending connections with state unemployment insurance systems to ensure that no cyber incident can penetrate beyond its origination.”",
+      "canonicalUrl": "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment"
+      ],
+      "cves": [],
+      "id": "s24"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents",
+      "url": "https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/",
+      "publishedAt": "2026-12-14T14:20:20.000Z",
+      "excerpt": "The company has observed an increase in AI-assisted intrusion attempts but has not specifically attributed the incidents to AI. The post Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents"
+      ],
+      "cves": [],
+      "id": "s25"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Critical Vite Vulnerability Exploited Before CVE Publication",
+      "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+      "publishedAt": "2026-12-14T13:30:05.000Z",
+      "excerpt": "Tracked as CVE-2026-140097, the flaw allows unauthenticated attackers to achieve remote code execution. The post Critical Vite Vulnerability Exploited Before CVE Publication appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-140097",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Vite",
+            "product": "Vite",
+            "vulnerabilityName": "Vite Improper Encoding or Escaping of Output Vulnerability",
+            "dateAdded": "2026-12-11",
+            "shortDescription": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-14",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "This vulnerability could affect an open-source component, third-party library, protocol, or proprietary implementation that could be used by different products. For more information, please see: ; https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+            "cwes": [
+              "CWE-116"
+            ]
+          },
+          "nvd": {
+            "description": "Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:<suffix> and __vite-optional-peer-dep:<suffix> virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.1,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-116"
+            ],
+            "published": "2026-11-30T23:17:24.230",
+            "lastModified": "2026-12-14T14:52:23.253",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/blob/v8.1.7/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/blob/v8.2.5/packages/vite/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Product"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/pull/24043",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Issue Tracking",
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/pull/24044",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Issue Tracking",
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v6.4.6",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v7.3.8",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v8.1.7",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v8.2.5",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Exploit",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Exploit",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "0E065C55-EDDD-49EB-9261-4CE15F74DFF3",
+                "versionStartIncluding": "4.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "6.4.6"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "307FDCF3-C081-431D-8249-09DF7266C251",
+                "versionStartIncluding": "7.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "7.3.8"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2F0E4082-C55D-4BEC-AB0B-227A6CA87D8D",
+                "versionStartIncluding": "8.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.1.7"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CBCBF193-C1AF-41D4-9DAC-3FA42BD9539C",
+                "versionStartIncluding": "8.2.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.2.5"
+              },
+              {
+                "criteria": "cpe:2.3:a:vitejs:vite:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "01535F07-EB0E-4629-9976-0351F08B2F2D",
+                "versionStartIncluding": "8.3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.3.7"
+              },
+              {
+                "criteria": "cpe:2.3:a:voidzero:vite\\+:*:*:*:*:*:node.js:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "02833DF6-1882-47C0-B50A-0AE6210BEAF9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "1.5.1"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "securityweek",
+                "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.11",
+              "dateReleased": "2026-12-11T20:18:40.5654Z",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-142748%2CCVE-2026-140097%2CCVE-2026-145705",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            }
+          }
+        }
+      ],
+      "id": "s27"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+      "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "publishedAt": "2026-12-14T13:16:33.000Z",
+      "excerpt": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative newsroom Lighthouse Reports reported today. The company confirms it worked with Intellexa and says it stopped after learning of U.S. Treasury sanctions on Intellexa, the first of",
+      "canonicalUrl": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+      ],
+      "cves": [],
+      "id": "s28"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+      "publishedAt": "2026-12-14T13:16:08.000Z",
+      "excerpt": "Threat actors compromised \"zotero-mcp-server,\" a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. \"Zotero-mcp-server\" is a Python package that allows AI assistants to directly interact with Zotero, a reference management application designed for collecting, organizing, and citing research",
+      "canonicalUrl": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+      ],
+      "cves": [],
+      "id": "s29"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft: Windows Server 2016 reaches end of support next month",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/",
+      "publishedAt": "2026-12-14T12:53:26.000Z",
+      "excerpt": "Microsoft has reminded admins that Windows Server 2016 will stop receiving security updates next month, when it reaches end of support. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month"
+      ],
+      "cves": [],
+      "id": "s30"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Social Security Administration Cuts Off Some Computer Connections From States Amid Cyberattacks",
+      "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/",
+      "publishedAt": "2026-12-14T12:53:15.000Z",
+      "excerpt": "The decision could make it harder for some people who are out of work — especially those making new claims — to get benefits. The post Social Security Administration Cuts Off Some Computer Connections From States Amid Cyberattacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks"
+      ],
+      "cves": [],
+      "id": "s31"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "MedCom Solutions Data Breach Affects 500,000 People",
+      "url": "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/",
+      "publishedAt": "2026-12-14T12:19:01.000Z",
+      "excerpt": "Hackers stole patient information from MedCom servers hosted and managed by a third-party service provider. The post MedCom Solutions Data Breach Affects 500,000 People appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/medcom-solutions-data-breach-affects-500000-people",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/medcom-solutions-data-breach-affects-500000-people"
+      ],
+      "cves": [],
+      "id": "s32"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Deloitte Notifies US Employees of Payroll Data Breach",
+      "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/",
+      "publishedAt": "2026-12-14T12:06:52.000Z",
+      "excerpt": "In September, a threat actor accessed Deloitte’s payroll records, which contain employees’ personal and financial information. The post Deloitte Notifies US Employees of Payroll Data Breach appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach"
+      ],
+      "cves": [],
+      "id": "s33"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises’ Cybersecurity Capabilities",
+      "url": "https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises",
+      "publishedAt": "2026-12-14T12:00:00.000Z",
+      "excerpt": "This joint statement from the Cybersecurity and Infrastructure Security Agency (CISA) and Group of Seven (G7) Cybersecurity Working Group partners recognizes the important role small and medium enterprises (SMEs) play in national economies, employment, and global supply chains. Cyber incidents affecting SMEs can disrupt business operations, harm economic stability, and reduce organizational…",
+      "canonicalUrl": "https://cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises"
+      ],
+      "cves": [],
+      "id": "s34"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft says December security updates may fail on some PCs",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/",
+      "publishedAt": "2026-12-14T11:46:23.000Z",
+      "excerpt": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs"
+      ],
+      "cves": [],
+      "id": "s35"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Your CI/CD Pipeline Has Production Access. Who Controls It?",
+      "url": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+      "publishedAt": "2026-12-14T11:40:03.000Z",
+      "excerpt": "CI/CD pipeline security requires controlling who can modify workflows, which production systems jobs can access and how deployment credentials are used. CI/CD workflows with production access should be governed like any other privileged identity. A typical deployment job might retrieve a cloud credential, publish a container image and update a production service. If a third-party component",
+      "canonicalUrl": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html"
+      ],
+      "cves": [],
+      "id": "s36"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "British Leader Says Russia was Behind a Cyberattack on the UK Energy Sector in June",
+      "url": "https://www.securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june/",
+      "publishedAt": "2026-12-14T11:00:00.000Z",
+      "excerpt": "The British government did not give details of the attack but said it had only a limited impact and did not threaten the energy supply. The post British Leader Says Russia was Behind a Cyberattack on the UK Energy Sector in June appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june"
+      ],
+      "cves": [],
+      "id": "s38"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows",
+      "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "publishedAt": "2026-12-14T10:59:08.000Z",
+      "excerpt": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so",
+      "canonicalUrl": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+      ],
+      "cves": [],
+      "id": "s39"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Deloitte discloses data breach affecting employee payroll info",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+      "publishedAt": "2026-12-14T10:40:07.000Z",
+      "excerpt": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info"
+      ],
+      "cves": [],
+      "id": "s40"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "publishedAt": "2026-12-14T10:03:00.000Z",
+      "excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+      "canonicalUrl": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-142748",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": ".NET Framework",
+            "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Known",
+            "notes": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+            "cwes": [
+              "CWE-94"
+            ]
+          },
+          "nvd": {
+            "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-94"
+            ],
+            "published": "2026-12-08T18:23:30.160",
+            "lastModified": "2026-12-14T20:18:34.387",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Patch",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://nemesiis.org",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.aikido.dev/blog/nemesiis",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mitigation",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.slcyber.io/research/nemesiis",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": []
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.6.2:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A16AD2B0-2189-4E8E-B7FC-CE598CA1CB2D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "734112B3-1383-4BE3-8721-C0F84566B764",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.1:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "36B0E40A-84EF-4099-A395-75D6B8CDA196",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "A529CED5-0DF0-4203-85C0-894CAF37E159",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_25h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "9CCAC090-0001-4ED9-897A-EB4500A39E7C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_26h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "99532A23-C809-4BE1-BB05-44EDA733F1C2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "C2145B2C-E779-4CB3-8D0E-0786DD5A7EE1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6E2DA6A8-9E5A-4C3A-9AE8-33A8840FE2A8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:9.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B0523BA7-CAAD-42E4-8EE0-EE126FF673A9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:sipass:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C60632FD-C0A8-42BD-91F5-0C692FDB8CDC",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siport:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "538F4260-60CD-47C8-8E90-0E09953F1D7E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siveillance_video:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2A04A208-D305-4AE9-AEDB-DF089A2FDF88",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.11",
+              "dateReleased": "2026-12-11T20:18:40.5654Z",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-142748%2CCVE-2026-140097%2CCVE-2026-145705",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-145705",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 7.5,
+              "severity": "HIGH",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-125"
+            ],
+            "published": "2026-12-08T18:24:07.037",
+            "lastModified": "2026-12-14T20:18:34.973",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+                "source": "secure@microsoft.com",
+                "tags": []
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": []
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.11",
+              "dateReleased": "2026-12-11T20:18:40.5654Z",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-142748%2CCVE-2026-140097%2CCVE-2026-145705",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+              "retrievedAt": "2026-12-15T09:21:24.601Z"
+            }
+          }
+        }
+      ],
+      "id": "s41"
+    },
+    {
+      "sourceId": "securelist",
+      "sourceKind": "rss",
+      "title": "The cloud’s External layer: how pentesters cross the first trust boundary",
+      "url": "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/",
+      "publishedAt": "2026-12-14T10:00:49.000Z",
+      "excerpt": "A look at attack vectors against the cloud's External layer: OpenStack vulnerabilities, SSRF via AI connectors, IDOR in cloud APIs, and escaping from containers into provider resources.",
+      "canonicalUrl": "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280"
+      ],
+      "cves": [],
+      "id": "s42"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027",
+      "url": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+      "publishedAt": "2026-12-14T09:28:23.000Z",
+      "excerpt": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner",
+      "canonicalUrl": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html"
+      ],
+      "cves": [],
+      "id": "s43"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States",
+      "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/",
+      "publishedAt": "2026-12-14T09:26:25.000Z",
+      "excerpt": "Trump’s memo directs his administration to use advanced AI tools to shore up their own cybersecurity. The post Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states"
+      ],
+      "cves": [],
+      "id": "s44"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft releases emergency fix for Windows Bluetooth issues",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/",
+      "publishedAt": "2026-12-14T08:44:29.000Z",
+      "excerpt": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues"
+      ],
+      "cves": [],
+      "id": "s45"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+      "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "publishedAt": "2026-12-14T07:48:35.000Z",
+      "excerpt": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should",
+      "canonicalUrl": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+      ],
+      "cves": [],
+      "id": "s47"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 0,
+    "promptCacheMissTokens": 18949,
+    "outputTokens": 10872,
+    "estimatedCostUsd": 0.0056970200000000006
+  }
+}

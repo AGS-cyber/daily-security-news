@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8eJjJoGewI/PAw1tfDgUX01ZwrPFqoQKNueaGjOsRXk='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b08">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22108%22%20height%3D%22108%22%20viewBox%3D%220%200%20108%20108%22%3E%0A%3Cpath%20d%3D%22M0%2C0h108v108h-108z%22%20fill%3D%22%23080b08%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%237dffa4%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate(54%2054)%20scale(1.45)%20translate(-54%20-54)%22%3E%0A%3Cpath%20d%3D%22M%2054%2044%20C%2054%2036%2043%2032.5%2036%2036%20C%2029.5%2039.5%2029.5%2048%2037.5%2052%20C%2046%2056%2054%2059.5%2053%2066.5%20C%2052%2073.5%2040.5%2075.5%2033%2071%22%2F%3E%0A%3Cpath%20d%3D%22M%2041.5%2027%20L%2041.5%2080%22%2F%3E%0A%3Cpath%20d%3D%22M%2064.5%2071.5%20L%2078.5%2071.5%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+<title>Self-spreading NemesIIS attacks and AI-targeting Vite backdoor lead the day — 15 December 2026</title>
+<style>
+:root { color-scheme: dark;
+  --bg:#080b08; --fg:#c9f5d5; --bright:#7dffa4; --muted:#6aa87f; --dim:#4a7f5e;
+  --rule:#1e3327; --link:#79dfff; --warn:#ffb642; --warn-bg:#1e1505; --warn-fg:#ffdca6;
+  --note:#79dfff; --note-bg:#06181f;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scrollbar-color: var(--dim) var(--bg);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--fg); line-height: 1.6; font-family: var(--mono); font-size: 1rem;
+  overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at 50% -10%, #0f1c13 0%, var(--bg) 60%) no-repeat; }
+::selection { background: var(--bright); color: var(--bg); }
+main, header, footer { max-width: 76ch; margin: 0 auto; padding: 0 1rem; }
+main:focus { outline: none; }
+.skip { position: absolute; left: .5rem; top: -4rem; z-index: 10; padding: .5rem .75rem;
+  background: var(--bright); color: var(--bg); border: 0; }
+.skip:focus { top: .5rem; }
+header { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-top: 1.25rem; padding-bottom: .6rem; }
+header .brand { color: var(--bright); font-weight: 700; }
+header .brand::before { content: "root@sec:~$ "; color: var(--dim); font-weight: 400; }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+.nav a { border-bottom: 0; padding: .15rem 0; }
+.nav a::before { content: "["; color: var(--dim); }
+.nav a::after { content: "]"; color: var(--dim); }
+.nav a[aria-current="page"] { color: var(--bright); font-weight: 700; }
+.nav a:hover::before, .nav a:hover::after, .nav a:focus-visible::before, .nav a:focus-visible::after {
+  color: inherit; }
+a { color: var(--link); text-decoration: none; border-bottom: 1px dotted currentColor; }
+a:hover, a:focus-visible { background: var(--link); color: var(--bg); border-bottom-color: transparent; }
+:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+h1 { font-size: 1.4rem; line-height: 1.35; margin: 1.5rem 0 .75rem; color: var(--bright); }
+h1::before { content: "$ "; color: var(--dim); font-weight: 400; }
+h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 .5rem; color: var(--bright); }
+strong { color: var(--bright); }
+hr { border: 0; border-top: 1px dashed var(--rule); margin: 2rem 0; }
+code { color: var(--warn); }
+pre { border: 1px solid var(--rule); padding: .75rem; overflow-x: auto; }
+.summary { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+.summary::before { content: "// "; color: var(--dim); }
+.summary .warn { color: var(--warn); font-weight: 700; }
+.edition-status { border-left: 2px solid var(--dim); padding: .1rem 0 .1rem .9rem; margin: 0 0 1.5rem;
+  font-size: .875rem; color: var(--muted); }
+.edition-status p { margin: 0 0 .35rem; }
+.edition-status .kind { color: var(--fg); }
+.edition-status[data-state="due"], .edition-status[data-state="stale"],
+.edition-status[data-state="future"], .edition-status[data-state="invalid"] { border-left-color: var(--warn); }
+.age-status p { margin: .35rem 0 0; }
+.age-status .warn-line { color: var(--warn-fg); background: var(--warn-bg); border: 1px solid var(--warn);
+  padding: .5rem .75rem; }
+.age-status .warn-line strong { color: var(--warn); }
+.toc { margin: .35rem 0 0; }
+.toc ul { display: inline; list-style: none; margin: 0; padding: 0; }
+.toc li { display: inline; }
+.toc li + li::before { content: " \00B7 "; color: var(--dim); }
+.notice, .degraded { border: 1px solid; padding: .75rem 1rem; margin: 1.25rem 0; font-size: .9rem; }
+.notice::before, .degraded::before { display: block; letter-spacing: .12em; font-size: .75rem;
+  margin-bottom: .4rem; }
+.notice { border-color: var(--note); background: var(--note-bg); }
+.notice::before { content: "[ NOTICE ]"; color: var(--note); }
+.notice h2 { color: var(--note); font-size: .95rem; }
+.degraded { border-color: var(--warn); background: var(--warn-bg); color: var(--warn-fg); }
+.degraded::before { content: "[ !! DEGRADED ]"; color: var(--warn); }
+.degraded h2 { color: var(--warn); font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
+.degraded ul, .notice ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.degraded li, .notice li { padding-left: 2ch; text-indent: -2ch; }
+.degraded li::before { content: "! "; color: var(--warn); }
+.notice li::before { content: "- "; color: var(--note); }
+.standfirst { color: var(--fg); margin: 0 0 1.75rem; padding-left: 1rem; border-left: 2px solid var(--dim); }
+.article h2 { margin: 2rem 0 .75rem; }
+.article h2::before { content: "## "; color: var(--dim); }
+.article p { margin: 0 0 1.1rem; }
+.article ul, .article ol { padding-left: 2ch; }
+.article li { margin: 0 0 .35rem; }
+.article li::marker { color: var(--dim); }
+.block { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1.25rem; }
+.block > h2::before, .stories-block > h2::before { content: "## "; color: var(--dim); }
+.stories-block { margin-top: 1.5rem; }
+.block-intro { color: var(--muted); font-size: .875rem; margin: 0 0 1rem; }
+ol.stories { list-style: none; margin: 0; padding: 0; }
+ol.stories > li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.story-title { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; }
+.story-title::before { content: "[" attr(data-n) "] "; color: var(--dim); font-weight: 400; }
+.meta { color: var(--muted); font-size: .875rem; margin: 0 0 .45rem; }
+.excerpt { margin: .4rem 0 0; }
+.also { font-size: .875rem; color: var(--muted); margin: .5rem 0 0; }
+.filters { border: 1px solid var(--rule); padding: .75rem; margin: 0 0 1rem; font-size: .875rem; }
+.filters .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: flex-end; }
+.filters .field { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 1 1 12rem; }
+.filters label { color: var(--muted); }
+.filters input, .filters select, .filters button { font: inherit; font-size: 1rem; color: var(--fg); background: #0d140e;
+  border: 1px solid var(--dim); border-radius: 0; padding: .4rem .5rem; min-height: 2.75rem; max-width: 100%; }
+.filters button { cursor: pointer; color: var(--link); border-color: var(--link); flex: 0 0 auto; }
+.filters button:hover, .filters button:focus-visible { background: var(--link); color: var(--bg); }
+.filters .count { margin: .6rem 0 0; color: var(--fg); }
+.filters[data-active="true"] .count { color: var(--bright); }
+.filters .empty { padding: .5rem 0 0; }
+.vuln-list { list-style: none; margin: 0; padding: 0; }
+.vuln-list > li { color: var(--muted); font-size: .875rem; padding: .2rem 0; }
+.vuln-meta { margin: .35rem 0 0; }
+.vuln-meta > li::before { content: "> "; color: var(--dim); }
+.vuln-head span + span::before { content: " \00B7 "; color: var(--dim); }
+.vuln-summary .vuln-list > li { border-left: 2px solid var(--rule); padding: .5rem 0 .5rem .75rem; margin: 0 0 .75rem; }
+.vuln-summary .vuln-list > li.prio-known_exploited { border-left-color: var(--warn); }
+.vuln-summary .vuln-list > li.prio-critical { border-left-color: var(--bright); }
+.vuln-summary p { margin: .25rem 0; }
+.vuln-head { color: var(--fg); }
+.vuln-action { color: var(--fg); }
+.flag { color: var(--warn); }
+.coverage, .vuln-evidence { margin: .5rem 0; font-size: .875rem; color: var(--muted); }
+.coverage summary, .vuln-evidence summary { cursor: pointer; color: var(--link); padding: .2rem 0; }
+.vuln-evidence p { margin: .4rem 0; }
+.sources ul { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
+.sources li { padding: .3rem 0; border-top: 1px dashed var(--rule); color: var(--muted); }
+.sources .tag { display: inline-block; min-width: 9ch; color: var(--fg); }
+.sources .src-failed .tag, .sources .src-empty .tag, .sources .src-unknown .tag { color: var(--warn); }
+.sources p { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem; }
+table.cal { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 0 0 2rem; }
+table.cal caption { text-align: left; color: var(--bright); font-size: 1.05rem; padding: 1.5rem 0 .6rem; }
+table.cal caption::before { content: "## "; color: var(--dim); }
+table.cal caption .count { color: var(--muted); font-size: .875rem; }
+table.cal th { font-weight: 400; font-size: .75rem; letter-spacing: .1em; color: var(--muted);
+  padding: .35rem 0; text-align: center; }
+table.cal th abbr { text-decoration: none; }
+table.cal td { border: 1px solid var(--rule); padding: 0; text-align: center; font-size: .9rem; }
+table.cal td.pad { border-color: transparent; }
+table.cal td span, table.cal td a { display: block; padding: .6rem 0; }
+table.cal td.off { border-style: dashed; }
+table.cal td.off span { color: var(--muted); }
+table.cal td a { border-bottom: 0; }
+table.cal td a.article { color: var(--bright); font-weight: 700; }
+table.cal td.latest { outline: 2px dashed var(--muted); outline-offset: -4px; }
+table.cal td a:hover, table.cal td a:focus-visible { background: var(--link); color: var(--bg); }
+table.cal td a.article:hover, table.cal td a.article:focus-visible { background: var(--bright); }
+.legend { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem;
+  padding-bottom: 3rem; color: var(--muted); font-size: .875rem; }
+footer::before { content: "// "; color: var(--dim); }
+.empty { color: var(--muted); padding: 1rem 0; }
+.empty::before { content: "# "; color: var(--dim); }
+@media (max-width: 30rem) {
+  body { font-size: .95rem; }
+  h1 { font-size: 1.2rem; }
+  main, header, footer { padding: 0 .75rem; }
+  table.cal td { font-size: .85rem; }
+}
+@media print {
+  .skip, .filters, .nav { display: none !important; }
+  body { background: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<span class="brand">daily-security-news</span>
+<nav class="nav" aria-label="Site">
+<a href="index.html">latest</a>
+<a href="archive.html">archive</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Self-spreading NemesIIS attacks and AI-targeting Vite backdoor lead the day</h1>
+<section class="edition-status" aria-label="Edition date and status" data-age data-role="edition" data-generated-at="2026-12-15T09:21:24.601Z">
+<p class="summary">8 of 47 stories written up · 12 sources configured; feeds 12 with entries · <a href="#edition-sources">source status</a> · generated 09:21 UTC</p>
+<p><strong>Edition 15 December 2026</strong> &middot; Generated <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time><span data-age-out hidden> (<span data-age-text></span>)</span>. Scheduled daily at 12:00 UTC; publication can be delayed.</p>
+<p class="kind"><strong>Stored edition</strong>: the permanent page for 15 December 2026. It is not updated after generation, so newer editions may exist; see <a href="index.html">latest</a> or the <a href="archive.html">archive</a>.</p>
+<div class="age-status" role="status"><p class="warn-line" data-age-when="future" hidden><strong>Clock mismatch.</strong> This page’s generation time is later than this device’s clock, so its age cannot be shown. Check the device’s date and time.</p><p class="warn-line" data-age-when="invalid" hidden><strong>Age unknown.</strong> The stored generation time could not be read.</p></div>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#edition-article">Article</a></li><li><a href="#edition-vulns">Vulnerability intelligence (2)</a></li><li><a href="#edition-stories-h">Also collected (39)</a></li><li><a href="#edition-sources">Source status</a></li></ul></nav>
+</section>
+
+<p class="standfirst">Two critical, CISA KEV-listed flaws are driving active attacks: NemesIIS in Microsoft .NET Framework, now automated by self-spreading malware, and a Vite development-server bug used to plant an implant aimed at AI coding tools. Alongside them are reported US government server compromises, an Akira ransomware takedown, EU sanctions over refrigeration sabotage, a supply-chain worm targeting AI agents, a Microsoft 365 spoofing flaw and a Barnes &amp; Noble breach.</p>
+<div class="article" id="edition-article">
+<h2>Actively exploited</h2>
+<p>Attacks against the NemesIIS flaw are now being automated. Self-spreading malware scans for and exploits Microsoft IIS and ASP.NET systems vulnerable to CVE-2026-142748, according to <a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/">Hackers automate NemesIIS exploitation with self-spreading malware</a>. The CVE is a critical 9.8 code-injection flaw in Microsoft .NET Framework (CWE-94), with a network attack vector and no privileges or user interaction required; CISA lists it as known exploited and records known ransomware campaign use. The KEV required action calls for vendor mitigations under CISA&#39;s BOD 26-04 risk-based guidance and forensic triage requirements.</p>
+<p>Separately, a report says US government servers were hacked via the NemesIIS flaw, with a Chinese-speaking actor likely using Artex to plant webshells as ransomware groups began exploiting it <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/">US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks</a>. The supplied excerpt hedges the actor attribution, so it should be treated as a lead rather than a confirmed attribution; the editorial suggestion of state links is not supported by the excerpt.</p>
+<p>The second KEV-listed bug is CVE-2026-140097 in Vite, a critical 9.1 improper-escaping flaw (CWE-116, CVSS 4.0). Attackers are exploiting it to deliver an implant designed to steal credentials and tokens associated with AI coding tools including Claude Code, Codex, Google Antigravity and Gemini CLI <a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex</a>. NVD describes the issue as affecting a network-exposed Vite development server, where request-derived module identifiers are embedded into generated JavaScript without escaping; fixed releases are supplied for multiple Vite branches and vite-plus. CISA lists it as known exploited, while ransomware campaign use is recorded as unknown.</p>
+<h2>Industry</h2>
+<p>An international law enforcement operation against the Akira ransomware group arrested a suspected member in Romania, seized or disrupted more than 300 servers and domains, and seized more than €3 million in cryptocurrency and fiat currency <a href="https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/">Akira ransomware disrupted in global takedown of 300 servers, domains</a>. The excerpt does not detail which systems were disrupted or how the suspect is alleged to have participated.</p>
+<p>The EU sanctioned a military cyber unit of Iran&#39;s Islamic Revolutionary Guard Corps and three of its officers over attacks that disrupted refrigeration systems at about 700 French supermarkets <a href="https://therecord.media/iran-cyberattacks-france-eu">EU sanctions Iranian cyber unit over fridge sabotage attacks in France</a>. Analysis: the sanctions are notable for targeting an attributed cyber-physical disruption rather than only data theft, but the supplied excerpt does not give the evidentiary basis or operational impact.</p>
+<h2>Research</h2>
+<p>A new variant of the Shai-Hulud supply-chain worm targets AI coding-agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far <a href="https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents">Shai-Hulud Returns, This Time Targeting AI Agents</a>. Analysis: the focus on AI coding agents echoes the Vite campaign&#39;s targeting of developer tooling, but the supplied excerpts do not establish a link between the two.</p>
+<h2>Vulnerabilities</h2>
+<p>A flaw in Microsoft 365 email authentication dubbed SoftSeal reportedly let attackers send more than 10 million phishing emails impersonating more than 100 well-known brands while passing the service&#39;s authentication checks <a href="https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/">Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails</a>. The excerpt does not say whether the flaw has been fixed or how the bypass worked.</p>
+<h2>Breaches</h2>
+<p>Barnes &amp; Noble warned customers that their data was exposed after hackers breached one of its service providers <a href="https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/">Barnes &amp; Noble discloses data breach exposing customer info</a>. The excerpt does not specify the provider, the number of customers affected or the categories of data involved. Analysis: the disclosure is another example of third-party exposure, but its severity cannot be assessed from the supplied details.</p>
+
+</div>
+<section class="block vuln-summary" id="edition-vulns" aria-labelledby="edition-vulns-h">
+<h2 id="edition-vulns-h">Vulnerability intelligence</h2>
+<p class="block-intro">CVEs named in the stories this article covers that CISA lists as known exploited (KEV) or NVD rates High or Critical: KEV listings first, then by NVD CVSS score. Each source is shown as retrieved at the time given, not live.</p>
+<ul class="vuln-list"><li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span><span>CISA ransomware use: Known</span></p><p>Mentioned in: <a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/">Hackers automate NemesIIS exploitation with self-spreading malware</a> (BleepingComputer)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a></span><span>CVSS 9.1 (4.0)</span><span>Critical</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex</a> (The Hacker News)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-14 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">NVD</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+</section>
+<section class="block" aria-labelledby="edition-stories-h">
+<h2 id="edition-stories-h">Also collected in this edition</h2>
+<div class="filters" role="search" aria-label="Filter these stories" data-filters data-filter-target="edition-stories" hidden>
+<div class="controls">
+<div class="field"><label for="edition-stories-q">Search text</label><input id="edition-stories-q" type="search" data-filter="q" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label for="edition-stories-priority">Vulnerability priority</label><select id="edition-stories-priority" data-filter="priority"><option value="">All stories (39)</option><option value="cve">Mentions any CVE (2)</option><option value="high">High, Critical or CISA KEV (2)</option><option value="critical">Critical or CISA KEV (2)</option><option value="known_exploited">CISA KEV (known exploited) (2)</option></select></div>
+<div class="field"><label for="edition-stories-source">Source</label><select id="edition-stories-source" data-filter="source"><option value="">All sources (39)</option><option value="bleepingcomputer">BleepingComputer (9)</option><option value="cisa-advisories">CISA Advisories (1)</option><option value="darkreading">Dark Reading (2)</option><option value="microsoft-security">Microsoft Security (1)</option><option value="securelist">Securelist (2)</option><option value="securityweek">SecurityWeek (9)</option><option value="thehackernews">The Hacker News (10)</option><option value="therecord">The Record (4)</option><option value="unit42">Unit 42 (1)</option></select></div><button type="button" data-filter-reset>Reset filters</button>
+</div>
+<p class="count" role="status" data-filter-count>Showing all 39 stories.</p>
+<p class="empty" data-filter-empty hidden>No stories match. Choose “Reset filters” to show all 39 stories again.</p>
+</div>
+<ol class="stories" id="edition-stories">
+<li id="s2" data-story data-source="securelist" data-priority="none">
+<p class="story-title" data-n="01"><a href="https://securelist.com/tr/valleyrat-targets-belarus/122281/">Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT</a></p>
+<p class="meta">Securelist · <time datetime="2026-12-15T08:48:06.000Z">15 December 2026 08:48 UTC</time></p>
+<p class="excerpt">We break down a ValleyRAT attack chain targeting a Belarusian organization, possibly the work of the Silver Fox APT group.</p>
+
+</li>
+<li id="s3" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="02"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/">Microsoft pushes emergency hotpatch for Windows startup issues</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-15T08:47:51.000Z">15 December 2026 08:47 UTC</time></p>
+<p class="excerpt">Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed. [...]</p>
+
+</li>
+<li id="s4" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="03"><a href="https://www.securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel/">Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-15T07:56:38.000Z">15 December 2026 07:56 UTC</time></p>
+<p class="excerpt">Israeli youngsters are conscripted into the Israel Defense Forces for a period of 32 months. Alon Noy stayed for around 150 months. The post Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s6" data-story data-source="unit42" data-priority="none">
+<p class="story-title" data-n="04"><a href="https://unit42.paloaltonetworks.com/booba-project-extortion/">Booba Project: A New Extortion Group Targeting Healthcare</a></p>
+<p class="meta">Unit 42 · <time datetime="2026-12-14T23:00:26.000Z">14 December 2026 23:00 UTC</time></p>
+<p class="excerpt">Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42.</p>
+
+</li>
+<li id="s7" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="05"><a href="https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks">US Government Agencies Hit by AI-Driven NemesIIS Attacks</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-14T22:32:08.000Z">14 December 2026 22:32 UTC</time></p>
+<p class="excerpt">The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.</p>
+
+</li>
+<li id="s8" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="06"><a href="https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/">Hackers poison Popup Maker plugin feed to backdoor WordPress websites</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T21:56:54.000Z">14 December 2026 21:56 UTC</time></p>
+<p class="excerpt">Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]</p>
+
+</li>
+<li id="s9" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="07"><a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/">Official Windows Mailbird installer compromised to push malware</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T20:59:49.000Z">14 December 2026 20:59 UTC</time></p>
+<p class="excerpt">An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]</p>
+
+</li>
+<li id="s10" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="08"><a href="https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans">StormBamboo Uses Nepali Disaster to Phish Tibetans</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-14T20:49:59.000Z">14 December 2026 20:49 UTC</time></p>
+<p class="excerpt">The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.</p>
+
+</li>
+<li id="s11" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="09"><a href="https://therecord.media/ransomware-kazu-morocco-arrest">Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure</a></p>
+<p class="meta">The Record · <time datetime="2026-12-14T20:00:00.000Z">14 December 2026 20:00 UTC</time></p>
+<p class="excerpt">An alleged key operator behind the Kazu ransomware gang was arrested in Morocco after several law enforcement agencies partnered to dismantle the group’s operation this weekend.</p>
+
+</li>
+<li id="s12" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="10"><a href="https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/">Critical Python fastcore flaw unpatched 5 months after disclosure</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T19:32:22.000Z">14 December 2026 19:32 UTC</time></p>
+<p class="excerpt">A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]</p>
+
+</li>
+<li id="s13" data-story data-source="microsoft-security" data-priority="none">
+<p class="story-title" data-n="11"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/">Agentic offensive framework used in software supply chain attack affecting hundreds</a></p>
+<p class="meta">Microsoft Security · <time datetime="2026-12-14T18:45:07.000Z">14 December 2026 18:45 UTC</time></p>
+<p class="excerpt">Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog.</p>
+
+</li>
+<li id="s14" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="12"><a href="https://therecord.media/akira-ransomware-takedown">International law enforcement maneuver takes down Akira ransomware gang</a></p>
+<p class="meta">The Record · <time datetime="2026-12-14T17:09:00.000Z">14 December 2026 17:09 UTC</time></p>
+<p class="excerpt">A three-year operation by multiple countries disrupted the Akira ransomware gang, one of the most effective cybercrime groups since emerging in 2023.</p>
+
+</li>
+<li id="s15" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="13"><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html">Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T17:01:55.000Z">14 December 2026 17:01 UTC</time></p>
+<p class="excerpt">Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users&#39; inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of</p>
+
+</li>
+<li id="s16" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="14"><a href="https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html">Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T16:52:05.000Z">14 December 2026 16:52 UTC</time></p>
+<p class="excerpt">An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a</p>
+
+</li>
+<li id="s18" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="15"><a href="https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html">⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T15:37:39.000Z">14 December 2026 15:37 UTC</time></p>
+<p class="excerpt">A lot of security advice boils down to checking who sent you something. This week, that wouldn&#39;t have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to</p>
+
+</li>
+<li id="s20" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="16"><a href="https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/">Backup is now a security control: Building the 2027 MSP stack</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T15:01:11.000Z">14 December 2026 15:01 UTC</time></p>
+<p class="excerpt">Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027. [...]</p>
+
+</li>
+<li id="s21" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="17"><a href="https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment">Moscow film school suspends instructor after hackers expose sexual harassment allegations</a></p>
+<p class="meta">The Record · <time datetime="2026-12-14T14:45:00.000Z">14 December 2026 14:45 UTC</time></p>
+<p class="excerpt">The incident unfolded on Saturday evening when unidentified hackers replaced the university’s homepage with a list of demands, accusing the instructor of using his position to pursue sexual relationships with first-year female students, pressuring them to send intimate photographs and sending them explicit images of himself.</p>
+
+</li>
+<li id="s23" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="18"><a href="https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/">Suspected Kazu Ransomware Operator Arrested in Morocco</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T14:27:10.000Z">14 December 2026 14:27 UTC</time></p>
+<p class="excerpt">Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s24" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="19"><a href="https://therecord.media/social-security-cuts-links-to-state-systems-unemployment">Social Security Administration cuts links to state systems</a></p>
+<p class="meta">The Record · <time datetime="2026-12-14T14:24:00.000Z">14 December 2026 14:24 UTC</time></p>
+<p class="excerpt">The SSA said it was “temporarily suspending connections with state unemployment insurance systems to ensure that no cyber incident can penetrate beyond its origination.”</p>
+
+</li>
+<li id="s25" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="20"><a href="https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/">Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T14:20:20.000Z">14 December 2026 14:20 UTC</time></p>
+<p class="excerpt">The company has observed an increase in AI-assisted intrusion attempts but has not specifically attributed the incidents to AI. The post Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s27" data-story data-source="securityweek" data-priority="known_exploited">
+<p class="story-title" data-n="21"><a href="https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/">Critical Vite Vulnerability Exploited Before CVE Publication</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T13:30:05.000Z">14 December 2026 13:30 UTC</time></p>
+<p class="excerpt">Tracked as CVE-2026-140097, the flaw allows unauthenticated attackers to achieve remote code execution. The post Critical Vite Vulnerability Exploited Before CVE Publication appeared first on SecurityWeek.</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a></span><span>CVSS 9.1 (4.0)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">NVD</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-14 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s28" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="22"><a href="https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html">Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T13:16:33.000Z">14 December 2026 13:16 UTC</time></p>
+<p class="excerpt">Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa&#39;s Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International&#39;s Security Lab and the investigative newsroom Lighthouse Reports reported today. The company confirms it worked with Intellexa and says it stopped after learning of U.S. Treasury sanctions on Intellexa, the first of</p>
+
+</li>
+<li id="s29" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="23"><a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T13:16:08.000Z">14 December 2026 13:16 UTC</time></p>
+<p class="excerpt">Threat actors compromised &quot;zotero-mcp-server,&quot; a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. &quot;Zotero-mcp-server&quot; is a Python package that allows AI assistants to directly interact with Zotero, a reference management application designed for collecting, organizing, and citing research</p>
+
+</li>
+<li id="s30" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="24"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/">Microsoft: Windows Server 2016 reaches end of support next month</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T12:53:26.000Z">14 December 2026 12:53 UTC</time></p>
+<p class="excerpt">Microsoft has reminded admins that Windows Server 2016 will stop receiving security updates next month, when it reaches end of support. [...]</p>
+
+</li>
+<li id="s31" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="25"><a href="https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/">Social Security Administration Cuts Off Some Computer Connections From States Amid Cyberattacks</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T12:53:15.000Z">14 December 2026 12:53 UTC</time></p>
+<p class="excerpt">The decision could make it harder for some people who are out of work — especially those making new claims — to get benefits. The post Social Security Administration Cuts Off Some Computer Connections From States Amid Cyberattacks appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s32" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="26"><a href="https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/">MedCom Solutions Data Breach Affects 500,000 People</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T12:19:01.000Z">14 December 2026 12:19 UTC</time></p>
+<p class="excerpt">Hackers stole patient information from MedCom servers hosted and managed by a third-party service provider. The post MedCom Solutions Data Breach Affects 500,000 People appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s33" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="27"><a href="https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/">Deloitte Notifies US Employees of Payroll Data Breach</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T12:06:52.000Z">14 December 2026 12:06 UTC</time></p>
+<p class="excerpt">In September, a threat actor accessed Deloitte’s payroll records, which contain employees’ personal and financial information. The post Deloitte Notifies US Employees of Payroll Data Breach appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s34" data-story data-source="cisa-advisories" data-priority="none">
+<p class="story-title" data-n="28"><a href="https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises">G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises’ Cybersecurity Capabilities</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-14T12:00:00.000Z">14 December 2026 12:00 UTC</time></p>
+<p class="excerpt">This joint statement from the Cybersecurity and Infrastructure Security Agency (CISA) and Group of Seven (G7) Cybersecurity Working Group partners recognizes the important role small and medium enterprises (SMEs) play in national economies, employment, and global supply chains. Cyber incidents affecting SMEs can disrupt business operations, harm economic stability, and reduce organizational…</p>
+
+</li>
+<li id="s35" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="29"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/">Microsoft says December security updates may fail on some PCs</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T11:46:23.000Z">14 December 2026 11:46 UTC</time></p>
+<p class="excerpt">Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October. [...]</p>
+
+</li>
+<li id="s36" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="30"><a href="https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html">Your CI/CD Pipeline Has Production Access. Who Controls It?</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T11:40:03.000Z">14 December 2026 11:40 UTC</time></p>
+<p class="excerpt">CI/CD pipeline security requires controlling who can modify workflows, which production systems jobs can access and how deployment credentials are used. CI/CD workflows with production access should be governed like any other privileged identity. A typical deployment job might retrieve a cloud credential, publish a container image and update a production service. If a third-party component</p>
+
+</li>
+<li id="s38" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="31"><a href="https://www.securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june/">British Leader Says Russia was Behind a Cyberattack on the UK Energy Sector in June</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T11:00:00.000Z">14 December 2026 11:00 UTC</time></p>
+<p class="excerpt">The British government did not give details of the attack but said it had only a limited impact and did not threaten the energy supply. The post British Leader Says Russia was Behind a Cyberattack on the UK Energy Sector in June appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s39" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="32"><a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html">Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T10:59:08.000Z">14 December 2026 10:59 UTC</time></p>
+<p class="excerpt">Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so</p>
+
+</li>
+<li id="s40" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="33"><a href="https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/">Deloitte discloses data breach affecting employee payroll info</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T10:40:07.000Z">14 December 2026 10:40 UTC</time></p>
+<p class="excerpt">Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September. [...]</p>
+
+</li>
+<li id="s41" data-story data-source="thehackernews" data-priority="known_exploited">
+<p class="story-title" data-n="34"><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T10:03:00.000Z">14 December 2026 10:03 UTC</time></p>
+<p class="excerpt">Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. &quot;In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></span><span>CVSS 9.8 (3.1)</span><span>Critical</span><span>CISA KEV</span><span>CISA ransomware use: Known</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2026-12-12 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705">CVE-2026-145705</a></span><span>CVSS 7.5 (3.1)</span><span>High</span></span><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: not in retrieved source; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705">NVD</a>: record found; retrieved <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s42" data-story data-source="securelist" data-priority="none">
+<p class="story-title" data-n="35"><a href="https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/">The cloud’s External layer: how pentesters cross the first trust boundary</a></p>
+<p class="meta">Securelist · <time datetime="2026-12-14T10:00:49.000Z">14 December 2026 10:00 UTC</time></p>
+<p class="excerpt">A look at attack vectors against the cloud&#39;s External layer: OpenStack vulnerabilities, SSRF via AI connectors, IDOR in cloud APIs, and escaping from containers into provider resources.</p>
+
+</li>
+<li id="s43" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="36"><a href="https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html">India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T09:28:23.000Z">14 December 2026 09:28 UTC</time></p>
+<p class="excerpt">The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. &quot;Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner</p>
+
+</li>
+<li id="s44" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="37"><a href="https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/">Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-14T09:26:25.000Z">14 December 2026 09:26 UTC</time></p>
+<p class="excerpt">Trump’s memo directs his administration to use advanced AI tools to shore up their own cybersecurity. The post Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s45" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="38"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/">Microsoft releases emergency fix for Windows Bluetooth issues</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-14T08:44:29.000Z">14 December 2026 08:44 UTC</time> · 24 hours before this edition</p>
+<p class="excerpt">Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month&#39;s Windows 11 KB5135566 security update. [...]</p>
+
+</li>
+<li id="s47" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="39"><a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html">Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-14T07:48:35.000Z">14 December 2026 07:48 UTC</time> · 25 hours before this edition</p>
+<p class="excerpt">Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. &quot;Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should</p>
+
+</li>
+</ol>
+</section>
+<section class="block sources" id="edition-sources" aria-labelledby="edition-sources-h">
+<h2 id="edition-sources-h">Source status</h2>
+<p>All 12 configured sources have a recorded result: 12 with entries, 0 empty, 0 failed. Failures are listed first.</p>
+<p>Counts precede date validation, deduplication and the seven-day news window. A successful fetch does not establish that a source has new reporting.</p>
+<ul><li class="src-ok"><span class="tag">FETCHED</span> Krebs on Security: 10 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> BleepingComputer: 15 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> The Hacker News: 50 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> The Record: 5 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> SecurityWeek: 10 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Dark Reading: 50 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> CISA Advisories: 30 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Google Project Zero: 10 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Securelist: 10 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Cisco Talos: 15 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Unit 42: 15 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Microsoft Security: 10 entries collected; checked <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>.</li></ul>
+<p>No collected entries were excluded during normalization.</p>
+</section>
+</main>
+<footer>Edition generated <time datetime="2026-12-15T09:21:24.601Z">15 December 2026 09:21 UTC</time>; this page shows that run and is not regenerated with newer data. Stored record: <a href="editions/2026-12-15.json">editions/2026-12-15.json</a>.</footer>
+<script>(function () {
+"use strict";
+var ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+var GRACE = 7200000;
+var SKEW = 300000;
+var DAY = 86400000;
+var RANK = { none: 0, cve: 1, high: 2, critical: 3, known_exploited: 4 };
+function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function parseTime(value) {
+  if (typeof value !== "string" || !ISO.test(value)) return NaN;
+  var ms = Date.parse(value);
+  return isFinite(ms) ? ms : NaN;
+}
+function result(state, ageMs) { return { state: state, ageMs: ageMs }; }
+function ageState(role, generatedMs, dueMs, nowMs) {
+  var hasGen = isFinite(generatedMs);
+  var hasDue = role !== "edition" && isFinite(dueMs);
+  if (!isFinite(nowMs)) return result("invalid", NaN);
+  if (hasGen && generatedMs - nowMs > SKEW) return result("future", NaN);
+  if (hasDue && dueMs - nowMs > 1.5 * DAY) return result("future", NaN);
+  var age = hasGen ? Math.max(0, nowMs - generatedMs) : NaN;
+  if (!hasDue) return result(hasGen ? "ok" : "invalid", age);
+  if (nowMs < dueMs) return result("current", age);
+  if (nowMs < dueMs + GRACE) return result("due", age);
+  return result("stale", age);
+}
+function plural(n, unit) { return n + " " + unit + (n === 1 ? "" : "s"); }
+function formatAge(ms) {
+  if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "";
+  var minutes = Math.floor(ms / 60000);
+  if (minutes < 1) return "less than a minute ago";
+  if (minutes < 60) return plural(minutes, "minute") + " ago";
+  var hours = Math.floor(minutes / 60);
+  if (hours < 48) return plural(hours, "hour") + " ago";
+  return plural(Math.floor(hours / 24), "day") + " ago";
+}
+function queryTokens(query) {
+  var parts = String(query == null ? "" : query).toLowerCase().split(/\s+/);
+  var out = [];
+  for (var i = 0; i < parts.length && out.length < 20; i++) if (parts[i]) out.push(parts[i]);
+  return out;
+}
+function storyMatches(story, filter) {
+  var want = filter.priority || "";
+  if (want && own(RANK, want)) {
+    var have = own(RANK, story.priority) ? RANK[story.priority] : 0;
+    if (want === "known_exploited" ? story.priority !== "known_exploited" : have < RANK[want]) return false;
+  }
+  if (filter.source && story.source !== filter.source) return false;
+  for (var i = 0; i < filter.tokens.length; i++) {
+    if (story.text.indexOf(filter.tokens[i]) === -1) return false;
+  }
+  return true;
+}
+function countText(shown, total) {
+  var noun = total === 1 ? " story." : " stories.";
+  if (total === 0) return "There are no stories in this list.";
+  if (shown === total) return "Showing all " + total + noun;
+  if (shown === 0) return "No stories match these filters (0 of " + total + ").";
+  return "Showing " + shown + " of " + total + noun;
+}
+var logic = {
+  parseTime: parseTime, ageState: ageState, formatAge: formatAge,
+  queryTokens: queryTokens, storyMatches: storyMatches, countText: countText
+};
+
+if (typeof document === "undefined" || !document.querySelectorAll) return;
+var ages = [];
+var filters = [];
+function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i]); }
+function show(el, on) { if (el && el.hidden === on) el.hidden = !on; }
+function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+function refreshAges() {
+  var now = Date.now();
+  each(ages, function (box) {
+    var r = logic.ageState(
+      box.getAttribute("data-role") || "edition",
+      logic.parseTime(box.getAttribute("data-generated-at")),
+      logic.parseTime(box.getAttribute("data-next-due")),
+      now
+    );
+    if (box.getAttribute("data-state") !== r.state) box.setAttribute("data-state", r.state);
+    var text = logic.formatAge(r.ageMs);
+    each(box.querySelectorAll("[data-age-text]"), function (el) { setText(el, text); });
+    each(box.querySelectorAll("[data-age-out]"), function (el) { show(el, text !== ""); });
+    each(box.querySelectorAll("[data-age-when]"), function (el) {
+      show(el, el.getAttribute("data-age-when") === r.state);
+    });
+  });
+}
+function bindFilters(box) {
+  var list = document.getElementById(box.getAttribute("data-filter-target") || "");
+  if (!list) return;
+  var q = box.querySelector('[data-filter="q"]');
+  var priority = box.querySelector('[data-filter="priority"]');
+  var source = box.querySelector('[data-filter="source"]');
+  var reset = box.querySelector("[data-filter-reset]");
+  var count = box.querySelector("[data-filter-count]");
+  var empty = box.querySelector("[data-filter-empty]");
+  var stories = [];
+  each(list.querySelectorAll("li[data-story]"), function (el) {
+    stories.push({
+      el: el,
+      text: String(el.textContent || "").toLowerCase(),
+      source: el.getAttribute("data-source") || "",
+      priority: el.getAttribute("data-priority") || "none"
+    });
+  });
+  function value(el) { return el ? String(el.value || "") : ""; }
+  function apply() {
+    var f = { tokens: logic.queryTokens(value(q)), priority: value(priority), source: value(source) };
+    var shown = 0;
+    each(stories, function (s) {
+      var ok = logic.storyMatches(s, f);
+      if (ok) shown++;
+      show(s.el, ok);
+    });
+    setText(count, logic.countText(shown, stories.length));
+    show(empty, shown === 0 && stories.length > 0);
+    var active = f.tokens.length > 0 || f.priority !== "" || f.source !== "";
+    box.setAttribute("data-active", active ? "true" : "false");
+  }
+  if (q) q.addEventListener("input", apply);
+  each([priority, source], function (el) {
+    if (!el) return;
+    el.addEventListener("change", apply);
+    el.addEventListener("input", apply);
+  });
+  if (reset) reset.addEventListener("click", function () {
+    if (q) q.value = "";
+    if (priority) priority.value = "";
+    if (source) source.value = "";
+    apply();
+  });
+  filters.push(apply);
+  box.hidden = false;
+  apply();
+}
+each(document.querySelectorAll("[data-age]"), function (el) { ages.push(el); });
+each(document.querySelectorAll("[data-filters]"), bindFilters);
+refreshAges();
+function resume() {
+  refreshAges();
+  each(filters, function (apply) { apply(); });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
+window.addEventListener("pageshow", resume);
+window.addEventListener("focus", refreshAges);
+if (ages.length) setInterval(function () { if (!document.hidden) refreshAges(); }, 60000);
+})();</script>
+</body>
+</html>
