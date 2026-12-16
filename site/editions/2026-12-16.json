@@ -1,0 +1,3233 @@
+{
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T05:30:14.392Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-16T05:30:14.392Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 230,
+    "deduped": 230,
+    "published": 56
+  },
+  "mode": "article",
+  "headline": "A .NET worm makes the leap to self-propagation as CISA adds two more critical KEV entries",
+  "standfirst": "The day's lead is a worm built around a critical, KEV-listed .NET Framework remote code execution flaw, with known ransomware use attached. CISA also added two critical enterprise flaws to the Known Exploited Vulnerabilities catalog, a suspected automated actor reportedly went after a newly patched Citrix appliance, and three breach disclosures landed — including one at a security vendor hit by the lead story's own vulnerability.",
+  "bodyMarkdown": "## Actively exploited\n\nThe worm, dubbed NemesIIS Autohunt by its authors, uses CVE-2026-142748 to reach vulnerable servers and is described as designed to discover and propagate itself [[s55]]. The flaw is a code injection weakness (CWE-94) in .NET Framework, scored CVSS 9.8, and its vector — network-reachable, no privileges, no user interaction — means no click is required to weaponise it. It is in CISA KEV with known ransomware campaign use. **Analysis:** the combination of a worm, a KEV entry, confirmed ransomware use and a no-interaction vector is the strongest possible signal for anything internet-facing running IIS, and the risk is now spread by the attacker rather than by the defender's patch cadence [[s55]].\n\nCISA's two additions [[s29]] are both rated CVSS 9.8 and both carry unknown ransomware status. CVE-2026-123903 is an improper authentication flaw in VMware vCenter Server — an authentication bypass in the VMware Directory Service, with fixes published for the 8.0, 9.0 and 9.1 lines as well as Cloud Foundation and Telco Cloud products. CVE-2026-142119 affects ONLYOFFICE Workspace versions 12.8 and earlier running on Mono, where ViewState data on the authentication page is not integrity-checked; an unauthenticated remote attacker can run arbitrary commands with the privileges of the ONLYOFFICE service account. CISA's required action sets a federal remediation due date only days after listing — a deadline for US federal agencies, not a universal patch window for everyone else [[s29]].\n\nSeparately, a \"suspected\" agentic threat actor is reported to have exploited CVE-2026-141110 in Citrix NetScaler SVM within hours of disclosure and taken configuration data [[s27]]. The vulnerability is an authentication bypass scored 9.4 under CVSS 4.0, affecting NetScaler SVM before 14.1-73.64 and 13.1-64.43, with the supplied vector specifying adjacent-network access and no privileges or user interaction. Two caveats: the structured enrichment records no KEV entry at the time of check, which is a catalog miss and not evidence that exploitation has not occurred, and the CVSS 4.0 \"adjacent\" metric sits awkwardly beside a claim of internet-facing abuse — the sources do not resolve that tension, so treat the exposure conditions as unconfirmed [[s27]].\n\n## Breaches\n\nThe lead vulnerability has a notable casualty: Trend Micro says it suffered a data breach after attackers exploited the NemesIIS flaw to steal customer information, including partner portal credentials [[s17]]. **Analysis:** a security vendor losing partner portal credentials to the same flaw it is warning about is the cleanest illustration of why the KEV and ransomware flags on CVE-2026-142748 matter more than its CVSS score [[s17]], [[s55]].\n\nHundreds of organisations were affected by a supply-chain attack that compromised the update infrastructure for SerDia, DEUTZ engine diagnostic software, and pushed information-stealing malware [[s6]]. The story is framed as an AI-powered attack; the supplied excerpt does not detail the mechanism, so that descriptor should be read as the report's characterisation rather than an established fact.\n\nIn Spain, Redsys disclosed that attackers breached part of its e-commerce payment gateway, with reporting pointing to data on 500,000 payment cards [[s5]]. The disclosed scope described here is the gateway segment; no details on the intrusion vector or downstream fraud were supplied.\n\n## Industry\n\nA suspect was arrested in Romania and more than 300 servers and domains were seized or disrupted in an operation against Akira ransomware and its bulletproof hosting, with over $3.2 million also seized [[s51]]. The supplied account does not name the agencies involved or claim the group is dismantled.\n\n## Research\n\nSixteen malicious Solidity extensions on Open VSX have been documented using Ethereum smart contracts for command-and-control and delivering JPEG-embedded trojans loaded directly into memory [[s19]]. **Analysis:** for defenders, the notable shift is architectural rather than volumetric — C2 hosted on a public blockchain has no registrar or hosting provider to take down, and in-memory staging leaves little on disk for endpoint tooling to catch, though the excerpt supplies no detection guidance.",
+  "selected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "publishedAt": "2026-12-15T09:27:30.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover,",
+      "canonicalUrl": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-142748",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Microsoft",
+            "product": ".NET Framework",
+            "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Known",
+            "notes": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+            "cwes": [
+              "CWE-94"
+            ]
+          },
+          "nvd": {
+            "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-94"
+            ],
+            "published": "2026-12-08T18:23:30.160",
+            "lastModified": "2026-12-15T13:00:53.737",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+                "source": "secure@microsoft.com",
+                "tags": [
+                  "Patch",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://nemesiis.org",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.aikido.dev/blog/nemesiis",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mitigation",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.slcyber.io/research/nemesiis",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": [
+                  "Broken Link"
+                ]
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.6.2:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A16AD2B0-2189-4E8E-B7FC-CE598CA1CB2D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "734112B3-1383-4BE3-8721-C0F84566B764",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.1:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "36B0E40A-84EF-4099-A395-75D6B8CDA196",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "A529CED5-0DF0-4203-85C0-894CAF37E159",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_25h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "9CCAC090-0001-4ED9-897A-EB4500A39E7C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_11_26h2:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "99532A23-C809-4BE1-BB05-44EDA733F1C2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "C2145B2C-E779-4CB3-8D0E-0786DD5A7EE1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6E2DA6A8-9E5A-4C3A-9AE8-33A8840FE2A8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:9.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B0523BA7-CAAD-42E4-8EE0-EE126FF673A9",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:desigo_cc:10.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "0D157EAC-A057-444A-BA8F-9442185A8138",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:sentron_powermanager:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "523BFE6E-7B61-4A05-AC2B-F3107E7019A3",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:sentron_powermanager:9.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F17473C2-D71E-4C12-8FA4-36D8EED3A601",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:sentron_powermanager:10.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6BB4A1D9-2441-4757-9C6A-6E943F3A4981",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:sipass:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C60632FD-C0A8-42BD-91F5-0C692FDB8CDC",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siport:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "538F4260-60CD-47C8-8E90-0E09953F1D7E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siveillance_video:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2A04A208-D305-4AE9-AEDB-DF089A2FDF88",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s55",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "NemesIIS is now a self-spreading worm exploiting a KEV-listed .NET RCE with known ransomware use, so unpatched IIS servers can be compromised without any user interaction."
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-123903 Broadcom VMware vCenter Server Improper Authentication Vulnerability CVE-2026-142119 ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-123903",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Broadcom",
+            "product": "VMware vCenter Server",
+            "vulnerabilityName": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+            "dateAdded": "2026-12-15",
+            "shortDescription": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-18",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+            "cwes": [
+              "CWE-287"
+            ]
+          },
+          "nvd": {
+            "description": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service. Broadcom has evaluated the severity of this issue to be in the Critical severity range with a maximum CVSSv3 base score of 9.8.\nAffected versions:\nVMware vCenter Server 9.1.x.x: fixed in 9.1.2\nVMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300\nVMware vCenter Server 8.0: fixed in 8.0 U3m\nVMware Cloud Foundation 5.x: fixed in 5.2.5\nVMware Telco Cloud Platform 3.0: fixed in KB463501\nVMware Telco Cloud Platform 4.x: fixed in KB463501\nVMware Telco Cloud Platform 5.0.x: fixed in KB463501\nVMware Telco Cloud Platform 5.1.x: fixed in KB463501\nVMware Telco Cloud Platform 5.2: fixed in KB463501\nVMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "security@vmware.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-287"
+            ],
+            "published": "2026-11-26T11:17:00.283",
+            "lastModified": "2026-12-16T05:18:45.507",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
+                "source": "security@vmware.com",
+                "tags": [
+                  "Patch",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              },
+              {
+                "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:vmware:cloud_foundation:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A8C6634E-1B93-4809-975A-94450F0902A4",
+                "versionStartIncluding": "5.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "5.2.5"
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:telco_cloud_infrastructure:3.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D11103A7-6AB5-4E78-BE11-BC2A04A09F19",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:telco_cloud_platform:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "320FDFEE-22D1-4650-B177-BF7B1E750D45",
+                "versionStartIncluding": "3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "5.2",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:7.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "511792B9-B225-4A00-BCC6-605FD4C66C0B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:-:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CC974CA1-88D3-42E4-BF1F-28870F8171B5",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "EFE63984-F69B-4593-9AEC-D179D6D98B08",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "34D1F3B3-8E3F-4E4D-8EE6-2F593663B5CC",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "16F3D992-9F48-4604-9AAF-DC2D1CE98BE2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C745A7E6-4760-48CD-B7C4-1C2C20217F21",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A5522514-8ED9-45DB-9036-33FE40D77E7D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8C27C660-E917-4944-8B4C-41D9622B76D7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "56CFB469-B3E6-4503-A47C-D18206D4D19A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1d:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "67024A43-9E13-4F4E-B711-731792DA3840",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1e:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "1188E9D6-53AD-40D0-8146-3728D071008D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "604F559F-1775-4F29-996E-9079B99345B6",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "61DC9400-5AEE-49AC-9925-0A96E32BD8C0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "98C1B77E-AB0E-4E8A-8294-2D3D230CDF9B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8EC8BEF1-7908-46C0-841A-834778D1A863",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2d:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "89D5A7F9-3183-4EE7-828C-13BB9169E199",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2e:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9EB94E5F-9AFB-471C-887C-4C53B5169347",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2f:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9D4A2CC5-A665-4629-891C-F23BBC192902",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D8C5E404-9A83-472C-AE97-25DAE332C327",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "78312C9E-4653-4C79-9886-A7A63DB98262",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "722B1899-0229-4BEA-94C4-1E475406E7AF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "E1EA338E-4263-42A9-8E91-C3D91A7F8AD1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3d:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3EFDF451-E83B-4340-BF06-AA017B042841",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3e:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "20D28DF8-BAD2-4613-9325-A55B06FB1F21",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3g:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FF925343-3889-46EC-87C5-82B8C3DC33ED",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3h:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D9BD9CEF-D37E-45AF-883F-120C32849E14",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3i:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "1D402845-1C50-40CE-BAA2-CDD5615B660D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3j:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9552133F-9C74-4368-857A-BAFA182BE8EA",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3k:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "73C27590-6F55-4752-8D82-DFEC5E3F3829",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "546F67D8-29AE-4269-BCBD-BECEFE87E0AC",
+                "versionStartIncluding": "9.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.0.2.0300"
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D5A19DDE-3AED-4A7F-BC43-6D8112E4E9C4",
+                "versionStartIncluding": "9.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.1.2.0"
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:cloud_foundation:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "31A7BB38-3238-413E-9736-F1A165D40867",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vsphere_foundation:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "03AD0AB7-45A3-4DC7-923D-1166346EEA12",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-142119",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "ONLYOFFICE",
+            "product": "Workspace",
+            "vulnerabilityName": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+            "dateAdded": "2026-12-15",
+            "shortDescription": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-18",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+            "cwes": [
+              "CWE-345",
+              "CWE-502"
+            ]
+          },
+          "nvd": {
+            "description": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "cert@airbus.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-345",
+              "CWE-502"
+            ],
+            "published": "2026-12-07T09:18:45.063",
+            "lastModified": "2026-12-16T05:18:49.803",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
+                "source": "cert@airbus.com",
+                "tags": [
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Mitigation",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:onlyoffice:onlyoffice:*:*:*:*:community_server:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "87D7532C-E3BE-4F54-9CF0-E8EFFA1ACEC6",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "12.9.0"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "703AF700-7A70-47E2-BC3A-7FD03B3CA9C1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s29",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "CISA added a VMware vCenter authentication bypass and an ONLYOFFICE Workspace flaw to KEV with a December 18 due date, putting two critical enterprise systems on a three-day patch clock."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "publishedAt": "2026-12-15T12:35:00.000Z",
+      "excerpt": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw",
+      "canonicalUrl": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-141110",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "Vulnerability in Citrix NetScaler SVM.\n\nThis issue affects NetScaler SVM: before 14.1-73.64 and before 13.1-64.43.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.4,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "50a63c94-1ea7-4568-8c11-eb79e7c5a2b5",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-287"
+            ],
+            "published": "2026-12-10T15:17:49.893",
+            "lastModified": "2026-12-15T06:20:24.747",
+            "vulnStatus": "Awaiting Analysis",
+            "references": [
+              {
+                "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390",
+                "source": "50a63c94-1ea7-4568-8c11-eb79e7c5a2b5",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-141110",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s27",
+      "section": "exploited",
+      "rank": 3,
+      "angle": "An agentic threat actor reportedly exploited the newly patched critical Citrix NetScaler SVM flaw within hours and pulled configuration data, showing automated post-disclosure exploitation."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Trend Micro discloses data breach after NemesIIS attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+      "publishedAt": "2026-12-15T16:00:30.000Z",
+      "excerpt": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks"
+      ],
+      "cves": [],
+      "id": "s17",
+      "section": "breaches",
+      "rank": 4,
+      "angle": "Trend Micro is itself a victim of the NemesIIS attacks it is warning about, with customer data and partner portal credentials stolen from a security vendor."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+      "publishedAt": "2026-12-15T20:00:03.000Z",
+      "excerpt": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer"
+      ],
+      "cves": [],
+      "id": "s6",
+      "section": "breaches",
+      "rank": 5,
+      "angle": "An AI-driven supply-chain compromise of DEUTZ SerDia update infrastructure pushed an infostealer to hundreds of organizations, highlighting the risk in industrial software update channels."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+      "publishedAt": "2026-12-15T20:53:52.000Z",
+      "excerpt": "Spanish payment processor Redsys disclosed that attackers breached part of its e-commerce payment gateway, reportedly exposing data for 500,000 payment cards. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed"
+      ],
+      "cves": [],
+      "id": "s5",
+      "section": "breaches",
+      "rank": 6,
+      "angle": "A breach of Spanish payment processor Redsys reportedly exposed data on 500,000 payment cards, a direct hit on cardholder data at the e-commerce payment layer."
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
+      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/",
+      "publishedAt": "2026-12-15T11:29:22.000Z",
+      "excerpt": "Investigators arrested a suspect in Romania, seized or disrupted over 300 servers and domains, and seized over $3.2 million. The post Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested"
+      ],
+      "cves": [],
+      "id": "s51",
+      "section": "industry",
+      "rank": 7,
+      "angle": "Law enforcement arrested a suspect in Romania and seized over 300 servers and domains in a disruption of Akira ransomware and its bulletproof hosting."
+    },
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2",
+      "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+      "publishedAt": "2026-12-15T15:00:08.000Z",
+      "excerpt": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum"
+      ],
+      "cves": [],
+      "id": "s19",
+      "section": "research",
+      "rank": 8,
+      "angle": "Unit 42's dissection of 16 malicious Open VSX extensions using Ethereum smart contracts as C2 shows attackers moving command-and-control into blockchain and in-memory loading."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "krebs",
+      "sourceKind": "rss",
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "publishedAt": "2026-12-16T03:00:29.000Z",
+      "excerpt": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel \"zero-day\" vulnerabilities…",
+      "canonicalUrl": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt"
+      ],
+      "cves": [],
+      "id": "s1"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Kryptos Logic's Ties to Intellexa Reveals Scope of Spyware Ecosystem",
+      "url": "https://www.darkreading.com/threat-intelligence/kryptos-logics-ties-intellexa-reveals-scope-spyware-ecosystem",
+      "publishedAt": "2026-12-15T22:27:20.000Z",
+      "excerpt": "The cybersecurity firm that helped curb the WannaCry ransomware attacks was behind several dangerous spyware exploits like DarkSword, according to new research.",
+      "canonicalUrl": "https://darkreading.com/threat-intelligence/kryptos-logics-ties-intellexa-reveals-scope-spyware-ecosystem",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/threat-intelligence/kryptos-logics-ties-intellexa-reveals-scope-spyware-ecosystem"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
+      "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+      "publishedAt": "2026-12-15T22:06:45.000Z",
+      "excerpt": "Attackers used an Artex-like offensive framework to revise and redistribute credential-stealing malware seven times in less than two hours, affecting hundreds of organizations.",
+      "canonicalUrl": "https://darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain"
+      ],
+      "cves": [],
+      "id": "s3"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "'SoftSeal' Flaw Let Hackers Spoof 100+ Brands via Microsoft 365",
+      "url": "https://www.darkreading.com/perimeter/softseal-flaw-hackers-spoof-100-brands-microsoft-365",
+      "publishedAt": "2026-12-15T21:06:58.000Z",
+      "excerpt": "Attackers chained four legitimate Microsoft 365 features together to send tens of millions of emails impersonating GitHub, Cisco, Hilton, and dozens more.",
+      "canonicalUrl": "https://darkreading.com/perimeter/softseal-flaw-hackers-spoof-100-brands-microsoft-365",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/perimeter/softseal-flaw-hackers-spoof-100-brands-microsoft-365"
+      ],
+      "cves": [],
+      "id": "s4"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Chinese national charged for providing internet services to Myanmar scam compounds",
+      "url": "https://therecord.media/myanmar-scam-centers-chinese-national-charged-internet-services",
+      "publishedAt": "2026-12-15T19:31:00.000Z",
+      "excerpt": "U.S. prosecutors said Wu Huagang ran Laos Mobile, a company set up to offer internet access and proxy services to scam centers located in Myanmar.",
+      "canonicalUrl": "https://therecord.media/myanmar-scam-centers-chinese-national-charged-internet-services",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/myanmar-scam-centers-chinese-national-charged-internet-services"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "microsoft-security",
+      "sourceKind": "rss",
+      "title": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/",
+      "publishedAt": "2026-12-15T19:15:00.000Z",
+      "excerpt": "Discover how Microsoft is helping organizations manage AI security risks across agents, identities, sensitive data, and cloud environments, following its recognition in the KuppingerCole Leadership Compass for AI-SPM. The post Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026 appeared first on Microsoft Security Blog.",
+      "canonicalUrl": "https://microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026"
+      ],
+      "cves": [],
+      "id": "s8"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "MetLife confirms cyberattack that exposed data on employee benefits portals",
+      "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+      "publishedAt": "2026-12-15T18:26:00.000Z",
+      "excerpt": "The New York City-based insurance giant told the Securities and Exchange Commission Tuesday that it took certain systems offline for several hours after discovering the incident, but those systems are now “operational and stable.”",
+      "canonicalUrl": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Self-Spreading NemesIIS Worm Targeting Vulnerable Servers",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers",
+      "publishedAt": "2026-12-15T17:46:26.000Z",
+      "excerpt": "AutoHunt NemesIIS could speed up attacks on the critical Microsoft .NET flaw that is already under widespread exploitation.",
+      "canonicalUrl": "https://darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers"
+      ],
+      "cves": [],
+      "id": "s10"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round",
+      "url": "https://www.securityweek.com/doppel-hits-1-25-billion-valuation-with-150-million-series-d-round/",
+      "publishedAt": "2026-12-15T17:26:33.000Z",
+      "excerpt": "Doppel’s platform protects companies and individuals from AI impersonation, deception, phishing, and fraud. The post Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/doppel-hits-1-25-billion-valuation-with-150-million-series-d-round",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/doppel-hits-1-25-billion-valuation-with-150-million-series-d-round"
+      ],
+      "cves": [],
+      "id": "s11"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Aurascape Raises $55 Million in Series B Funding",
+      "url": "https://www.securityweek.com/aurascape-raises-55-million-in-series-b-funding/",
+      "publishedAt": "2026-12-15T16:32:56.000Z",
+      "excerpt": "The company plans to expand its sales, channel, and customer success teams and to enter new markets worldwide. The post Aurascape Raises $55 Million in Series B Funding appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/aurascape-raises-55-million-in-series-b-funding",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/aurascape-raises-55-million-in-series-b-funding"
+      ],
+      "cves": [],
+      "id": "s12"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "publishedAt": "2026-12-15T16:22:43.000Z",
+      "excerpt": "Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant credential-harvesting hooks in four continuous integration (CI) scripts and patch the repository's own log redactor to let the stolen data through — converting its public GitHub",
+      "canonicalUrl": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+      ],
+      "cves": [],
+      "id": "s13"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
+      "publishedAt": "2026-12-15T16:18:25.000Z",
+      "excerpt": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks"
+      ],
+      "cves": [],
+      "id": "s14"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Healthcare imaging giant RadNet reports multiple AI-backed cyber intrusions",
+      "url": "https://therecord.media/radnet-radiology-company-reports-cyberattacks",
+      "publishedAt": "2026-12-15T16:11:00.000Z",
+      "excerpt": "A report to the SEC by RadNet lists three incidents in October, November and December — each of which likely exposed patient data.",
+      "canonicalUrl": "https://therecord.media/radnet-radiology-company-reports-cyberattacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/radnet-radiology-company-reports-cyberattacks"
+      ],
+      "cves": [],
+      "id": "s15"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "publishedAt": "2026-12-15T16:10:25.000Z",
+      "excerpt": "Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August, and each key alone is sufficient to move any Bitcoin it holds. The researchers never used the keys, and they are not publishing them or the addresses they",
+      "canonicalUrl": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Cloud security: Credentials can be rotated, but trust can't",
+      "url": "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/",
+      "publishedAt": "2026-12-15T15:01:11.000Z",
+      "excerpt": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant"
+      ],
+      "cves": [],
+      "id": "s18"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "publishedAt": "2026-12-15T14:27:17.000Z",
+      "excerpt": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or",
+      "canonicalUrl": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
+      ],
+      "cves": [],
+      "id": "s20"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Ukraine busts call center networks that used deepfakes, dating scams to steal money",
+      "url": "https://therecord.media/ukraine-sbu-operation-against-scam-centers",
+      "publishedAt": "2026-12-15T14:05:00.000Z",
+      "excerpt": "Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials.",
+      "canonicalUrl": "https://therecord.media/ukraine-sbu-operation-against-scam-centers",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/ukraine-sbu-operation-against-scam-centers"
+      ],
+      "cves": [],
+      "id": "s21"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores",
+      "url": "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+      "publishedAt": "2026-12-15T13:24:51.000Z",
+      "excerpt": "The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores"
+      ],
+      "cves": [],
+      "id": "s22"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks",
+      "url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/",
+      "publishedAt": "2026-12-15T13:19:29.000Z",
+      "excerpt": "The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "LG Probe Puts South Korea's Industrial Cyber Defenses Under Scrutiny",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses",
+      "publishedAt": "2026-12-15T13:00:00.000Z",
+      "excerpt": "Three cyberattacks targeted LG companies in South Korea, resulting in the shutdown of 15 battery plants and prompting government and law enforcement investigations.",
+      "canonicalUrl": "https://darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses"
+      ],
+      "cves": [],
+      "id": "s24"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+      "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+      "publishedAt": "2026-12-15T12:54:33.000Z",
+      "excerpt": "Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations"
+      ],
+      "cves": [],
+      "id": "s25"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "publishedAt": "2026-12-15T12:40:00.000Z",
+      "excerpt": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat",
+      "canonicalUrl": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html"
+      ],
+      "cves": [],
+      "id": "s26"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Vulnerability Exploited in Chrome Among 347 Fixed by Apple",
+      "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
+      "publishedAt": "2026-12-15T12:28:46.000Z",
+      "excerpt": "Most of the flaws impact macOS, including bugs that can lead to remote code execution, root access, and Gatekeeper bypasses. The post Vulnerability Exploited in Chrome Among 347 Fixed by Apple appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple"
+      ],
+      "cves": [],
+      "id": "s28"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Malcolm",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to access unauthorized information, obtain credentials, and cause a denial-of-service condition. The following versions of CISA Malcolm are affected: Malcolm <=26.09.0 (CVE-2026-140285, CVE-2026-140286, CVE-2026-140287, CVE-2026-140288, CVE-2026-140296, CVE-2026-140305, CVE-2026-140308, CVE-2026-140309,…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-01"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-140285",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "With WISE enabled, ARKIME_ALLOW_WISE_GUI_CONFIG=true set, and the example PIN left unchanged, an attacker who can reach the WISE configuration interface submits WISE2019 when prompted for the configuration PIN and the change is accepted, since the PIN is publicly documented rather than operator-specific.",
+            "cvss": {
+              "version": "4.0",
+              "score": 7.1,
+              "severity": "HIGH",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-798"
+            ],
+            "published": "2026-12-15T22:19:42.780",
+            "lastModified": "2026-12-15T22:19:42.780",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140285",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140286",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "An attacker who can reach an exposed Beats listener on port 5044, such as one deployed behind one of the public Kubernetes ingress examples, connects without presenting a client certificate. Because client authentication was optional, the TLS handshake completes and the attacker can submit arbitrary Beats-compatible events directly into the Logstash pipeline, or send malformed or high-volume traffic to the open port.",
+            "cvss": {
+              "version": "4.0",
+              "score": 6.9,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-306"
+            ],
+            "published": "2026-12-15T22:19:42.947",
+            "lastModified": "2026-12-15T22:19:42.947",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140286",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140287",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "An authenticated SFTP user with access to Malcolm's upload service creates a symbolic link inside the upload directory pointing at a target file in the shared ingestion tree. When the root-privileged watcher processes the path, its os.path.isfile() check and subsequent os.chown() call follow the symlink, changing ownership of the link's target rather than of anything the attacker directly supplied.",
+            "cvss": {
+              "version": "4.0",
+              "score": 2.1,
+              "severity": "LOW",
+              "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:H/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-59"
+            ],
+            "published": "2026-12-15T22:19:43.117",
+            "lastModified": "2026-12-15T22:19:43.117",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140287",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140288",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "An attacker positioned to intercept or redirect traffic between Malcolm's Nginx and a remote Keycloak server (man-in-the-middle, DNS redirection, a rogue proxy, or a compromised network segment) can present a self-signed or otherwise untrusted certificate. Because verification is disabled by default in keycloak_remote mode, Nginx's Lua client accepts the connection and continues processing token introspection or refresh responses from the attacker-controlled endpoint rather than rejecting it.",
+            "cvss": {
+              "version": "4.0",
+              "score": 7.4,
+              "severity": "HIGH",
+              "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-295"
+            ],
+            "published": "2026-12-15T22:19:43.343",
+            "lastModified": "2026-12-15T22:19:43.343",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140288",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140296",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "An attacker who can reach the readiness endpoint sends concurrent requests to /mapi/ready while a monitored dependency is stalled (accepting a TCP connection but never completing its HTTP response). Each such request occupies a worker for up to the gunicorn worker timeout (30 seconds by default); repeating this at volume, against a single-sync-worker deployment, can exhaust available API workers and delay or block unrelated API requests, including health checks.",
+            "cvss": {
+              "version": "4.0",
+              "score": 2.3,
+              "severity": "LOW",
+              "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-1088"
+            ],
+            "published": "2026-12-15T22:19:43.560",
+            "lastModified": "2026-12-15T22:19:43.560",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140296",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140305",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "A local unprivileged user on an affected host reads the htpasswd file directly (cat /home/<user>/Malcolm/nginx/htpasswd), extracts the bcrypt hashes, and runs them through an offline password-cracking tool. No interaction with the Malcolm web service is needed, so this generates no login alerts or audit trail on the application side.",
+            "cvss": {
+              "version": "4.0",
+              "score": 4.8,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-732"
+            ],
+            "published": "2026-12-15T22:19:43.730",
+            "lastModified": "2026-12-15T22:19:43.730",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140305",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140308",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "During a build, a local user, process, or CI job with visibility into the build workspace or process table can read GITHUB_TOKEN and MaxMind credentials either from Docker build command-line arguments (via /proc/<pid>/cmdline on Linux) or from the plaintext environment.chroot files left in the ISO build workspace. In the Arkime Dockerfile variant, anyone who pulled a published Arkime image from GHCR could recover the MaxMind credentials from the image's layer history using docker history, without needing any access to the build workspace itself.",
+            "cvss": {
+              "version": "4.0",
+              "score": 6.9,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-522"
+            ],
+            "published": "2026-12-15T22:19:43.907",
+            "lastModified": "2026-12-15T22:19:43.907",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140308",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-140309",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "A local attacker pre-creates a symbolic link at a predictable path (e.g. /tmp/malcolm.answer) pointing at a target file before the root-privileged installation hook executes. When the hook writes its debconf template content via shell redirection to that path, the write follows the symlink and truncates or overwrites the link's target instead of the intended temp file.",
+            "cvss": {
+              "version": "4.0",
+              "score": 6.9,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-59"
+            ],
+            "published": "2026-12-15T22:19:44.083",
+            "lastModified": "2026-12-15T22:19:44.083",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-140309",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s30"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Mitsubishi Electric GX Works3",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary A security bypass vulnerability exists in the Block Password function of GX Works3. Successful exploitation of this vulnerability could allow a local attacker to bypass Block Password authentication by directly opening the control program information stored in GX Works3 project files, and then view, tamper with, destroy, or delete protected the protected control programs…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-02",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-02"
+      ],
+      "cves": [],
+      "id": "s31"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Schneider Electric Google Brotli Decoder",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts several third-party software components, including Node.js and Microsoft .NET, used in Schneider Electric products. Successful exploitation of this vulnerability…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-03"
+      ],
+      "cves": [],
+      "id": "s32"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided below may risk unauthenticated remote code execution which could result in disruption of normal system operations and compromise of the…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-04"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-127148",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "info@cert.vde.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-787"
+            ],
+            "published": "2026-11-30T09:17:19.433",
+            "lastModified": "2026-12-02T20:58:48.200",
+            "vulnStatus": "Deferred",
+            "references": [
+              {
+                "url": "https://www.certvde.com/en/advisories/VDE-2026-169/",
+                "source": "info@cert.vde.com",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s33"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Schneider Electric PowerLogic Engineering Suite",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control devices, providing a unified environment for configuration, integration, testing and maintenance Failure to apply the remediations provided below may risk…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-05"
+      ],
+      "cves": [],
+      "id": "s34"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens Building X Access for Android/iOS",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-06",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Building X Access app contains multiple vulnerabilities related to handling of OAuth authorization. These vulnerabilities could allow attackers to obtain access tokens and potentially gain unauthorized access to affected application functionality and data. Siemens has released new versions for the affected products and recommends to update to the latest versions. The following…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-06",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-06"
+      ],
+      "cves": [],
+      "id": "s35"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens COMOS",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file. Siemens has released a new version for COMOS and recommends to update to the latest version. The following versions of Siemens COMOS are…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-07",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-07"
+      ],
+      "cves": [],
+      "id": "s36"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens Polarion",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the latest version. The following versions of Siemens Polarion are affected: Polarion V2506 vers:intdot/<2506.2610, vers:intdot/<2506.2512…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-08"
+      ],
+      "cves": [],
+      "id": "s37"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens Private Mendix Platform",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938). The vulnerability is a heap-based out-of-bounds write that could allow a remote, unauthenticated attacker to cause memory corruption and…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-09"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-114938",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Compiler).  Supported versions that are affected are Oracle Java SE: 8u511b33-perf, 17.0.21.0.3, 21.0.13.0.3, 25.0.5.0.3, 27.0.1.0.3; Oracle GraalVM for JDK: 17.0.21.0.3 and  21.0.13.0.3; Oracle GraalVM Enterprise Edition: 21.3.20.0.3. Difficult to exploit vulnerability allows unauthenticated attacker with network access via multiple protocols to compromise Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition.  Successful attacks of this vulnerability can result in takeover of Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition. Note: This vulnerability can only be exploited by supplying data to APIs in the specified Component without using Untrusted Java Web Start applications or Untrusted Java applets, such as through a web service. CVSS 3.1 Base Score 8.1 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+            "cvss": {
+              "version": "3.1",
+              "score": 8.1,
+              "severity": "HIGH",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "secalert_us@oracle.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-122"
+            ],
+            "published": "2026-11-17T22:18:23.777",
+            "lastModified": "2026-12-08T13:18:57.663",
+            "vulnStatus": "Modified",
+            "references": [
+              {
+                "url": "https://www.oracle.com/security-alerts/cspunov2026.html",
+                "source": "secalert_us@oracle.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/11/17/31",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mailing List",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/11/19/5",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mailing List",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://access.redhat.com/security/cve/cve-2026-114938",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://calif.io/java4shell",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/Azure/azure-functions-java-worker/issues/909",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/chainguard-dev/cg-skills/pull/17",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/corretto/corretto-27/blob/27.0.1.1.4/CHANGELOG.md",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://news.ycombinator.com/item?id=50538240",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Issue Tracking"
+                ]
+              },
+              {
+                "url": "https://shiro.apache.org/blog/2026/11/apache-shiro-java4shell.html",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://ubuntu.com/security/CVE-2026-114938",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory",
+                  "US Government Resource"
+                ]
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-272816.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-489635.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": []
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-810379.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:oracle:jdk:1.8.0:update511_b33:*:*:enterprise_performance_pack:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C9DDAD50-03BC-48E4-B391-724E9D280E27",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jdk:17.0.21.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A441013D-1DD0-491B-AF89-D5A05D280CB2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jdk:21.0.13.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "4D0227C2-9BF2-4499-9747-454276158A2D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jdk:25.0.5.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "20A14541-2F14-4C58-8F31-6E9B4DF9E63F",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jdk:27.0.1.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F6982705-C96B-4466-BB53-74486C9C398C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jre:1.8.0:update511_b33:*:*:enterprise_performance_pack:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F7674439-E122-4308-9D59-82FCE5ED774A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jre:17.0.21.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "97888C08-71EE-473A-AAB5-4FAF64643E0E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jre:21.0.13.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3CEDEE06-A93F-4A5E-833B-392F6C6C5FBC",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jre:25.0.5.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "75699270-7BBC-4162-B4CE-C4FC31672859",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:jre:27.0.1.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3ED4D934-09D1-4CF9-8996-14F95D0DC293",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:graalvm:21.3.20.0.3:*:*:*:enterprise:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "5145E01C-0F25-46E0-A6CB-ED98253F1BB2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:graalvm_for_jdk:17.0.21.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D9C48CE7-A2EE-4461-969A-62903DBD7C2F",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:graalvm_for_jdk:21.0.13.0.3:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A91555BE-E80F-4E66-BD3D-EE6EF73B8D9C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:amazon:corretto:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A4589190-7515-4BE6-AA1B-EB795C1A62FD",
+                "versionStartIncluding": "27.0.0.33.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "27.0.1.1.4"
+              },
+              {
+                "criteria": "cpe:2.3:a:chainguard:cg-skills:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8A540014-3974-4497-8DB4-0EBF63D4389B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:amq_broker:7.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3B0C8687-CBA0-4D28-A515-DA4670567822",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_apicurio_registry:3.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "EE0D42C4-AEA7-4430-B11E-CDDECA7BE27B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_cryostat:4.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "1A6DBF75-6CA1-48AD-8ECB-B87FD1AA5968",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_keycloak:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "824BB506-D01A-4C88-AD4A-3C94A2409CD2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3BF3974B-DAE6-4203-BD15-733818726C54",
+                "versionStartIncluding": "17.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "17.0.21.1"
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "5720A567-D93C-4510-80CD-326830ACDFB2",
+                "versionStartIncluding": "21.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "21.0.13.1"
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "AD7DA6C3-A288-4B30-A55C-7D29FF7B2C9A",
+                "versionStartIncluding": "25.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "25.0.5.1"
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:build_of_quarkus:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CE29B9D6-63DC-4779-ACE8-4E51E6A0AF37",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:data_grid:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7095200A-4DAC-4433-99E8-86CA88E1E4D4",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:hardened_images:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "87DEB507-5B64-47D7-9A50-3B87FD1E571F",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:jboss_enterprise_application_platform:7.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "88BF3B2C-B121-483A-AEF2-8082F6DA5310",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:jboss_enterprise_application_platform:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "01FBC63E-BB92-49FF-AA00-BF0FCC17732A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:jboss_web_server:7.0.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F764C52A-4533-4C39-A5A2-A5E1FE20960C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:openshift_pipelines:-:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "45937289-2D64-47CB-A750-5B4F0D4664A0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:redhat:streams_for_apache_kafka:3.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "82E2FA55-07C5-471E-A584-CC8E5192D6E8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F4CFF558-3C47-480D-A2F0-BABF26042943",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:redhat:enterprise_linux:9.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7F6FB57C-2BC7-487C-96DD-132683AEB35D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:redhat:enterprise_linux:10.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D65C2163-CFC2-4ABB-8F4E-CB09CEBD006C",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:industrial_edge_management_pro:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "53B0EE33-FB6E-42E9-8B04-9FAF09C5E9C0",
+                "versionStartIncluding": "1.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "2.2.1",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siveillance_control:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F5A18694-B44A-424A-8811-0D0E4FD729A8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:siemens:siveillance_control_pro:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6D1D6B61-1F17-4008-9DFB-EF419777768E",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B128B477-DF69-47CC-9A1C-B2B847F0300B",
+                "versionStartIncluding": "17.0.6",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "17.0.21.0.3",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "1E4378CC-FDBD-4778-B2D2-7A01DC188641",
+                "versionStartIncluding": "21",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "21.0.13.0.3",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "EF94875C-358D-479F-8FFB-4888A9C606EE",
+                "versionStartIncluding": "25",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "25.0.5.0.3",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "DD4A3DA6-A91D-4848-9C1D-556B776E7431",
+                "versionStartIncluding": "27",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "27.0.1.0.3",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s38"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens SCALANCE LPE9403 and LPE9423",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recommends mitigations for products where fixes are not or not yet available. The following versions of Siemens SCALANCE LPE9403 and LPE9423 are affected: SCALANCE…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-10"
+      ],
+      "cves": [],
+      "id": "s39"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens SENTRON 7KT PAC1261 Data Manager",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial of service, or potentially execute arbitrary code. Siemens is preparing fixes and recommends mitigations for products where fixes are not…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-11",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-11"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-98432",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: free inet_opt and ireq_opt after an RCU grace period\n\ntcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the\nchild socket (newinet->inet_opt) without copying it.\n\nAnother cpu can concurrently process a retransmitted SYN for the same\nrequest socket, and send a SYNACK from tcp_check_req().\ntcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt\nunder rcu_read_lock() only, and ip_build_and_send_pkt() and\nip_options_build() then read opt->optlen twice.\n\nNote that the SYNACK timer itself is not an issue: it holds a\nreference on its request socket, and inet_csk_reqsk_queue_drop()\ncalls timer_delete_sync() before the child can be freed.\n\nSince commit 079096f103fa (\"tcp/dccp: install syn_recv requests\ninto ehash table\"), request sockets are processed without holding\nthe listener lock, so nothing prevents the child socket from being\nfreed while the SYNACK is still being built. TCP child sockets do\nnot have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt\nwith a plain kfree(), leading to a use-after-free in\nip_options_build().\n\nA similar issue exists with request socket migration\n(net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE\nprogram). reqsk_timer_handler() clones the request socket with\ninet_reqsk_clone(), so that the old request socket and its clone\nshare the same ireq_opt, then reqsk_migrate_reset() clears the\npointer in the old one. Another cpu holding a reference on the old\nrequest socket can still be using these options (sending a SYNACK,\nor creating a child in tcp_v4_syn_recv_sock()) when the clone is\nfreed, and tcp_v4_reqsk_destructor() also uses a plain kfree().\n\nReaders already use RCU, and other paths replacing inet_opt\n(do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use\nkfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and\ntcp_v4_reqsk_destructor() as well.\n\nIPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock()\nduplicates the options. tcp_v6_reqsk_destructor() has the same\nmigration issue with ipv6_opt, which is only set by CALIPSO. This\nwill be addressed in a separate patch.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-416"
+            ],
+            "published": "2026-10-15T13:17:13.987",
+            "lastModified": "2026-12-08T13:21:00.687",
+            "vulnStatus": "Modified",
+            "references": [
+              {
+                "url": "https://git.kernel.org/stable/c/11a03ce3c4a62d84c10ccdfe47f8075006498568",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/26d4c36d318cffbbd160884a0e4cec0da4da4936",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/742f73df544e03744f2981c467d6542fe8172a2a",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/89b5b1eb7d633c33832b7ff2c02e19a144705036",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/95a8c8fa9f27dce64c40c41c062de7728bf34ab5",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/a47406c769f72c070386985488f1c4d057df86b2",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/b3b027ef0cd322bfa839b9aaf5b27551eea54cf6",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://git.kernel.org/stable/c/e3f33b0a1d89d738e2b913dab519226eaf76e15b",
+                "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/10/30/1",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mailing List",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/10/30/6",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mailing List",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/10/31/5",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mailing List",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "http://www.openwall.com/lists/oss-security/2026/11/03/1",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Mailing List",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0020",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-427637.html",
+                "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "63077796-E917-4D64-927F-4CB73FFB866B",
+                "versionStartIncluding": "4.4",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "5.10.272"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "12BB2189-0452-4314-BC42-26B404FF70F2",
+                "versionStartIncluding": "5.11",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "5.15.223"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8D2FA3DF-5950-41B6-A12A-F9DAAB475157",
+                "versionStartIncluding": "5.16",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "6.1.190"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F0E3723C-074E-45ED-B976-495A2B4D26DD",
+                "versionStartIncluding": "6.2",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "6.6.159"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B3198CFF-6B76-48E7-BE5C-E081F4A5370E",
+                "versionStartIncluding": "6.7",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "6.12.113"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8B460D1F-0A53-4B82-80B3-7CE97689DA5D",
+                "versionStartIncluding": "6.13",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "6.18.56"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8F1CB2CB-C508-4DBA-9A50-E536C6951B74",
+                "versionStartIncluding": "6.19",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "7.2.10"
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:7.3:rc1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "11E35E1B-5DB4-4AB9-9706-CD73B799EADF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:7.3:rc2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "14FD7B9A-4946-4511-8E63-6E13870CD4A8",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:7.3:rc3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F06EDE17-AD0F-4C81-AF8C-D86B6AF0F622",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:7.3:rc4:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F8228CD7-8FCE-4203-A2D9-42CD195ACB2A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:7.3:rc5:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FAA5DD31-A3A0-414D-8D78-7C36F75EF1E7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:linux:linux_kernel:7.3:rc6:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9526555A-60FB-4653-9B37-ECC43CA6D79D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-98432",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s40"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens SICAM FCM Configurator",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary SICAM FCM Configurator contains a Directory Path Traversal Vulnerability that allows an attacker to overwrite local files, which can lead to arbitrary code execution. Siemens is preparing fixes and recommends mitigations for products where fixes are not or not yet available. The following versions of Siemens SICAM FCM Configurator are affected: SICAM FCM Configurator vers:all/*…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-12"
+      ],
+      "cves": [],
+      "id": "s41"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens SIMATIC S7 PLCs Web Server",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request forgery. Successful exploitation could compromise the confidentiality, integrity, and availability of affected devices. Siemens has…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-13"
+      ],
+      "cves": [],
+      "id": "s42"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens SIMATIC S7 PLCs Web Server",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in the integrated web server that could allow an unauthenticated remote attacker to cause HTTP request desynchronization when the affected devices are deployed behind an intermediate HTTP proxy. This could potentially compromise the confidentiality and integrity of affected systems. Deployments where the…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-14"
+      ],
+      "cves": [],
+      "id": "s43"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens SIMATIC S7-1500",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain two vulnerabilities in PUT/GET and BRCV SFB that could allow an unauthenticated remote attacker to disclose unintended memory contents or cause a denial-of-service condition, potentially compromising the confidentiality and availability of affected devices. Siemens has released new firmware versions for affected products and recommends updating to…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-15",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-15"
+      ],
+      "cves": [],
+      "id": "s44"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens Tecnomatix Plant Simulation",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause the application to crash or lead to arbitrary code execution. Siemens has released new versions for the affected products and recommends to update to the…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-16",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-16"
+      ],
+      "cves": [],
+      "id": "s45"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens WIBU CodeMeter Runtime",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for several of the affected products and recommends updating to the latest versions. The following versions of Siemens WIBU CodeMeter Runtime are…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-17"
+      ],
+      "cves": [],
+      "id": "s46"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Siemens debsbom",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the integrity of downloaded source packages. Siemens has released a new version for debsbom and recommends to update to the latest version. The following versions…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-advisories/icsa-26-349-18",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-advisories/icsa-26-349-18"
+      ],
+      "cves": [],
+      "id": "s47"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "Advance Care IP Nurse Call System",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated remote attacker to modify the device settings. The following versions of Advance Care IP Nurse Call System are affected: IP Nurse Call System (web management interface) vers:all/* (CVE-2026-146700) CVSS Vendor Equipment v3 5.3 Advance Care IP Nurse Call System (web management interface) 1 Vulnerability…",
+      "canonicalUrl": "https://cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-146700",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "The Advance Care IP Nurse Call System web management interface contains a missing authorization vulnerability. Certain configuration functions do not enforce authentication, which could allow an unauthenticated remote attacker to modify device settings, including the system time.",
+            "cvss": {
+              "version": "4.0",
+              "score": 6.9,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "ics-cert@hq.dhs.gov",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-862"
+            ],
+            "published": "2026-12-15T20:20:59.187",
+            "lastModified": "2026-12-15T22:19:47.217",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
+                "source": "ics-cert@hq.dhs.gov",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.15",
+              "dateReleased": "2026-12-15T17:48:53.3599Z",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-141110%2CCVE-2026-123903%2CCVE-2026-142119%2CCVE-2026-140285%2CCVE-2026-140286%2CCVE-2026-140287%2CCVE-2026-140288%2CCVE-2026-140296%2CCVE-2026-140305%2CCVE-2026-140308%2CCVE-2026-140309%2CCVE-2026-127148%2CCVE-2026-114938%2CCVE-2026-98432%2CCVE-2026-146700%2CCVE-2026-142748",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146700",
+              "retrievedAt": "2026-12-16T05:30:14.392Z"
+            }
+          }
+        }
+      ],
+      "id": "s48"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Webinar Today: Testing and Verifying AI Agents",
+      "url": "https://www.securityweek.com/webinar-today-testing-and-verifying-ai-agents/",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "excerpt": "From Policy to Proof: Inside Legora’s SOC 2 + AIUC-1 Examination The post Webinar Today: Testing and Verifying AI Agents appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/webinar-today-testing-and-verifying-ai-agents",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/webinar-today-testing-and-verifying-ai-agents"
+      ],
+      "cves": [],
+      "id": "s49"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days",
+      "url": "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/",
+      "publishedAt": "2026-12-15T11:37:57.000Z",
+      "excerpt": "Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days"
+      ],
+      "cves": [],
+      "id": "s50"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "publishedAt": "2026-12-15T11:14:19.000Z",
+      "excerpt": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks"
+      ],
+      "cves": [],
+      "id": "s52"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands",
+      "url": "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html",
+      "publishedAt": "2026-12-15T11:00:00.000Z",
+      "excerpt": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from",
+      "canonicalUrl": "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html"
+      ],
+      "cves": [],
+      "id": "s53"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft warns of freezes, performance issues on PCs without TPM",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/",
+      "publishedAt": "2026-12-15T09:54:27.000Z",
+      "excerpt": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates"
+      ],
+      "cves": [],
+      "id": "s54"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes",
+      "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
+      "publishedAt": "2026-12-15T08:46:42.000Z",
+      "excerpt": "Cybersecurity researchers have discovered a set of 19 malicious add-ons for Mozilla Firefox that's designed to steal banking credentials from Banco do Brasil corporate customers. The add-ons, available on the official add-ons site, pose as diagnostic tools to trick users into installing them, according to Socket. Once installed, the extensions are capable of harvesting internet banking",
+      "canonicalUrl": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+      ],
+      "cves": [],
+      "id": "s56"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 27533,
+    "outputTokens": 3763,
+    "estimatedCostUsd": 0.004911844
+  }
+}
