@@ -256,3 +256,27 @@ test('degraded editions link to the per-source record when one exists', () => {
   assert.match(html, /Unit 42 &lt;failed&gt;/);
   assert.match(html, /<a href="#edition-sources">Source status<\/a> lists each feed’s recorded result/);
 });
+
+test('layout advertises the Atom feed in head and site navigation', () => {
+  const page = layout({ title: 't', bodyHtml: '<p>x</p>', generatedAt: 'g' });
+  assert.match(page, /<link rel="alternate" type="application\/atom\+xml" title="Daily Security News" href="feed\.xml">/);
+  assert.match(page, /<a href="feed\.xml">feed<\/a>/);
+});
+
+test('edition pages render accessible previous and next edition links only for valid dates', () => {
+  const none = articlePage(article());
+  assert.doesNotMatch(none, /<nav class="edition-nav"/);
+
+  const both = articlePage(article(), { prev: '2026-08-05', next: '2026-08-07' });
+  assert.match(both, /<nav class="edition-nav" aria-label="Adjacent editions">/);
+  assert.match(both, /<a class="edition-prev" rel="prev" href="2026-08-05\.html">Previous edition: 5 August 2026<\/a>/);
+  assert.match(both, /<a class="edition-next" rel="next" href="2026-08-07\.html">Next edition: 7 August 2026<\/a>/);
+
+  const prevOnly = digestPage(digest(), { role: 'latest', prev: '2026-08-05' });
+  assert.match(prevOnly, /<a class="edition-prev" rel="prev" href="2026-08-05\.html">Previous edition: 5 August 2026<\/a>/);
+  assert.doesNotMatch(prevOnly, /rel="next"/);
+
+  const invalid = digestPage(digest(), { prev: 'javascript:alert(1)', next: 'bad' });
+  assert.doesNotMatch(invalid, /<nav class="edition-nav"/);
+});
+

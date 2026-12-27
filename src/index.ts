@@ -3,11 +3,17 @@ import { sources } from './config/sources.js';
 import { VULNERABILITY_CACHE_PATH } from './config/vulnerability.js';
 import { createClient, sumUsage } from './llm/client.js';
 import { dedupe } from './pipeline/dedupe.js';
-import { assertSafeCollectionRerun, assertSafeEditionRerun, assertUsableCollection } from './pipeline/collection-health.js';
+import {
+  assertSafeCollectionRerun,
+  assertSafeEditionRerun,
+  assertUsableCollection,
+  hasHealthyArticleEdition,
+} from './pipeline/collection-health.js';
 import { filter } from './pipeline/filter.js';
 import { normalize, normalizationNotices } from './pipeline/normalize.js';
 import { select } from './pipeline/select.js';
 import { write } from './pipeline/write.js';
+import { resolveEditionDate } from './publication.js';
 import { writeEdition } from './render/edition.js';
 import { writeSite } from './render/site.js';
 import { loadSeen } from './store/seen.js';
@@ -106,7 +112,13 @@ async function writeArticle(
 
 async function run(): Promise<void> {
   const now = new Date();
-  const date = now.toISOString().slice(0, 10);
+  const date = resolveEditionDate(process.env['EDITION_DATE'], now);
+
+  const forceRerun = process.env['FORCE_RERUN'] === '1';
+  if (!forceRerun && await hasHealthyArticleEdition({ date, editionsDir: EDITIONS_DIR, siteDir: SITE_DIR })) {
+    console.log(`skip        healthy article edition for ${date} already exists (set FORCE_RERUN=1 to regenerate)`);
+    return;
+  }
 
   const seen = await loadSeen(SEEN_PATH);
 

@@ -155,6 +155,14 @@ table.cal td.latest { outline: 2px dashed var(--muted); outline-offset: -4px; }
 table.cal td a:hover, table.cal td a:focus-visible { background: var(--link); color: var(--bg); }
 table.cal td a.article:hover, table.cal td a.article:focus-visible { background: var(--bright); }
 .legend { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+.edition-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem;
+  border-top: 1px dashed var(--rule); margin-top: 2.5rem; padding-top: 1rem; font-size: .875rem; }
+.edition-nav a { border-bottom: 0; padding: .35rem 0; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.edition-nav .edition-prev::before { content: "<-\\00A0"; color: var(--dim); }
+.edition-nav .edition-next { margin-left: auto; }
+.edition-nav .edition-next::after { content: "\\00A0->"; color: var(--dim); }
+.edition-nav a:hover::before, .edition-nav a:hover::after,
+.edition-nav a:focus-visible::before, .edition-nav a:focus-visible::after { color: inherit; }
 footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem;
   padding-bottom: 3rem; color: var(--muted); font-size: .875rem; }
 footer::before { content: "// "; color: var(--dim); }
@@ -167,7 +175,7 @@ footer::before { content: "// "; color: var(--dim); }
   table.cal td { font-size: .85rem; }
 }
 @media print {
-  .skip, .filters, .nav { display: none !important; }
+  .skip, .filters, .nav, .edition-nav { display: none !important; }
   body { background: none; }
 }
 `;

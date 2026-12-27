@@ -216,7 +216,7 @@ was performed; correction efficacy beyond the deterministic regression cases
 still needs observation in future production runs. External services can fail
 again, and arbitrary factual prose is not completely verified by these checks.
 
-## Deployment preparation ? 2026-10-27
+## Deployment preparation — 2026-10-27
 
 The release is based on production commit `16f38b6aa4b2720f5be68689962a440a4ab17401`.
 It preserves production's HTTP CSP, its deployment regression test, release notes,

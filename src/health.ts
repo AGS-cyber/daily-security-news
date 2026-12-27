@@ -56,3 +56,41 @@ export function auditEditions(editions: Edition[]) {
     digestEditions: records.filter((record) => record.mode === 'digest').length,
     missingDates, recurring: [...recurring.values()], records: records.filter((record) => record.issues.length > 0) };
 }
+
+const SCHEDULE_TARGET_UTC_HOUR = 12;
+const SCHEDULE_LAG_THRESHOLD_MS = 2 * 60 * 60 * 1000;
+
+export function previousUtcDate(date: string): string {
+  const day = new Date(`${date}T00:00:00.000Z`);
+  day.setUTCDate(day.getUTCDate() - 1);
+  return day.toISOString().slice(0, 10);
+}
+
+/** Informational operational warnings (schedule lag, missing prior day) that do not fail a healthy edition. */
+export function scheduleWarnings(
+  edition: Pick<Edition, 'date' | 'generatedAt'>,
+  options: { hasPreviousEdition?: boolean } = {},
+): HealthIssue[] {
+  const warnings: HealthIssue[] = [];
+  const generatedMs = Date.parse(edition.generatedAt);
+  const scheduledMs = Date.parse(`${edition.date}T${String(SCHEDULE_TARGET_UTC_HOUR).padStart(2, '0')}:00:00.000Z`);
+  const lagMs = generatedMs - scheduledMs;
+  if (Number.isFinite(lagMs) && lagMs > SCHEDULE_LAG_THRESHOLD_MS) {
+    const totalMinutes = Math.round(lagMs / 60_000);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const lag = minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+    warnings.push({
+      stage: 'schedule',
+      message: `Edition generated ${lag} after 12:00 UTC target (${edition.generatedAt})`,
+    });
+  }
+  if (options.hasPreviousEdition === false) {
+    const yesterday = previousUtcDate(edition.date);
+    warnings.push({
+      stage: 'schedule',
+      message: `Yesterday's edition (${yesterday}) is missing from editions directory`,
+    });
+  }
+  return warnings;
+}

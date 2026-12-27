@@ -99,9 +99,50 @@ function countText(shown, total) {
   if (shown === 0) return "No stories match these filters (0 of " + total + ").";
   return "Showing " + shown + " of " + total + noun;
 }
+function decodePart(s) {
+  try { return decodeURIComponent(String(s).replace(/\+/g, " ")); }
+  catch (e) { return ""; }
+}
+function parseQuery(search) {
+  var out = { q: "", priority: "", source: "" };
+  var raw = String(search == null ? "" : search);
+  if (raw.charAt(0) === "?") raw = raw.slice(1);
+  if (!raw) return out;
+  var pairs = raw.split("&");
+  for (var i = 0; i < pairs.length; i++) {
+    if (!pairs[i]) continue;
+    var eq = pairs[i].indexOf("=");
+    var key = decodePart(eq === -1 ? pairs[i] : pairs[i].slice(0, eq));
+    var val = eq === -1 ? "" : decodePart(pairs[i].slice(eq + 1));
+    if (own(out, key)) out[key] = val;
+  }
+  return out;
+}
+function buildQuery(search, state) {
+  var kept = [];
+  var raw = String(search == null ? "" : search);
+  if (raw.charAt(0) === "?") raw = raw.slice(1);
+  if (raw) {
+    var pairs = raw.split("&");
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i]) continue;
+      var eq = pairs[i].indexOf("=");
+      var key = decodePart(eq === -1 ? pairs[i] : pairs[i].slice(0, eq));
+      if (key !== "q" && key !== "priority" && key !== "source") kept.push(pairs[i]);
+    }
+  }
+  var q = String(state && state.q != null ? state.q : "").replace(/^\s+|\s+$/g, "");
+  var p = String(state && state.priority != null ? state.priority : "");
+  var s = String(state && state.source != null ? state.source : "");
+  if (q) kept.push("q=" + encodeURIComponent(q));
+  if (p) kept.push("priority=" + encodeURIComponent(p));
+  if (s) kept.push("source=" + encodeURIComponent(s));
+  return kept.length ? "?" + kept.join("&") : "";
+}
 var logic = {
   parseTime: parseTime, ageState: ageState, formatAge: formatAge,
-  queryTokens: queryTokens, storyMatches: storyMatches, countText: countText
+  queryTokens: queryTokens, storyMatches: storyMatches, countText: countText,
+  parseQuery: parseQuery, buildQuery: buildQuery
 };
 `;
 
@@ -113,6 +154,10 @@ var filters = [];
 function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i]); }
 function show(el, on) { if (el && el.hidden === on) el.hidden = !on; }
 function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+function readSearch() {
+  try { return typeof window !== "undefined" && window.location ? String(window.location.search || "") : ""; }
+  catch (e) { return ""; }
+}
 function refreshAges() {
   var now = Date.now();
   each(ages, function (box) {
@@ -149,9 +194,43 @@ function bindFilters(box) {
       priority: el.getAttribute("data-priority") || "none"
     });
   });
+  var lastSearch = "";
+  function hasOption(select, val) {
+    if (!select || !val) return false;
+    var opts = select.querySelectorAll("option");
+    for (var i = 0; i < opts.length; i++) {
+      if ((opts[i].getAttribute("value") || "") === val) return true;
+    }
+    return false;
+  }
+  function hydrate(initial) {
+    var search = readSearch();
+    if (!initial && search === lastSearch) return;
+    lastSearch = search;
+    if (initial && !search) return;
+    var params = logic.parseQuery(search);
+    if (q) q.value = params.q;
+    if (priority) priority.value = hasOption(priority, params.priority) ? params.priority : "";
+    if (source) source.value = hasOption(source, params.source) ? params.source : "";
+  }
+  function writeUrl(state) {
+    try {
+      if (typeof window === "undefined" || !window.location || !window.history || !window.history.replaceState) return;
+      var loc = window.location;
+      var search = String(loc.search || "");
+      var nextSearch = logic.buildQuery(search, state);
+      if (nextSearch === search) return;
+      var nextUrl = String(loc.pathname || "/") + nextSearch + String(loc.hash || "");
+      window.history.replaceState(null, "", nextUrl);
+      lastSearch = nextSearch;
+    } catch (e) {}
+  }
   function value(el) { return el ? String(el.value || "") : ""; }
-  function apply() {
-    var f = { tokens: logic.queryTokens(value(q)), priority: value(priority), source: value(source) };
+  function apply(sync) {
+    var rawQ = value(q);
+    var p = value(priority);
+    var src = value(source);
+    var f = { tokens: logic.queryTokens(rawQ), priority: p, source: src };
     var shown = 0;
     each(stories, function (s) {
       var ok = logic.storyMatches(s, f);
@@ -162,22 +241,26 @@ function bindFilters(box) {
     show(empty, shown === 0 && stories.length > 0);
     var active = f.tokens.length > 0 || f.priority !== "" || f.source !== "";
     box.setAttribute("data-active", active ? "true" : "false");
+    if (sync) writeUrl({ q: rawQ, priority: p, source: src });
   }
-  if (q) q.addEventListener("input", apply);
+  function onChange() { apply(true); }
+  function onResume() { hydrate(false); apply(false); }
+  if (q) q.addEventListener("input", onChange);
   each([priority, source], function (el) {
     if (!el) return;
-    el.addEventListener("change", apply);
-    el.addEventListener("input", apply);
+    el.addEventListener("change", onChange);
+    el.addEventListener("input", onChange);
   });
   if (reset) reset.addEventListener("click", function () {
     if (q) q.value = "";
     if (priority) priority.value = "";
     if (source) source.value = "";
-    apply();
+    apply(true);
   });
-  filters.push(apply);
+  filters.push(onResume);
+  hydrate(true);
   box.hidden = false;
-  apply();
+  apply(false);
 }
 each(document.querySelectorAll("[data-age]"), function (el) { ages.push(el); });
 each(document.querySelectorAll("[data-filters]"), bindFilters);

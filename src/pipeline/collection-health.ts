@@ -79,3 +79,57 @@ export async function assertSafeCollectionRerun(options: {
     `${stage}${sourceId ? `/${sourceId}` : ''}: ${message}`).join('; ');
   throw new Error(`Refusing to replace existing edition ${options.date}: collection is degraded. Existing output (${existing.join(', ')}), generation timestamps and seen state were left unchanged. No replacement edition was generated. Retry after collection recovers. ${reasons}`);
 }
+
+function isHealthyArticleRecord(record: unknown, date: string): record is Edition {
+  if (typeof record !== 'object' || record === null) return false;
+  const edition = record as Partial<Edition>;
+  if (edition.date !== date || edition.mode !== 'article') return false;
+  if (!Array.isArray(edition.degraded) || edition.degraded.length > 0) return false;
+  if (
+    edition.stats &&
+    typeof edition.stats.sourcesOk === 'number' &&
+    typeof edition.stats.sourcesConfigured === 'number' &&
+    edition.stats.sourcesOk < edition.stats.sourcesConfigured
+  ) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * True when a complete, healthy article edition for `date` is already written
+ * to both `data/` and `site/`, so a delayed or duplicate cron run should not
+ * silently overwrite it unless explicitly forced.
+ */
+export async function hasHealthyArticleEdition(options: {
+  date: string;
+  editionsDir: string;
+  siteDir: string;
+}): Promise<boolean> {
+  const jsonPaths = [
+    join(options.editionsDir, `${options.date}.json`),
+    join(options.siteDir, 'editions', `${options.date}.json`),
+  ];
+  for (const path of jsonPaths) {
+    let text: string;
+    try {
+      text = await readFile(path, 'utf8');
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === 'ENOENT') return false;
+      throw err;
+    }
+    try {
+      if (!isHealthyArticleRecord(JSON.parse(text), options.date)) return false;
+    } catch {
+      return false;
+    }
+  }
+  const htmlPath = join(options.siteDir, `${options.date}.html`);
+  try {
+    await stat(htmlPath);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') return false;
+    throw err;
+  }
+  return true;
+}

@@ -1,7 +1,7 @@
-import { appendFile, readFile, readdir } from 'node:fs/promises';
+import { access, appendFile, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { auditEditions, editionHealth } from './health.js';
-import { assertFreshPublication } from './publication.js';
+import { auditEditions, editionHealth, previousUtcDate, scheduleWarnings } from './health.js';
+import { assertFreshPublication, parseEditionDate, resolveEditionDate } from './publication.js';
 import { escapeHtml } from './render/escape.js';
 import type { Edition } from './types.js';
 
@@ -11,12 +11,27 @@ if (process.argv.includes('--history')) {
   const editions = await Promise.all(files.map(async (file) => JSON.parse(await readFile(join(directory, file), 'utf8')) as Edition));
   console.log(JSON.stringify(auditEditions(editions), null, 2));
 } else {
-  const date = process.argv[2] ?? new Date().toISOString().slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Expected edition date YYYY-MM-DD');
+  const now = new Date();
+  const date = process.argv[2] !== undefined
+    ? parseEditionDate(process.argv[2])
+    : resolveEditionDate(process.env['EDITION_DATE'], now);
   const edition = JSON.parse(await readFile(join(directory, `${date}.json`), 'utf8')) as Edition;
-  assertFreshPublication(edition, date, new Date());
+  assertFreshPublication(edition, date, now);
   const issues = editionHealth(edition);
-  const summary = `${date}: ${issues.length ? 'DEGRADED' : 'healthy'} (${edition.mode}, ${edition.stats.published} stories, ${edition.stats.sourcesOk}/${edition.stats.sourcesConfigured} sources)\n${issues.map((issue) => `${issue.stage}${issue.sourceId ? `/${issue.sourceId}` : ''}: ${issue.message}`).join('\n')}\n`;
+  let hasPreviousEdition = true;
+  try {
+    await access(join(directory, `${previousUtcDate(date)}.json`));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') hasPreviousEdition = false;
+    else throw err;
+  }
+  const warnings = scheduleWarnings(edition, { hasPreviousEdition });
+  const lines = [
+    `${date}: ${issues.length ? 'DEGRADED' : 'healthy'} (${edition.mode}, ${edition.stats.published} stories, ${edition.stats.sourcesOk}/${edition.stats.sourcesConfigured} sources)`,
+    ...issues.map((issue) => `${issue.stage}${issue.sourceId ? `/${issue.sourceId}` : ''}: ${issue.message}`),
+    ...warnings.map((warning) => `warning/${warning.stage}: ${warning.message}`),
+  ];
+  const summary = `${lines.join('\n')}\n`;
   console.log(summary);
   // Escaping prevents source-provided text from becoming markup in the job summary.
   if (process.env['GITHUB_STEP_SUMMARY']) await appendFile(process.env['GITHUB_STEP_SUMMARY'], `<pre>${escapeHtml(summary)}</pre>\n`);

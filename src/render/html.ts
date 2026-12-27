@@ -39,6 +39,9 @@ export type { EditionRole };
 /** Options for the edition pages. `role` defaults to the permalink wording. */
 export interface PageOptions {
   role?: EditionRole;
+  /** Adjacent edition dates (`YYYY-MM-DD`), when known. */
+  prev?: string;
+  next?: string;
 }
 
 const ARTICLE_ID = 'edition-article';
@@ -78,6 +81,7 @@ export function layout(o: LayoutOptions): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${PALETTE.bg}">
 <link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
+<link rel="alternate" type="application/atom+xml" title="Daily Security News" href="feed.xml">
 <title>${escapeHtml(o.title)}</title>
 <style>${CSS}</style>
 </head>
@@ -88,6 +92,7 @@ export function layout(o: LayoutOptions): string {
 <nav class="nav" aria-label="Site">
 ${nav('latest', 'index.html')}
 ${nav('archive', 'archive.html')}
+<a href="feed.xml">feed</a>
 </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -270,6 +275,19 @@ function summaryLine(lead: string, edition: Edition): string {
   return `${escapeHtml(lead)} · ${sourceSummary(edition)} · generated ${escapeHtml(formatTime(edition.generatedAt))}`;
 }
 
+function editionNav(o: PageOptions): string {
+  const prev = o.prev && DATE.test(o.prev) ? o.prev : undefined;
+  const next = o.next && DATE.test(o.next) ? o.next : undefined;
+  if (!prev && !next) return '';
+  const prevHtml = prev
+    ? `<a class="edition-prev" rel="prev" href="${escapeHtml(prev)}.html">Previous edition: ${escapeHtml(formatDate(prev))}</a>`
+    : '';
+  const nextHtml = next
+    ? `<a class="edition-next" rel="next" href="${escapeHtml(next)}.html">Next edition: ${escapeHtml(formatDate(next))}</a>`
+    : '';
+  return `\n<nav class="edition-nav" aria-label="Adjacent editions">${prevHtml}${nextHtml}</nav>`;
+}
+
 export function digestPage(edition: DigestEdition, o: PageOptions = {}): string {
   const role = o.role ?? 'edition';
   const { stats } = edition;
@@ -302,7 +320,7 @@ ${degradedBanner(edition.degraded, edition.normalizationExclusions, Boolean(edit
 ${storyList(edition.items, empty, edition.generatedAt, STORIES_ID)}
 </section>
 ${vulns.html}
-${sourceSection(edition)}`,
+${sourceSection(edition)}${editionNav(o)}`,
   });
 }
 
@@ -342,7 +360,7 @@ ${bodyHtml}
 </div>
 ${vulns.html}
 ${also}
-${sourceSection(edition)}`,
+${sourceSection(edition)}${editionNav(o)}`,
   });
 }
 

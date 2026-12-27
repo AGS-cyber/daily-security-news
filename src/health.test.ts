@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { auditEditions, editionHealth } from './health.js';
+import { auditEditions, editionHealth, previousUtcDate, scheduleWarnings } from './health.js';
 import type { Edition, DigestEdition } from './types.js';
 
 function quiet(date = new Date().toISOString().slice(0, 10)): DigestEdition {
@@ -42,6 +42,20 @@ test('a successful article can still have a placeholder headline or broken story
   assert.deepEqual(editionHealth(edition).map((issue) => issue.message), ['Article has a placeholder headline', 'Body citations do not match selected stories']);
 });
 
+test('schedule warnings detect >2h lag after 12:00 UTC and missing yesterday without failing healthy runs', () => {
+  assert.equal(previousUtcDate('2026-12-26'), '2026-12-25');
+  assert.equal(previousUtcDate('2026-01-01'), '2025-12-31');
+  assert.equal(previousUtcDate('2028-03-01'), '2028-02-29');
+
+  assert.deepEqual(scheduleWarnings({ date: '2026-12-26', generatedAt: '2026-12-26T11:20:00.000Z' }, { hasPreviousEdition: true }), []);
+  assert.deepEqual(scheduleWarnings({ date: '2026-12-26', generatedAt: '2026-12-26T14:00:00.000Z' }, { hasPreviousEdition: true }), []);
+
+  const lagged = scheduleWarnings({ date: '2026-12-26', generatedAt: '2026-12-26T18:30:00.000Z' }, { hasPreviousEdition: false });
+  assert.equal(lagged.length, 2);
+  assert.match(lagged[0]!.message, /6h 30m after 12:00 UTC/);
+  assert.match(lagged[1]!.message, /2026-12-25.*missing/);
+});
+
 test('daily health command fails degraded runs, records an escaped summary, and accepts recovery', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dsn-health-'));
   try {
@@ -62,5 +76,34 @@ test('daily health command fails degraded runs, records an escaped summary, and 
     const recovered = run();
     assert.equal(recovered.status, 0, recovered.stderr);
     assert.match(recovered.stdout, /healthy/);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('daily health command reports missing yesterday and schedule lag as non-fatal warnings and honors EDITION_DATE', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsn-health-warn-'));
+  try {
+    const now = new Date();
+    const date = previousUtcDate(now.toISOString().slice(0, 10));
+    const yesterday = previousUtcDate(date);
+    const edition = quiet(date);
+    edition.generatedAt = `${date}T15:15:00.000Z`;
+    await writeFile(join(root, `${date}.json`), JSON.stringify(edition));
+    const summary = join(root, 'summary.md');
+    const run = () => spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), fileURLToPath(new URL('./check-health.ts', import.meta.url))], {
+      encoding: 'utf8',
+      env: { ...process.env, EDITIONS_DIR: root, EDITION_DATE: date, GITHUB_STEP_SUMMARY: summary },
+      timeout: 10_000,
+    });
+    const warned = run();
+    assert.equal(warned.status, 0, warned.stderr);
+    assert.match(warned.stdout, /healthy/);
+    assert.match(warned.stdout, /warning\/schedule: Edition generated 3h 15m after 12:00 UTC target/);
+    assert.match(warned.stdout, new RegExp(`warning/schedule: Yesterday's edition \\(${yesterday}\\) is missing`));
+    assert.match(await readFile(summary, 'utf8'), /warning\/schedule:/);
+
+    await writeFile(join(root, `${yesterday}.json`), JSON.stringify(quiet(yesterday)));
+    const withYesterday = run();
+    assert.equal(withYesterday.status, 0, withYesterday.stderr);
+    assert.doesNotMatch(withYesterday.stdout, /Yesterday's edition/);
   } finally { await rm(root, { recursive: true, force: true }); }
 });

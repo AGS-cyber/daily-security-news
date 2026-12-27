@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import type { DeepSeekClient, LlmResult } from '../llm/client.js';
 import type { Item, Section, Selection, Usage } from '../types.js';
 import { vulnerability } from '../test-helpers.js';
-import { evidenceWordLimit, suppliedCveIds, write } from './write.js';
+import { evidenceWordLimit, parseArticle, suppliedCveIds, suppliedCvssScores, write } from './write.js';
 
 const USAGE: Usage = {
   model: 'deepseek-v4-flash',
@@ -229,4 +229,109 @@ test('writer preserves uncertain attribution and explicitly treats missing sourc
  assert.match(request.system,/excerpts are partial evidence, not full articles/);
  assert.match(request.user,/"distinctCveCount":0/);
  assert.match(request.user,/"excerpt":""/);
+});
+
+test('parseArticle accepts matching supplied CVSS scores and version references', () => {
+  const cve1 = vulnerability('CVE-2026-1111', { score: 9.0, severity: 'CRITICAL' });
+  const cve2 = vulnerability('CVE-2026-2222', { score: 8.1, severity: 'HIGH' });
+  const cve3 = vulnerability('CVE-2026-3333', { score: 7.5, severity: 'HIGH' });
+  const selected = SELECTED.map((s, i) =>
+    i === 0 ? { ...s, cves: [cve1, cve2, cve3] } : s,
+  );
+
+  assert.deepEqual([...suppliedCvssScores(selected)].sort(), ['7.5', '8.1', '9.0']);
+
+  const validPhrasings = [
+    'CVE-2026-1111 carries CVSS 9 and CVSS 9.0 under CVSS 4.0',
+    'CVE-2026-2222 is CVSS v3.1 8.1 and CVSS score of 7.5',
+    'The 9.0 CVSS score uses CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
+  ];
+  for (const phrase of validPhrasings) {
+    const parsed = parseArticle(GOOD.replace('The edge appliance flaw', phrase), selected);
+    assert.ok(parsed.bodyMarkdown.includes(phrase));
+  }
+});
+
+test('parseArticle rejects invented CVSS scores while allowing scores quoted in bounded supplied text', async () => {
+  const cve = vulnerability('CVE-2026-1111', { score: 7.5, severity: 'HIGH' });
+  cve.nvd!.description = 'Vendor reported CVSS 8.4 before analysis. ' + 'x '.repeat(650) + 'CVSS 6.2';
+  const selected = SELECTED.map((s, i) =>
+    i === 0
+      ? {
+          ...s,
+          cves: [cve],
+          excerpt: 'Advisory cites a 9.6 score in the initial note.',
+          angle: 'Mention CVSS 9.9 if relevant',
+        }
+      : s,
+  );
+
+  // Verbatim in excerpt (9.6), bounded NVD description (8.4), and structured NVD (7.5) are allowed
+  parseArticle(GOOD.replace('The edge appliance flaw', 'CVSS 9.6 and CVSS 8.4 and CVSS score of 7.5'), selected);
+
+  // Invented score, angle-only score (9.9), and truncated NVD score (6.2) are rejected
+  for (const invented of ['CVSS 9.8', 'CVSS v3.1 9.9', 'CVSS score of 6.2', 'CVSS score of 4.0', '9.8 CVSS score']) {
+    assert.throws(
+      () => parseArticle(GOOD.replace('The edge appliance flaw', invented), selected),
+      /cited CVSS score/,
+    );
+  }
+
+  // No CVSS supplied at all
+  await assert.rejects(
+    write(SELECTED, client(GOOD.replace('The edge appliance flaw', 'A CVSS 9.8 edge flaw'))),
+    /cited CVSS score "9.8"/,
+  );
+});
+
+test('parseArticle rejects unambiguous affirmative KEV claims when no KEV evidence was supplied', async () => {
+  const nonKev = vulnerability('CVE-2026-1111', { knownExploited: false });
+  const selected = SELECTED.map((s, i) =>
+    i === 0 ? { ...s, cves: [nonKev], angle: 'Check if listed in CISA KEV' } : s,
+  );
+
+  const fabricatedClaims = [
+    "CVE-2026-1111 was added to CISA's KEV catalog",
+    'CVE-2026-1111 is listed in CISA KEV',
+    'CVE-2026-1111 is on the CISA KEV catalog',
+    'CVE-2026-1111 is KEV-listed',
+    'The flaw has been added to the Known Exploited Vulnerabilities catalog',
+  ];
+  for (const claim of fabricatedClaims) {
+    assert.throws(
+      () => parseArticle(GOOD.replace('The edge appliance flaw', claim), selected),
+      /claimed CISA KEV membership/,
+      `expected rejection for: ${claim}`,
+    );
+  }
+
+  // Negations, misses, uncertainty, and conditionals must NOT be rejected
+  const validNegations = [
+    "CVE-2026-1111 is not in CISA's KEV catalog",
+    'CVE-2026-1111 is not listed in CISA KEV, and KEV was unavailable earlier',
+    "Neither CVE appears in CISA's Known Exploited Vulnerabilities catalog",
+    'It is a confirmed CISA KEV miss and is not KEV-listed',
+    "Defenders should patch before it is added to CISA's KEV",
+  ];
+  for (const text of validNegations) {
+    const parsed = parseArticle(GOOD.replace('The edge appliance flaw', text), selected);
+    assert.ok(parsed.bodyMarkdown.includes(text));
+  }
+});
+
+test('parseArticle allows affirmative KEV claims when knownExploited is true or supplied text mentions KEV', () => {
+  const kevCve = vulnerability('CVE-2026-1111', { knownExploited: true });
+  const withKev = SELECTED.map((s, i) => (i === 0 ? { ...s, cves: [kevCve] } : s));
+  parseArticle(
+    GOOD.replace('The edge appliance flaw', "CVE-2026-1111 was added to CISA's KEV catalog"),
+    withKev,
+  );
+
+  const withExcerptKev = SELECTED.map((s, i) =>
+    i === 0 ? { ...s, excerpt: 'CISA added the bug to its KEV catalog today.' } : s,
+  );
+  parseArticle(
+    GOOD.replace('The edge appliance flaw', 'The flaw is listed in CISA KEV'),
+    withExcerptKev,
+  );
 });

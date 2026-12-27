@@ -30,9 +30,7 @@ import dev.dailysecuritynews.app.ui.ArchiveScreen
 import dev.dailysecuritynews.app.ui.DailySecurityNewsTheme
 import dev.dailysecuritynews.app.ui.EditionScreen
 import dev.dailysecuritynews.app.ui.EditionsStore
-import dev.dailysecuritynews.app.ui.PhosphorGlow
 import dev.dailysecuritynews.app.ui.Terminal
-import dev.dailysecuritynews.app.ui.scanlines
 import kotlinx.coroutines.launch
 import okio.Path.Companion.toPath
 
@@ -57,7 +55,6 @@ private val BrandLockup: AnnotatedString = buildAnnotatedString {
         SpanStyle(
             color = Terminal.bright,
             fontWeight = FontWeight.Bold,
-            shadow = PhosphorGlow,
         ),
     ) {
         append("daily-security-news")
@@ -162,10 +159,7 @@ fun App(cacheDir: String) {
 
     DailySecurityNewsTheme {
         Scaffold(
-            // The scanline overlay sits on the Scaffold, not on the content
-            // slot, so it covers the app bar too — the site's overlay is
-            // `position: fixed` over the whole viewport.
-            modifier = Modifier.fillMaxSize().scanlines(),
+            modifier = Modifier.fillMaxSize(),
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
                 TopAppBar(
@@ -209,6 +203,9 @@ fun App(cacheDir: String) {
                     is Screen.Today -> EditionScreen(
                         state = store.today,
                         onRetry = { scope.launch { store.loadToday() } },
+                        isLatest = true,
+                        isRefreshing = store.isRefreshingToday,
+                        onRefresh = { scope.launch { store.refreshToday() } },
                     )
 
                     is Screen.Archive -> {
@@ -225,6 +222,7 @@ fun App(cacheDir: String) {
                         EditionScreen(
                             state = store.viewed,
                             onRetry = { scope.launch { store.openEdition(current.date) } },
+                            isLatest = false,
                         )
                     }
                 }

@@ -116,18 +116,33 @@ function parse(html: string): El {
   return root;
 }
 
+interface LocationState {
+  pathname: string;
+  search: string;
+  hash: string;
+}
+
 interface Page {
   root: El;
   doc: Listeners & { hidden: boolean };
   win: Listeners;
   clock: { now: number };
   ticks: Listener[];
+  location: LocationState;
+  replacedUrls: string[];
   $: (selector: string) => El;
   $$: (selector: string) => El[];
 }
 
+interface LoadOptions {
+  search?: string;
+  hash?: string;
+  pathname?: string;
+  replaceStateThrows?: boolean;
+}
+
 /** Parse a page; run its script only if [run]. */
-function load(html: string, now: string, run = true): Page {
+function load(html: string, now: string, run = true, opts: LoadOptions = {}): Page {
   const root = parse(html);
   const clock = { now: Date.parse(now) };
   const ticks: Listener[] = [];
@@ -136,13 +151,29 @@ function load(html: string, now: string, run = true): Page {
     querySelectorAll: (s: string) => root.querySelectorAll(s),
     getElementById: (id: string) => root.descendants().find((el) => el.attrs.get('id') === id) ?? null,
   });
-  const win = new Listeners();
+  const location: LocationState = {
+    pathname: opts.pathname ?? '/2026-08-06.html',
+    search: opts.search ?? '',
+    hash: opts.hash ?? '',
+  };
+  const replacedUrls: string[] = [];
+  const history = {
+    replaceState: (_state: unknown, _title: string, url: string) => {
+      if (opts.replaceStateThrows) throw new Error('SecurityError');
+      replacedUrls.push(url);
+      const parsed = new URL(url, 'https://example.test');
+      location.pathname = parsed.pathname;
+      location.search = parsed.search;
+      location.hash = parsed.hash;
+    },
+  };
+  const win = Object.assign(new Listeners(), { location, history });
   const $ = (s: string) => {
     const el = root.querySelector(s);
     assert.ok(el, `missing ${s}`);
     return el;
   };
-  const page = { root, doc, win, clock, ticks, $, $$: (s: string) => root.querySelectorAll(s) };
+  const page = { root, doc, win, clock, ticks, location, replacedUrls, $, $$: (s: string) => root.querySelectorAll(s) };
   if (run) {
     const script = $('script').textContent;
     assert.equal(script, ENHANCE_SCRIPT, 'the page carries the constant script verbatim');
@@ -320,3 +351,67 @@ test('a single-story list has no filter controls and the script tolerates their 
   assert.equal(p.$$('[data-filters]').length, 0);
   assert.deepEqual(visible(p), ['s1']);
 });
+
+test('filters hydrate from URL query params and ignore invalid select options', () => {
+  const p = load(digestPage(digest()), '2026-08-06T15:00:00.000Z', true, {
+    search: '?q=printer&priority=high&source=talos',
+  });
+  assert.equal(p.$('[data-filter="q"]').value, 'printer');
+  assert.equal(p.$('[data-filter="priority"]').value, 'high');
+  assert.equal(p.$('[data-filter="source"]').value, 'talos');
+  assert.deepEqual(visible(p), ['s2']);
+  assert.equal(p.$('[data-filters]').attrs.get('data-active'), 'true');
+  assert.deepEqual(p.replacedUrls, [], 'initial load does not rewrite history');
+
+  const invalid = load(digestPage(digest()), '2026-08-06T15:00:00.000Z', true, {
+    search: '?q=router&priority=bogus&source=nonexistent',
+  });
+  assert.equal(invalid.$('[data-filter="q"]').value, 'router');
+  assert.equal(invalid.$('[data-filter="priority"]').value, '');
+  assert.equal(invalid.$('[data-filter="source"]').value, '');
+  assert.deepEqual(visible(invalid), ['s1']);
+});
+
+test('filter changes sync to URL via replaceState, omitting empty params and preserving hash', () => {
+  const p = load(digestPage(digest()), '2026-08-06T15:00:00.000Z', true, {
+    pathname: '/2026-08-06.html',
+    search: '?ref=bookmark',
+    hash: '#edition-stories',
+  });
+  const q = p.$('[data-filter="q"]');
+  const priority = p.$('[data-filter="priority"]');
+
+  q.value = 'edge router';
+  q.fire('input');
+  assert.equal(p.location.search, '?ref=bookmark&q=edge%20router');
+  assert.equal(p.location.hash, '#edition-stories');
+  assert.equal(p.replacedUrls.at(-1), '/2026-08-06.html?ref=bookmark&q=edge%20router#edition-stories');
+
+  priority.value = 'known_exploited';
+  priority.fire('change');
+  assert.equal(p.location.search, '?ref=bookmark&q=edge%20router&priority=known_exploited');
+
+  p.$('[data-filter-reset]').fire('click');
+  assert.equal(p.location.search, '?ref=bookmark');
+  assert.equal(p.location.hash, '#edition-stories');
+  assert.deepEqual(visible(p), ['s1', 's2', 's3']);
+});
+
+test('pageshow re-hydrates when URL search changes and tolerates restricted replaceState origins', () => {
+  const p = load(digestPage(digest()), '2026-08-06T15:00:00.000Z', true, {
+    replaceStateThrows: true,
+  });
+  // Changing filters still works even when history.replaceState throws (e.g. file://).
+  p.$('[data-filter="q"]').value = 'phishing';
+  assert.doesNotThrow(() => p.$('[data-filter="q"]').fire('input'));
+  assert.deepEqual(visible(p), ['s3']);
+
+  // Navigating back to a URL with query params re-hydrates on pageshow.
+  p.location.search = '?source=talos&priority=high';
+  p.win.fire('pageshow');
+  assert.equal(p.$('[data-filter="q"]').value, '');
+  assert.equal(p.$('[data-filter="source"]').value, 'talos');
+  assert.equal(p.$('[data-filter="priority"]').value, 'high');
+  assert.deepEqual(visible(p), ['s2']);
+});
+

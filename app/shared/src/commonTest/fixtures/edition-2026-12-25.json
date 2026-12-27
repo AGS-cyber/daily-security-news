@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T18:14:09.683Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-25T18:14:09.683Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [
+    {
+      "sourceId": "darkreading",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "publishedAt": "2027-02-09T16:00:00.000Z",
+      "reason": "future_event",
+      "observedAt": "2026-12-25T18:14:09.683Z"
+    }
+  ],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 229,
+    "deduped": 229,
+    "published": 10
+  },
+  "mode": "article",
+  "headline": "Coinbase deposit bug exploited; Apple patches AirDrop bypass; Adoptium signing key leaked",
+  "standfirst": "Coinbase says attackers exploited a deposit-processing bug to steal a small amount of its own cash [[s1]], a live exchange incident it says did not affect customer funds. Apple's iOS fix for CVE-2026-114015 arrives as researchers describe an AirDrop bypass that opened a PDF without a tap [[s7]], while a leaked Adoptium key briefly redirected a Temurin download [[s8]]. Google disclosed a root-capable backdoor in Debian's anacron [[s9]], Adminer's critical fix leaves a Docker gap [[s2]], and reports detail Lazarus retooling [[s5]] and an NHG Health breach affecting about 1.1 million people [[s10]].",
+  "bodyMarkdown": "## Actively exploited\n\nCoinbase says attackers exploited a bug in its deposit processing to steal corporate funds, calling the loss \"a small amount\" of company cash [[s1]]. The exchange says the bug has been patched, there was no access to its systems or accounts, and customer funds were unaffected [[s1]]. Analysis: the stated limits make this an exchange-integrity incident rather than a customer-data breach; the excerpt does not say who was behind it or how the bug was exploited [[s1]].\n\n## Research\n\nGoogle security researcher Charlie Schaezlein reported on a public mailing list that Debian's anacron was modified to run a small, preselected payload with root privileges [[s9]]. The change originally occurred earlier, affects versions 2.3-46 through 2.3-53 and reaches Ubuntu and Debian through the shipped package, per the report [[s9]]. Analysis: a root-capable payload in a distribution package is a package-integrity problem; the excerpt does not say whether it was deployed or who inserted it [[s9]].\n\nResearchers tied a new generation of the BLINDINGCAN backdoor to the North Korea-linked Lazarus Group, saying it was used against a machine in Japan [[s5]]. The build keeps earlier command and response formats but is rewritten from scratch, adding X25519 key agreement, ChaCha20 encryption and LZMA, plus tools to decrypt Chrome and Edge passwords [[s5]]. Analysis: the rewrite suggests continued investment in credential collection, though one target does not establish a broader campaign [[s5]].\n\n## Vulnerabilities\n\nAdminer released version 6.3.4 to fix a critical flaw that let an unauthenticated visitor run code on the web server through the login page via its PostgreSQL connection code [[s2]]. The maintainer rates it 9.8 out of 10 and says the official Docker image still ships the vulnerable version [[s2]]. Analysis: the image is the practical exposure; updating a standalone install may not protect deployments that pull the official image [[s2]].\n\nApple fixed CVE-2026-114015 in iOS 27.3.1 after research showed a nearby attacker could pose as an iPhone's owner over AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts [[s7]]. The accompanying advisory described only traffic interception, while NVD rates the certificate-validation issue 8.1 High (CWE-295) and describes an attacker in a privileged network position intercepting traffic; CISA KEV records no match, which is a catalog miss, not evidence about exploitation [[s7]]. Analysis: the gap between the advisory wording and the reported AirDrop impact is the story; the supplied material does not reconcile them [[s7]].\n\n## Breaches\n\nSingapore's NHG Health disclosed a breach affecting about 1.1 million people, with the country's health minister indicating threat actors may have used AI tools [[s10]]. Analysis: the AI reference is hedged, and the excerpt does not say what data or systems were involved [[s10]].\n\nA bot account belonging to Eclipse Adoptium briefly pointed the marketplace download link for a Linux build of Eclipse Temurin 17 at an outside web host, for just over four minutes [[s8]]. Researchers found the altered listing carried fresh signatures that verified against the project's marketplace signing key, after that signing key was leaked [[s8]]. Analysis: valid signatures on a redirected download are the supply-chain risk; the excerpt does not say whether anyone downloaded the altered build [[s8]].",
+  "selected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "publishedAt": "2026-12-25T17:19:21.000Z",
+      "excerpt": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited",
+      "canonicalUrl": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+      ],
+      "cves": [],
+      "id": "s1",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "Coinbase says attackers exploited a deposit-processing bug to steal corporate funds, making this a live in-the-wild exchange incident despite the limited loss."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "publishedAt": "2026-12-25T05:46:28.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job",
+      "canonicalUrl": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+      ],
+      "cves": [],
+      "id": "s9",
+      "section": "research",
+      "rank": 2,
+      "angle": "Google found a year-old backdoor in Debian's anacron that can run a preselected payload as root on Debian and Ubuntu, raising Linux package-integrity concerns."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "publishedAt": "2026-12-25T15:53:47.000Z",
+      "excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual",
+      "canonicalUrl": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+      ],
+      "cves": [],
+      "id": "s2",
+      "section": "vulnerabilities",
+      "rank": 3,
+      "angle": "Adminer 6.3.4 fixes a critical unauthenticated RCE in its PostgreSQL connection code, but the official Docker image still ships the vulnerable version."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "publishedAt": "2026-12-25T10:01:01.000Z",
+      "excerpt": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA",
+      "canonicalUrl": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+      ],
+      "cves": [],
+      "id": "s5",
+      "section": "research",
+      "rank": 4,
+      "angle": "Lazarus's rewritten BLINDINGCAN adds X25519/ChaCha20 and browser-password theft, showing the North Korean group retooling for credential collection in Japan."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "publishedAt": "2026-12-24T20:35:45.000Z",
+      "excerpt": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people"
+      ],
+      "cves": [],
+      "id": "s10",
+      "section": "breaches",
+      "rank": 5,
+      "angle": "Singapore's NHG Health breach affects about 1.1 million people, with the health minister suggesting attackers may have used AI tools."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "publishedAt": "2026-12-25T06:09:38.000Z",
+      "excerpt": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI",
+      "canonicalUrl": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+      ],
+      "cves": [],
+      "id": "s8",
+      "section": "breaches",
+      "rank": 6,
+      "angle": "A leaked Adoptium signing key was used to point a Temurin 17 marketplace listing at an outside host with valid signatures, exposing software-supply-chain risk."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "publishedAt": "2026-12-25T06:53:34.000Z",
+      "excerpt": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the",
+      "canonicalUrl": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-114015",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "A certificate validation issue was addressed with improved certificate validation. This issue is fixed in HomePod Software Version 27.3.1, HomeView Software Version 27.3.1, Safari 27.3.1, iOS 18.7.13 and iPadOS 18.7.13, iOS 27.3.1 and iPadOS 27.3.1, iPadOS 17.7.12, iPadOS 26.7.5, macOS Golden Gate 27.3.1, macOS Sequoia 15.8.5, macOS Sonoma 14.8.10, macOS Tahoe 26.7.5, tvOS 27.3.1, visionOS 27.3.1, watchOS 26.6.2, watchOS 27.3.1. An attacker in a privileged network position may be able to intercept network traffic.",
+            "cvss": {
+              "version": "3.1",
+              "score": 8.1,
+              "severity": "HIGH",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-295"
+            ],
+            "published": "2026-12-21T21:18:01.520",
+            "lastModified": "2026-12-22T10:18:00.793",
+            "vulnStatus": "Awaiting Analysis",
+            "references": [
+              {
+                "url": "https://support.apple.com/en-us/150281",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150282",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150283",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150284",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150285",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150286",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150287",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150288",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150289",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150290",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150291",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150292",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150293",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150294",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "https://support.apple.com/en-us/150298",
+                "source": "product-security@apple.com",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/60",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/61",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/62",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/64",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/65",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/66",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/67",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/68",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/69",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              },
+              {
+                "url": "http://seclists.org/fulldisclosure/2026/Dec/73",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.23",
+              "dateReleased": "2026-12-23T17:48:01.4745Z",
+              "retrievedAt": "2026-12-25T18:14:09.683Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-114015",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-114015",
+              "retrievedAt": "2026-12-25T18:14:09.683Z"
+            }
+          }
+        }
+      ],
+      "id": "s7",
+      "section": "vulnerabilities",
+      "rank": 7,
+      "angle": "Apple fixed CVE-2026-114015 in iOS 27.3.1 after research showed a nearby attacker could bypass AirDrop contact limits and open a PDF without a tap."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "publishedAt": "2026-12-25T15:21:32.000Z",
+      "excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux"
+      ],
+      "cves": [],
+      "id": "s3"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "publishedAt": "2026-12-25T12:33:46.000Z",
+      "excerpt": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw"
+      ],
+      "cves": [],
+      "id": "s4"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "publishedAt": "2026-12-25T09:15:38.000Z",
+      "excerpt": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices",
+      "canonicalUrl": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+      ],
+      "cves": [],
+      "id": "s6"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 3908,
+    "outputTokens": 9392,
+    "estimatedCostUsd": 0.003180464
+  }
+}

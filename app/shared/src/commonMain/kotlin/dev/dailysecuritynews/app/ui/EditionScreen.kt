@@ -18,9 +18,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +39,7 @@ import com.mikepenz.markdown.m3.markdownColor
 import com.mikepenz.markdown.m3.markdownTypography
 import dev.dailysecuritynews.app.data.ArticleEdition
 import dev.dailysecuritynews.app.data.DigestEdition
+import dev.dailysecuritynews.app.data.Edition
 import dev.dailysecuritynews.app.data.Story
 import dev.dailysecuritynews.app.render.CitationResult
 
@@ -43,15 +47,45 @@ import dev.dailysecuritynews.app.render.CitationResult
  * Renders one edition — today's or one opened from the archive.
  *
  * Every branch renders something. A blank screen is never an acceptable state
- * — `docs/app.md` §8 — and the three banners exist so a reader can tell a
- * partial or stale edition from a complete one without checking the site.
+ * — `docs/app.md` §8 — and the disclosure banners and status block exist so a
+ * reader can tell a partial or stale edition from a complete one without
+ * checking the site.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EditionScreen(state: EditionState, onRetry: () -> Unit) {
+fun EditionScreen(
+    state: EditionState,
+    onRetry: () -> Unit,
+    isLatest: Boolean = false,
+    isRefreshing: Boolean = false,
+    onRefresh: (() -> Unit)? = null,
+) {
     when (state) {
         is EditionState.Loading -> LoadingBody("Loading the edition")
         is EditionState.Error -> ErrorBody(state.message, onRetry)
-        is EditionState.Ready -> ReadyBody(state)
+        is EditionState.Ready -> {
+            if (onRefresh != null) {
+                PullToRefreshBox(
+                    isRefreshing = isRefreshing,
+                    onRefresh = onRefresh,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    ReadyBody(
+                        state = state,
+                        isLatest = isLatest,
+                        isRefreshing = isRefreshing,
+                        onRefresh = onRefresh,
+                    )
+                }
+            } else {
+                ReadyBody(
+                    state = state,
+                    isLatest = isLatest,
+                    isRefreshing = false,
+                    onRefresh = null,
+                )
+            }
+        }
     }
 }
 
@@ -97,7 +131,12 @@ internal fun ErrorBody(message: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun ReadyBody(state: EditionState.Ready) {
+private fun ReadyBody(
+    state: EditionState.Ready,
+    isLatest: Boolean,
+    isRefreshing: Boolean,
+    onRefresh: (() -> Unit)?,
+) {
     val edition = state.edition
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -122,7 +161,7 @@ private fun ReadyBody(state: EditionState.Ready) {
                     kind = BannerKind.Warn,
                     title = "This edition is incomplete",
                     lines = edition.degraded.map { notice ->
-                        val source = notice.sourceId?.let { " ($it)" } ?: ""
+                        val source = notice.sourceId?.let { " (${sourceLabel(it)})" } ?: ""
                         "${notice.stage}$source: ${notice.message}"
                     },
                 )
@@ -144,6 +183,14 @@ private fun ReadyBody(state: EditionState.Ready) {
         when (edition) {
             is ArticleEdition -> {
                 item { Headline(edition.headline) }
+                item {
+                    EditionStatusBlock(
+                        edition = edition,
+                        isLatest = isLatest,
+                        isRefreshing = isRefreshing,
+                        onRefresh = onRefresh,
+                    )
+                }
                 item { Standfirst(edition.standfirst) }
                 val vulnerabilities = importantVulnerabilityLines(edition.selected)
                 if (vulnerabilities.isNotEmpty()) {
@@ -161,44 +208,176 @@ private fun ReadyBody(state: EditionState.Ready) {
             }
 
             is DigestEdition -> {
-                item { Headline(edition.date) }
-                itemsIndexed(edition.items) { index, story -> StoryRow(index + 1, story) }
+                item { Headline("Security digest — ${formatDateUtc(edition.date)}") }
+                item {
+                    EditionStatusBlock(
+                        edition = edition,
+                        isLatest = isLatest,
+                        isRefreshing = isRefreshing,
+                        onRefresh = onRefresh,
+                    )
+                }
+                item {
+                    Banner(
+                        label = "[ NOTICE ]",
+                        kind = BannerKind.Note,
+                        title = "Automated chronological digest, not a written article",
+                        lines = listOf(
+                            "Every story collected in the window is listed in publication order, without editorial selection or summarising.",
+                        ),
+                    )
+                }
+                if (edition.items.isEmpty()) {
+                    item {
+                        Text(
+                            text = "No stories were published in this edition.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Terminal.muted,
+                        )
+                    }
+                } else {
+                    itemsIndexed(edition.items) { index, story -> StoryRow(index + 1, story) }
+                }
             }
         }
     }
 }
 
 /**
- * The site's `h1`: a `$ ` prompt sigil in `dim`, the headline in `bright` with
- * the phosphor glow, then the blinking block cursor.
+ * The site's `h1`: a `$ ` prompt sigil in `dim` followed by the headline in
+ * `bright`. Per `docs/design.md` §2 (2026-10-25 update), no glow or blinking
+ * cursor is drawn on the heading.
  *
  * The sigil is drawn here and is never concatenated onto the edition's data —
  * `docs/design.md` §2 keeps every decorative character out of the content.
  * Prefix and headline share one `AnnotatedString` so they wrap as a unit.
- *
- * The cursor is in that same string, as a trailing span. It is `h1::after` on
- * the site, so it has to follow the final character of the *wrapped* heading;
- * as a sibling composable it sat at the top right of the headline's box,
- * level with the first line. Inside the string, text layout places it.
  *
  * `headlineMedium` is unchanged: `docs/app.md` §10 records that the heading
  * hierarchy is load-bearing, so no type scale moves here.
  */
 @Composable
 private fun Headline(text: String) {
-    val alpha = cursorAlpha()
     Text(
         text = buildAnnotatedString {
             withStyle(SpanStyle(color = Terminal.dim, fontWeight = FontWeight.Normal)) {
                 append("$ ")
             }
-            withStyle(SpanStyle(color = Terminal.bright, shadow = PhosphorGlow)) {
+            withStyle(SpanStyle(color = Terminal.bright)) {
                 append(text)
             }
-            appendCursor(alpha)
         },
         style = MaterialTheme.typography.headlineMedium,
     )
+}
+
+/**
+ * Mirrors the web reader's `.edition-status` block: story count, absolute UTC
+ * date and generation time, latest-vs-stored role, optional in-content Refresh
+ * control on Today (keeping TopAppBar at one action), and compact source status.
+ */
+@Composable
+private fun EditionStatusBlock(
+    edition: Edition,
+    isLatest: Boolean,
+    isRefreshing: Boolean,
+    onRefresh: (() -> Unit)?,
+) {
+    val sources = summarizeSources(edition)
+    val borderColor = if (sources.hasWarning) Terminal.warn else Terminal.dim
+
+    Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+        Box(
+            modifier = Modifier
+                .width(2.dp)
+                .fillMaxHeight()
+                .background(borderColor),
+        )
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(start = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = buildAnnotatedString {
+                    withStyle(SpanStyle(color = Terminal.dim)) { append("// ") }
+                    append(editionStorySummary(edition))
+                },
+                style = MaterialTheme.typography.labelMedium,
+                color = Terminal.muted,
+            )
+            Text(
+                text = editionDateLine(edition),
+                style = MaterialTheme.typography.labelMedium,
+                color = Terminal.fg,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = if (isLatest) {
+                        "Latest edition · scheduled daily at 12:00 UTC"
+                    } else {
+                        "Stored edition · not updated after generation"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Terminal.muted,
+                    modifier = Modifier.weight(1f),
+                )
+                if (onRefresh != null) {
+                    TextButton(
+                        onClick = onRefresh,
+                        enabled = !isRefreshing,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = buildAnnotatedString {
+                                withStyle(SpanStyle(color = Terminal.dim)) { append("[") }
+                                withStyle(
+                                    SpanStyle(
+                                        color = if (isRefreshing) Terminal.muted else Terminal.link,
+                                    ),
+                                ) {
+                                    append(if (isRefreshing) "refreshing..." else "refresh")
+                                }
+                                withStyle(SpanStyle(color = Terminal.dim)) { append("]") }
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    }
+                }
+            }
+            Text(
+                text = sources.summary,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (sources.hasWarning) Terminal.warn else Terminal.muted,
+                fontWeight = if (sources.hasWarning) FontWeight.Bold else FontWeight.Normal,
+            )
+            sources.disclosure?.let { note ->
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Terminal.muted,
+                )
+            }
+            for (issue in sources.issues) {
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(SpanStyle(color = Terminal.warn, fontWeight = FontWeight.Bold)) {
+                            append("[${issue.tag}] ")
+                        }
+                        withStyle(SpanStyle(color = Terminal.fg)) {
+                            append(issue.sourceName)
+                        }
+                        withStyle(SpanStyle(color = Terminal.muted)) {
+                            append(": ${issue.detail}")
+                        }
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+        }
+    }
 }
 
 /** `.standfirst { border-left: 2px solid var(--dim); padding-left: 1rem }`. */
@@ -252,45 +431,6 @@ private fun ArticleBody(body: CitationResult?) {
     )
 }
 
-private data class VulnerabilityLine(val text: String, val href: String?)
-
-private fun importantVulnerabilityLines(stories: List<Story>): List<VulnerabilityLine> {
-    val byId = linkedMapOf<String, dev.dailysecuritynews.app.data.VulnerabilityIntelligence>()
-    for (story in stories) {
-        for (cve in story.cves) {
-            val current = byId[cve.id]
-            if (current == null || (current.nvd == null && cve.nvd != null) ||
-                (current.kev == null && cve.kev != null)
-            ) {
-                byId[cve.id] = cve
-            }
-        }
-    }
-
-    return byId.values.mapNotNull { cve ->
-        val metric = cve.nvd?.cvss
-        val important = cve.knownExploited == true || metric?.severity == "CRITICAL" ||
-            metric?.severity == "HIGH" || (metric?.score ?: -1.0) >= 7.0
-        if (!important) return@mapNotNull null
-
-        val labels = mutableListOf(cve.id)
-        metric?.score?.let { score ->
-            labels += "CVSS " + if (score % 1.0 == 0.0) "${score.toInt()}.0" else score.toString()
-        }
-        metric?.severity?.let { labels += it.lowercase().replaceFirstChar { first -> first.titlecase() } }
-        if (cve.knownExploited == true) labels += "CISA KEV"
-        if (cve.kev?.knownRansomwareCampaignUse?.lowercase() == "known") {
-            labels += "CISA ransomware use: Known"
-        }
-        val href = when {
-            cve.provenance.nvd.status == "found" -> cve.provenance.nvd.recordUrl
-            cve.knownExploited == true -> cve.provenance.cisaKev.catalogUrl
-            else -> null
-        }
-        VulnerabilityLine(labels.joinToString(" / "), href)
-    }
-}
-
 @Composable
 private fun VulnerabilityMetadata(lines: List<VulnerabilityLine>, heading: Boolean) {
     val uriHandler = LocalUriHandler.current
@@ -311,11 +451,37 @@ private fun VulnerabilityMetadata(lines: List<VulnerabilityLine>, heading: Boole
                 Modifier.fillMaxWidth().clickable { uriHandler.openUri(href) }
             }
             Text(
-                text = "> ${line.text}",
+                text = buildAnnotatedString {
+                    withStyle(SpanStyle(color = Terminal.dim)) { append("> ") }
+                    withStyle(SpanStyle(color = if (href != null) Terminal.link else Terminal.fg)) {
+                        append(line.text)
+                    }
+                },
                 style = MaterialTheme.typography.labelMedium,
-                color = Terminal.muted,
                 modifier = modifier.padding(vertical = 2.dp),
             )
+            line.requiredAction?.let { action ->
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(SpanStyle(color = Terminal.bright, fontWeight = FontWeight.Bold)) {
+                            append("CISA required action: ")
+                        }
+                        withStyle(SpanStyle(color = Terminal.fg)) {
+                            append(action)
+                        }
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(start = 12.dp, top = 2.dp),
+                )
+            }
+            line.dueDate?.let { dueDate ->
+                Text(
+                    text = formatCisaDueDate(dueDate),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Terminal.muted,
+                    modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 4.dp),
+                )
+            }
         }
     }
 }
@@ -347,7 +513,7 @@ private fun StoryRow(number: Int, story: Story) {
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
-            text = story.sourceId,
+            text = "${sourceLabel(story.sourceId)} · ${formatDateTimeUtc(story.publishedAt)}",
             style = MaterialTheme.typography.labelMedium,
             color = Terminal.muted,
         )

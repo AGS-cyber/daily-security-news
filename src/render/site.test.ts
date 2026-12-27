@@ -360,3 +360,66 @@ test('unenriched CVEs remain visible beside a story with explicit unknown status
   assert.doesNotMatch(html, /CISA required action:|CISA catalog due date:|CVSS \d/);
   assert.match(html, /Absence from KEV does not establish absence of exploitation/);
 });
+
+test('writeSite writes an Atom 1.0 feed and every HTML page advertises it', async () => {
+  await withDirs(async (dirs) => {
+    const older = digestEdition('2026-08-05');
+    await writeEdition(older, dirs.editionsDir);
+    const newer = articleEdition();
+    await writeEdition(newer, dirs.editionsDir);
+    const written = await writeSite(newer, dirs);
+
+    assert.ok(written.includes(join(dirs.siteDir, 'feed.xml')));
+    const feed = await readFile(join(dirs.siteDir, 'feed.xml'), 'utf8');
+    assert.match(feed, /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
+    assert.match(feed, /<id>https:\/\/daily-security-news\.vercel\.app\/2026-08-06\.html<\/id>/);
+    assert.match(feed, /<title>A quiet week ends loudly<\/title>/);
+    assert.match(feed, /<summary>One paragraph of standfirst\.<\/summary>/);
+    assert.match(feed, /<id>https:\/\/daily-security-news\.vercel\.app\/2026-08-05\.html<\/id>/);
+    assert.ok(feed.indexOf('2026-08-06.html') < feed.indexOf('2026-08-05.html'));
+
+    for (const file of ['index.html', '2026-08-06.html', 'archive.html']) {
+      const page = await readFile(join(dirs.siteDir, file), 'utf8');
+      assert.match(page, /<link rel="alternate" type="application\/atom\+xml" title="Daily Security News" href="feed\.xml">/);
+      assert.match(page, /<a href="feed\.xml">feed<\/a>/);
+    }
+  });
+});
+
+test('writeSite wires previous and next edition navigation and refreshes the preceding day page', async () => {
+  await withDirs(async (dirs) => {
+    const day1 = digestEdition('2026-08-04');
+    await writeEdition(day1, dirs.editionsDir);
+    await writeSite(day1, dirs);
+
+    const day1Initial = await readFile(join(dirs.siteDir, '2026-08-04.html'), 'utf8');
+    assert.doesNotMatch(day1Initial, /<nav class="edition-nav"/);
+
+    const day2 = digestEdition('2026-08-05');
+    await writeEdition(day2, dirs.editionsDir);
+    await writeSite(day2, dirs);
+
+    // Day 1's existing HTML is refreshed to point forward to Day 2.
+    const day1Updated = await readFile(join(dirs.siteDir, '2026-08-04.html'), 'utf8');
+    assert.match(day1Updated, /<nav class="edition-nav" aria-label="Adjacent editions">/);
+    assert.doesNotMatch(day1Updated, /rel="prev"/);
+    assert.match(day1Updated, /<a class="edition-next" rel="next" href="2026-08-05\.html">Next edition: 5 August 2026<\/a>/);
+
+    const day3 = articleEdition({ date: '2026-08-06', generatedAt: '2026-08-06T12:00:00.000Z' });
+    await writeEdition(day3, dirs.editionsDir);
+    await writeSite(day3, dirs);
+
+    // Middle day (Day 2) now has both prev and next links.
+    const day2Updated = await readFile(join(dirs.siteDir, '2026-08-05.html'), 'utf8');
+    assert.match(day2Updated, /<a class="edition-prev" rel="prev" href="2026-08-04\.html">Previous edition: 4 August 2026<\/a>/);
+    assert.match(day2Updated, /<a class="edition-next" rel="next" href="2026-08-06\.html">Next edition: 6 August 2026<\/a>/);
+
+    // Newest day and index.html link backward only.
+    for (const file of ['2026-08-06.html', 'index.html']) {
+      const html = await readFile(join(dirs.siteDir, file), 'utf8');
+      assert.match(html, /<a class="edition-prev" rel="prev" href="2026-08-05\.html">Previous edition: 5 August 2026<\/a>/);
+      assert.doesNotMatch(html, /rel="next"/);
+    }
+  });
+});
+

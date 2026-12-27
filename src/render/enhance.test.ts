@@ -28,6 +28,8 @@ interface Logic {
     filter: { tokens: string[]; priority: string; source: string },
   ): boolean;
   countText(shown: number, total: number): string;
+  parseQuery(search: unknown): { q: string; priority: string; source: string };
+  buildQuery(search: unknown, state: { q?: string; priority?: string; source?: string }): string;
 }
 
 function loadLogic(): Logic {
@@ -173,3 +175,38 @@ test('the next scheduled run is 12:00 UTC the following day, and only for real d
   assert.equal(nextScheduledRun('6 August 2026'), null);
   assert.equal(nextScheduledRun(''), null);
 });
+
+test('parseQuery extracts filter params safely and tolerates malformed encodings', () => {
+  assert.deepEqual(
+    { ...logic.parseQuery('?q=edge+router&priority=high&source=krebs&other=1') },
+    { q: 'edge router', priority: 'high', source: 'krebs' },
+  );
+  assert.deepEqual(
+    { ...logic.parseQuery('q=CVE%2D2026%20bug&__proto__=polluted&constructor=bad') },
+    { q: 'CVE-2026 bug', priority: '', source: '' },
+  );
+  assert.deepEqual(
+    { ...logic.parseQuery('?q=%E0%A4%A&priority=cve') },
+    { q: '', priority: 'cve', source: '' },
+  );
+  assert.deepEqual(
+    { ...logic.parseQuery(null) },
+    { q: '', priority: '', source: '' },
+  );
+});
+
+test('buildQuery omits empty filter params and preserves unrelated query parameters', () => {
+  assert.equal(
+    logic.buildQuery('', { q: '  router cve  ', priority: 'high', source: '' }),
+    '?q=router%20cve&priority=high',
+  );
+  assert.equal(
+    logic.buildQuery('?ref=hn&q=old&priority=cve', { q: '   ', priority: '', source: 'talos' }),
+    '?ref=hn&source=talos',
+  );
+  assert.equal(
+    logic.buildQuery('?q=old&priority=high&source=krebs', { q: '', priority: '', source: '' }),
+    '',
+  );
+});
+

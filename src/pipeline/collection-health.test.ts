@@ -5,7 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test } from 'node:test';
-import { assertSafeCollectionRerun, assertSafeEditionRerun, assertUsableCollection } from './collection-health.js';
+import {
+  assertSafeCollectionRerun,
+  assertSafeEditionRerun,
+  assertUsableCollection,
+  hasHealthyArticleEdition,
+} from './collection-health.js';
 import { sources } from '../config/sources.js';
 import type { DigestEdition, Edition } from '../types.js';
 
@@ -81,7 +86,12 @@ async function publicationSnapshot(root: string): Promise<Record<string, string>
 
 type Scenario = 'healthy' | 'partial' | 'partial-cve' | 'invalid-date' | 'missing-link' | 'future-event';
 
-async function runScenario(root: string, scenario: Scenario, at = '2026-10-25T12:00:00Z') {
+async function runScenario(
+  root: string,
+  scenario: Scenario,
+  at = '2026-10-25T12:00:00Z',
+  extraEnv: Record<string, string> = {},
+) {
   const date = at.slice(0, 10);
   const story = (title: string, url: string, published = `${date}T10:00:00Z`) =>
     `<item><title>${title}</title><link>${url}</link><pubDate>${published}</pubDate></item>`;
@@ -112,7 +122,9 @@ async function runScenario(root: string, scenario: Scenario, at = '2026-10-25T12
   const result = await new Promise<{ code: number | null; stdout: string; stderr: string }>((resolve, reject) => {
     const child = spawn(process.execPath, ['--import', import.meta.resolve('tsx'), '--import', pathToFileURL(preload).href,
       fileURLToPath(new URL('../index.ts', import.meta.url))], {
-      cwd: root, timeout: 10_000, env: { ...process.env, DEEPSEEK_API_KEY: '', NVD_API_KEY: '' },
+      cwd: root,
+      timeout: 10_000,
+      env: { ...process.env, DEEPSEEK_API_KEY: '', NVD_API_KEY: '', EDITION_DATE: '', FORCE_RERUN: '', ...extraEnv },
     });
     let stdout = '';
     let stderr = '';
@@ -242,7 +254,7 @@ test('late writer or enrichment failures preserve a published article; recovery 
   });
 });
 
-test('the entry point never overwrites a same-day article when its LLM credential fails', async () => {
+test('the entry point skips an existing healthy same-day article by default and protects it on FORCE_RERUN=1', async () => {
   await withRunDirectory(async root => {
     assert.equal((await runScenario(root, 'healthy')).code, 0);
     for (const relative of ['data/editions/2026-10-25.json', 'site/editions/2026-10-25.json']) {
@@ -253,10 +265,90 @@ test('the entry point never overwrites a same-day article when its LLM credentia
       await writeFile(path, JSON.stringify(previous));
     }
     const before = await publicationSnapshot(root);
+    const skipped = await runScenario(root, 'healthy', '2026-10-25T13:00:00Z');
+    assert.equal(skipped.code, 0, skipped.stderr);
+    assert.match(skipped.stdout, /skip\s+healthy article edition for 2026-10-25 already exists/);
+    assert.deepEqual(skipped.requests, []);
+    assert.deepEqual(await publicationSnapshot(root), before);
+
+    const forced = await runScenario(root, 'healthy', '2026-10-25T13:00:00Z', { FORCE_RERUN: '1' });
+    assert.equal(forced.code, 1);
+    assert.match(forced.stderr, /would degrade published quality/);
+    assert.ok(forced.requests.length > 0);
+    assert.deepEqual(await publicationSnapshot(root), before);
+  });
+});
+
+test('a degraded existing article is not skipped so a retry can upgrade it', async () => {
+  await withRunDirectory(async root => {
+    assert.equal((await runScenario(root, 'healthy')).code, 0);
+    for (const relative of ['data/editions/2026-10-25.json', 'site/editions/2026-10-25.json']) {
+      const path = join(root, relative);
+      const previous = JSON.parse(await readFile(path, 'utf8'));
+      previous.mode = 'article';
+      previous.degraded = [{ stage: 'enrich', sourceId: 'nvd', message: 'HTTP 503' }];
+      await writeFile(path, JSON.stringify(previous));
+    }
+    const before = await publicationSnapshot(root);
     const rerun = await runScenario(root, 'healthy', '2026-10-25T13:00:00Z');
     assert.equal(rerun.code, 1);
+    assert.doesNotMatch(rerun.stdout, /skip\s+healthy article/);
+    assert.ok(rerun.requests.length > 0);
     assert.match(rerun.stderr, /would degrade published quality/);
     assert.deepEqual(await publicationSnapshot(root), before);
+  });
+});
+
+test('hasHealthyArticleEdition requires complete healthy article files in both data and site', async () => {
+  await withRunDirectory(async root => {
+    const options = { date: '2026-10-28', editionsDir: join(root, 'data', 'editions'), siteDir: join(root, 'site') };
+    assert.equal(await hasHealthyArticleEdition(options), false);
+
+    await mkdir(options.editionsDir, { recursive: true });
+    await mkdir(join(options.siteDir, 'editions'), { recursive: true });
+    const healthy = {
+      date: '2026-10-28',
+      mode: 'article',
+      degraded: [],
+      stats: { sourcesConfigured: 12, sourcesOk: 12, collected: 10, normalized: 10, deduped: 8, published: 8 },
+    };
+    const dataPath = join(options.editionsDir, '2026-10-28.json');
+    const sitePath = join(options.siteDir, 'editions', '2026-10-28.json');
+    const htmlPath = join(options.siteDir, '2026-10-28.html');
+
+    await writeFile(dataPath, JSON.stringify(healthy));
+    assert.equal(await hasHealthyArticleEdition(options), false);
+    await writeFile(sitePath, JSON.stringify(healthy));
+    assert.equal(await hasHealthyArticleEdition(options), false);
+    await writeFile(htmlPath, '<!doctype html>');
+    assert.equal(await hasHealthyArticleEdition(options), true);
+
+    await writeFile(dataPath, JSON.stringify({ ...healthy, degraded: [{ stage: 'enrich', message: 'NVD timeout' }] }));
+    assert.equal(await hasHealthyArticleEdition(options), false);
+
+    await writeFile(dataPath, JSON.stringify({ ...healthy, mode: 'digest' }));
+    assert.equal(await hasHealthyArticleEdition(options), false);
+
+    await writeFile(dataPath, JSON.stringify({ ...healthy, stats: { ...healthy.stats, sourcesOk: 11 } }));
+    assert.equal(await hasHealthyArticleEdition(options), false);
+
+    await writeFile(dataPath, '{not json');
+    assert.equal(await hasHealthyArticleEdition(options), false);
+  });
+});
+
+test('entry point honors valid EDITION_DATE and fails loudly on invalid EDITION_DATE before collecting', async () => {
+  await withRunDirectory(async root => {
+    const bad = await runScenario(root, 'healthy', '2026-10-25T00:05:00Z', { EDITION_DATE: '2026-02-30' });
+    assert.equal(bad.code, 1);
+    assert.match(bad.stderr, /Invalid edition date/);
+    assert.deepEqual(bad.requests, []);
+    assert.deepEqual(await publicationSnapshot(root), {});
+
+    const pinned = await runScenario(root, 'healthy', '2026-10-25T00:05:00Z', { EDITION_DATE: '2026-10-24' });
+    assert.equal(pinned.code, 0, pinned.stderr);
+    const edition = JSON.parse(await readFile(join(root, 'data', 'editions', '2026-10-24.json'), 'utf8')) as DigestEdition;
+    assert.equal(edition.date, '2026-10-24');
   });
 });
 

@@ -2,9 +2,14 @@ name: daily
 
 on:
   schedule:
-    # 12:00 UTC = 08:00 US Eastern (design ﾂｧ9)
-    - cron: '0 12 * * *'
+    # 11:17 UTC — off-minute slot targeting ~12:00 UTC / 08:00 US Eastern (design §9)
+    - cron: '17 11 * * *'
   workflow_dispatch:
+    inputs:
+      force_rerun:
+        description: 'Regenerate today''s edition even if a healthy article already exists'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Resolve edition date
+        run: echo "EDITION_DATE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -35,17 +43,18 @@ jobs:
           # Optional. The public NVD API still works without this, at a lower
           # rate limit; the client batches CVEs either way.
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          FORCE_RERUN: ${{ inputs.force_rerun == true && '1' || '' }}
 
       - run: npm run verify:publication
 
       # The push is the deploy: Vercel's Git integration builds `main` on every
-      # commit. There is no deploy job here on purpose (design ﾂｧ9).
+      # commit. There is no deploy job here on purpose (design §9).
       - name: Commit site and data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site data
-          git diff --staged --quiet || git commit -m "edition: $(date -u +%Y-%m-%d)"
+          git diff --staged --quiet || git commit -m "edition: $EDITION_DATE"
           git push
 
       - name: Confirm Vercel serves this generation
@@ -54,4 +63,4 @@ jobs:
       # A useful partial edition still deploys; degradation must not be a green run.
       - name: Report edition health
         if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
-        run: npm run check:health
+        run: npm run check:health -- "$EDITION_DATE"

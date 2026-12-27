@@ -1,5 +1,22 @@
 import assert from 'node:assert/strict';
 import { httpUrl } from './url.js';
+
+export function parseEditionDate(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error(`Invalid edition date "${value}": expected YYYY-MM-DD`);
+  }
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
+    throw new Error(`Invalid edition date "${value}": not a valid calendar date`);
+  }
+  return value;
+}
+
+export function resolveEditionDate(value: string | undefined, now: Date = new Date()): string {
+  if (value === undefined || value === '') return now.toISOString().slice(0, 10);
+  return parseEditionDate(value);
+}
+
 export function assertFreshPublication(record: unknown, expectedDate: string, now: Date): void {
  assert.ok(typeof record === 'object' && record !== null, 'Missing edition');
  const edition = record as Record<string, unknown>;

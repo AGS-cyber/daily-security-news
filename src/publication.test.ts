@@ -1,9 +1,41 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { assertFreshPublication, verifyDeployment } from './publication.js';
+import { assertFreshPublication, parseEditionDate, resolveEditionDate, verifyDeployment } from './publication.js';
 import { canonicalize } from './pipeline/normalize.js';
 test('rejects executable, local and credential-bearing article URLs', () => {
  for (const url of ['javascript:alert(1)', 'data:text/html,test', 'file:///tmp/a', 'https://user:pass@example.com/']) assert.throws(() => canonicalize(url), /HTTP/);
+});
+test('edition date parsing validates format and real calendar dates and defaults cleanly', () => {
+ const now = new Date('2026-12-26T00:05:00Z');
+ assert.equal(resolveEditionDate(undefined, now), '2026-12-26');
+ assert.equal(resolveEditionDate('', now), '2026-12-26');
+ assert.equal(resolveEditionDate('2026-12-25', now), '2026-12-25');
+ assert.equal(parseEditionDate('2028-02-29'), '2028-02-29');
+ for (const bad of ['2026-2-5', '2026-02-29', '2026-02-30', '2026-13-01', 'not-a-date', '   ']) {
+  assert.throws(() => parseEditionDate(bad), /Invalid edition date/);
+  assert.throws(() => resolveEditionDate(bad, now), /Invalid edition date/);
+ }
+});
+test('verify-publication respects EDITION_DATE across midnight boundaries', async () => {
+ const root = await mkdtemp(join(tmpdir(), 'dsn-verify-'));
+ try {
+  const now = new Date();
+  const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await mkdir(join(root, 'site', 'editions'), { recursive: true });
+  await writeFile(join(root, 'site', 'editions', `${yesterday}.json`), JSON.stringify({
+   date: yesterday, generatedAt: now.toISOString(), mode: 'article',
+  }));
+  const result = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), fileURLToPath(new URL('./verify-publication.ts', import.meta.url))], {
+   cwd: root, encoding: 'utf8', env: { ...process.env, EDITION_DATE: yesterday }, timeout: 10_000,
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, new RegExp(`Verified ${yesterday}`));
+ } finally { await rm(root, { recursive: true, force: true }); }
 });
 test('freshness rejects old, wrong-day and future editions', () => {
  const now = new Date('2026-09-30T12:00:00Z');

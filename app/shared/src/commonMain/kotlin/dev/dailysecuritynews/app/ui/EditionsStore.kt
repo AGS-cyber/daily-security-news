@@ -74,6 +74,9 @@ class EditionsStore(private val repository: EditionRepository) {
     var today: EditionState by mutableStateOf(EditionState.Loading)
         private set
 
+    var isRefreshingToday: Boolean by mutableStateOf(false)
+        private set
+
     var archive: ArchiveState by mutableStateOf(ArchiveState.Loading)
         private set
 
@@ -87,27 +90,42 @@ class EditionsStore(private val repository: EditionRepository) {
 
     suspend fun loadToday() {
         today = EditionState.Loading
+        today = fetchToday()
+    }
 
+    /**
+     * Refreshes today's edition in place when one is already on screen so the
+     * reader does not lose their place to a full-screen spinner.
+     */
+    suspend fun refreshToday() {
+        if (today !is EditionState.Ready) {
+            loadToday()
+            return
+        }
+        if (isRefreshingToday) return
+        isRefreshingToday = true
+        try {
+            today = fetchToday()
+        } finally {
+            isRefreshingToday = false
+        }
+    }
+
+    private suspend fun fetchToday(): EditionState {
         val indexLoad = repository.loadIndex()
         val index = when (indexLoad) {
-            is Load.Failed -> {
-                today = EditionState.Error(
-                    "Couldn't load the edition index: ${describe(indexLoad.cause)}",
-                )
-                return
-            }
+            is Load.Failed -> return EditionState.Error(
+                "Couldn't load the edition index: ${describe(indexLoad.cause)}",
+            )
             is Load.Fresh -> indexLoad.value
             is Load.Cached -> indexLoad.value
         }
 
         // The index is newest-first, so today's edition is the first entry.
         val summary = index.firstOrNull()
-        if (summary == null) {
-            today = EditionState.Error("No editions have been published yet.")
-            return
-        }
+            ?: return EditionState.Error("No editions have been published yet.")
 
-        today = readEdition(
+        return readEdition(
             date = summary.date,
             load = repository.loadEdition(summary.date),
             // Either load falling back to disk makes the screen a cached one.

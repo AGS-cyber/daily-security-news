@@ -285,4 +285,56 @@ class EditionsStoreTest {
         assertTrue(error.message.contains("network is down"), "message was ${error.message}")
         assertEquals(todayBefore, store.today)
     }
+
+    // --- refreshing today in place -----------------------------------------
+
+    @Test
+    fun refreshTodayUpdatesToNewerEditionAndClearsRefreshingFlag() = runTest {
+        val recentEdition = jsonFixture("edition-2026-12-25.json")
+        var currentIndex = indexBody
+        var currentEdition = editionBody
+        val engine = MockEngine { request ->
+            val body = if (request.url.encodedPath.endsWith("index.json")) currentIndex else currentEdition
+            respond(body, headers = headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val store = store(engine, fs())
+
+        store.loadToday()
+        assertEquals("2026-08-06", assertIs<EditionState.Ready>(store.today).edition.date)
+        assertEquals(false, store.isRefreshingToday)
+
+        currentIndex = """[{"date":"2026-12-25","mode":"article","headline":"Updated","count":10}]"""
+        currentEdition = recentEdition
+        store.refreshToday()
+
+        val refreshed = assertIs<EditionState.Ready>(store.today)
+        assertEquals("2026-12-25", refreshed.edition.date)
+        assertEquals(false, refreshed.fromCache)
+        assertEquals(false, store.isRefreshingToday)
+    }
+
+    @Test
+    fun refreshTodayFallsBackToCachedEditionWhenNetworkFails() = runTest {
+        var fail = false
+        val engine = MockEngine { request ->
+            if (fail) throw RuntimeException("offline during refresh")
+            val body = if (request.url.encodedPath.endsWith("index.json")) indexBody else editionBody
+            respond(body, headers = headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val store = store(engine, fs())
+
+        store.loadToday()
+        assertEquals(false, assertIs<EditionState.Ready>(store.today).fromCache)
+
+        fail = true
+        store.refreshToday()
+
+        val ready = assertIs<EditionState.Ready>(store.today)
+        assertEquals(true, ready.fromCache)
+        assertTrue(
+            ready.cacheReason!!.contains("offline during refresh"),
+            "cacheReason was ${ready.cacheReason}",
+        )
+        assertEquals(false, store.isRefreshingToday)
+    }
 }

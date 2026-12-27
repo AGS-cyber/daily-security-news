@@ -106,6 +106,127 @@ export function suppliedCveIds(selected: (Item & Selection)[]): Set<string> {
   return new Set(selected.flatMap((story) => extractCveIds(JSON.stringify(storyEvidence(story)))));
 }
 
+const NVD_DESCRIPTION_LIMIT = 1200;
+
+function boundedEvidenceTexts(selected: (Item & Selection)[]): string[] {
+  const texts: string[] = [];
+  for (const story of selected) {
+    texts.push(story.title);
+    if (story.excerpt) texts.push(story.excerpt);
+    for (const cve of story.cves) {
+      const description = cve.nvd?.description;
+      if (description) {
+        texts.push(
+          description.length <= NVD_DESCRIPTION_LIMIT
+            ? description
+            : description.slice(0, NVD_DESCRIPTION_LIMIT),
+        );
+      }
+    }
+  }
+  return texts;
+}
+
+function normalizeCvssScore(raw: string): string | null {
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 && value <= 10 ? value.toFixed(1) : null;
+}
+
+const CVSS_AFTER =
+  /\bCVSS\b(?:\s*(?:v(?:ersion\s*)?(?:4(?:\.0)?|3(?:\.[01])?|2(?:\.0)?)|(?:4\.0|3\.[01]|2\.0)))?(?:\s+(?:(?:base\s+)?scores?(?:\s+(?:of|is|are|at)|\s*[:=])?|base(?:\s+of)?|of|is|at|puts?\s+it\s+at)|\s*[:=])?\s*(10(?:\.0)?|[0-9](?:\.[0-9])?)\b/gi;
+const CVSS_BEFORE =
+  /\b(10(?:\.0)?|[0-9](?:\.[0-9])?)\s+(?:(?:critical|high|medium|low)\s+)?(?:CVSS(?:\s+(?:v?(?:4(?:\.0)?|3(?:\.[01])?|2(?:\.0)?)\s+)?score)?\b|(?:on\s+the\s+|under\s+|on\s+)CVSS\b)/gi;
+
+function extractExplicitCvssScores(text: string): string[] {
+  const scores: string[] = [];
+  for (const match of text.matchAll(CVSS_AFTER)) {
+    const full = match[0];
+    const start = match.index ?? 0;
+    const afterIdx = start + full.length;
+    if (text[afterIdx] === '.') continue;
+    if (/^CVSS:\d+\.\d+\//i.test(text.slice(start))) continue;
+    if (/^CVSS(?:\s+|:)v?(?:4\.0|3\.[01]|2\.0)$/i.test(full.trim())) continue;
+    const score = normalizeCvssScore(match[1]!);
+    if (score !== null) scores.push(score);
+  }
+  for (const match of text.matchAll(CVSS_BEFORE)) {
+    const start = match.index ?? 0;
+    if (start > 0 && text[start - 1] === '.') continue;
+    const score = normalizeCvssScore(match[1]!);
+    if (score !== null) scores.push(score);
+  }
+  return scores;
+}
+
+export function suppliedCvssScores(selected: (Item & Selection)[]): Set<string> {
+  const allowed = new Set<string>();
+  for (const story of selected) {
+    for (const cve of story.cves) {
+      const score = cve.nvd?.cvss?.score;
+      if (typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 10) {
+        allowed.add(score.toFixed(1));
+      }
+    }
+  }
+  for (const text of boundedEvidenceTexts(selected)) {
+    for (const match of text.matchAll(/\b(10(?:\.0)?|[0-9]\.[0-9])\b/g)) {
+      const start = match.index ?? 0;
+      const end = start + match[0].length;
+      if (text[end] === '.' || (start > 0 && text[start - 1] === '.')) continue;
+      const score = normalizeCvssScore(match[1]!);
+      if (score !== null) allowed.add(score);
+    }
+    for (const score of extractExplicitCvssScores(text)) {
+      allowed.add(score);
+    }
+  }
+  return allowed;
+}
+
+const KEV_TARGET =
+  "(?:the\\s+)?(?:(?:CISA(?:'s|\u2019s)?|its)\\s+)?(?:KEV(?:\\s+catalog(?:ue)?|\\s+list)?|Known\\s+Exploited\\s+Vulnerabilities(?:\\s+catalog(?:ue)?|\\s+list)?)";
+const CISA_KEV_TARGET =
+  "(?:the\\s+)?CISA(?:'s|\u2019s)?\\s+(?:KEV(?:\\s+catalog(?:ue)?|\\s+list)?|Known\\s+Exploited\\s+Vulnerabilities(?:\\s+catalog(?:ue)?|\\s+list)?)";
+const AFFIRMATIVE_KEV_PATTERNS = [
+  new RegExp(
+    `\\b(?:added|adds|adding|placed|places|placing|entered|enters)\\b[^.!?;\\n]{0,80}?\\b(?:to|into|on|onto|in)\\s+${KEV_TARGET}\\b`,
+    'gi',
+  ),
+  new RegExp(
+    `\\b(?:listed|included|present|confirmed|featured|tracked|cataloged|catalogued|appears|appearing)\\s+(?:in|on)\\s+${KEV_TARGET}\\b`,
+    'gi',
+  ),
+  new RegExp(`\\b(?:is|are|was|were|remains?|now)\\s+(?:in|on)\\s+${KEV_TARGET}\\b`, 'gi'),
+  new RegExp(`\\b(?:on|in)\\s+${CISA_KEV_TARGET}\\b`, 'gi'),
+  /\b(?:CISA\s+)?KEV-listed\b/gi,
+];
+const NON_AFFIRMATIVE_PREFIX =
+  /\b(?:not|never|neither|nor|none|no|without|absent|absence|missing|miss|unlisted|unavailable|unknown|outside|excluding|excluded|unlike|if|whether|until|unless|before|rather\s+than|instead\s+of)\b|n['\u2019]t\b/i;
+
+function hasSuppliedKevEvidence(selected: (Item & Selection)[]): boolean {
+  if (selected.some((story) => story.cves.some((cve) => cve.knownExploited === true))) {
+    return true;
+  }
+  return boundedEvidenceTexts(selected).some((text) =>
+    /\b(?:KEV|known\s+exploited\s+vulnerabilit(?:y|ies))\b/i.test(text),
+  );
+}
+
+function findAffirmativeKevClaim(text: string): string | null {
+  for (const pattern of AFFIRMATIVE_KEV_PATTERNS) {
+    pattern.lastIndex = 0;
+    for (const match of text.matchAll(pattern)) {
+      const index = match.index ?? 0;
+      const before = text.slice(Math.max(0, index - 80), index);
+      const clauseBefore = before.split(/[.!?;:\n\u2014\u2013]/).pop() ?? '';
+      if (NON_AFFIRMATIVE_PREFIX.test(clauseBefore)) continue;
+      if (NON_AFFIRMATIVE_PREFIX.test(match[0])) continue;
+      return match[0].trim();
+    }
+  }
+  return null;
+}
+
 export function isPlaceholderHeadline(headline: string): boolean {
   return /^(?:the headline|a headline|headline|your headline(?: here)?|insert headline(?: here)?|untitled|tbd)[.!:]?$/i.test(headline.trim());
 }
@@ -175,10 +296,11 @@ export function parseArticle(text: string, selected: (Item & Selection)[]): Pars
   }
 
   const bodyMarkdown = lines.slice(bodyIndex).join('\n').trim();
+  const fullText = `${headline}\n${standfirst}\n${bodyMarkdown}`;
 
   const known = new Set(selected.map((story) => story.id));
   let cited = 0;
-  for (const match of `${headline}\n${standfirst}\n${bodyMarkdown}`.matchAll(CITATION)) {
+  for (const match of fullText.matchAll(CITATION)) {
     cited++;
     const id = match[1]!.trim();
     // An id that isn't in the selected set would ship as a broken link. Refuse it.
@@ -197,9 +319,25 @@ export function parseArticle(text: string, selected: (Item & Selection)[]): Pars
  if (words > limit) throw new ArticleInvalidError(`write exceeded the evidence word budget: ${words} body words; maximum ${limit}, including headings and citations`);
  if (/<\/?[a-z!]|!\[|\]\(/i.test(text)) throw new ArticleInvalidError('write returned raw HTML or external Markdown links');
  const knownCves = suppliedCveIds(selected);
-  for (const id of extractCveIds(`${headline}\n${standfirst}\n${bodyMarkdown}`)) {
+  for (const id of extractCveIds(fullText)) {
     if (!knownCves.has(id)) {
       throw new ArticleInvalidError(`write invented CVE id "${id}", which was not supplied`);
+    }
+  }
+
+  const knownScores = suppliedCvssScores(selected);
+  for (const score of extractExplicitCvssScores(fullText)) {
+    if (!knownScores.has(score)) {
+      throw new ArticleInvalidError(`write cited CVSS score "${score}", which was not supplied`);
+    }
+  }
+
+  if (!hasSuppliedKevEvidence(selected)) {
+    const claim = findAffirmativeKevClaim(fullText);
+    if (claim !== null) {
+      throw new ArticleInvalidError(
+        `write claimed CISA KEV membership ("${claim}"), which was not supplied`,
+      );
     }
   }
 

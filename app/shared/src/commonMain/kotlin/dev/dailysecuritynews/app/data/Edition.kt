@@ -19,6 +19,8 @@ data class Coverage(val sourceId: String, val name: String, val url: String)
 @Serializable
 data class KevEnrichment(
     val knownRansomwareCampaignUse: String? = null,
+    val requiredAction: String? = null,
+    val dueDate: String? = null,
 )
 
 @Serializable
@@ -137,6 +139,22 @@ data class Usage(
     val estimatedCostUsd: Double,
 )
 
+/**
+ * Per-source observation from a collection run (`src/types.ts`).
+ *
+ * [status] is a `String`, not an enum — same rule as [SelectedItem.section]:
+ * an unrecognised status survives parsing so the display layer can surface it
+ * explicitly rather than hard-failing or coercing it to a default.
+ */
+@Serializable
+data class CollectionSource(
+    val sourceId: String,
+    val attemptedAt: String,
+    val status: String,
+    val items: Int,
+    val skipped: Int,
+)
+
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
 @JsonClassDiscriminator("mode")
@@ -144,6 +162,7 @@ sealed interface Edition {
     val date: String
     val generatedAt: String
     val degraded: List<DegradedNotice>
+    val collection: List<CollectionSource>?
     val stats: EditionStats
 }
 
@@ -153,6 +172,7 @@ data class ArticleEdition(
     override val date: String,
     override val generatedAt: String,
     override val degraded: List<DegradedNotice>,
+    override val collection: List<CollectionSource>? = null,
     override val stats: EditionStats,
     val headline: String,
     val standfirst: String,
@@ -168,6 +188,7 @@ data class DigestEdition(
     override val date: String,
     override val generatedAt: String,
     override val degraded: List<DegradedNotice>,
+    override val collection: List<CollectionSource>? = null,
     override val stats: EditionStats,
     val items: List<Item>,
 ) : Edition

@@ -114,6 +114,40 @@ class EditionParsingTest {
         assertNotNull(row.headline)
     }
 
+    @Test
+    fun historicalCapturedEditionHasNullCollection() {
+        val edition = capturedEdition()
+        assertEquals(null, edition.collection)
+    }
+
+    @Test
+    fun recentCapturedEditionDecodesCollectionAndEnrichedCves() {
+        val edition = assertIs<ArticleEdition>(
+            EditionJson.decodeFromString<Edition>(jsonFixture("edition-2026-12-25.json")),
+        )
+        assertEquals("2026-12-25", edition.date)
+        assertEquals("2026-12-25T18:14:09.683Z", edition.generatedAt)
+        val collection = assertNotNull(edition.collection)
+        assertEquals(12, collection.size)
+        assertEquals(
+            CollectionSource(
+                sourceId = "krebs",
+                attemptedAt = "2026-12-25T18:14:09.683Z",
+                status = "ok",
+                items = 10,
+                skipped = 0,
+            ),
+            collection.first(),
+        )
+        assertEquals(7, edition.selected.size)
+        val appleStory = edition.selected.single { it.id == "s7" }
+        val cve = appleStory.cves.single()
+        assertEquals("CVE-2026-114015", cve.id)
+        assertEquals(false, cve.knownExploited)
+        assertEquals(8.1, cve.nvd?.cvss?.score)
+        assertEquals("HIGH", cve.nvd?.cvss?.severity)
+    }
+
     // --- parser policy -----------------------------------------------------
     // Hand-written JSON: these test the decoder's configuration, not the data
     // contract.
@@ -143,13 +177,22 @@ class EditionParsingTest {
     }
 
     @Test
-    fun digestEditionDecodes() {
+    fun digestEditionDecodesWithOptionalCollectionAndUnknownStatusString() {
         val json = """
             {
               "mode": "digest",
               "date": "2026-08-07",
               "generatedAt": "2026-08-07T06:00:00.000Z",
               "degraded": [],
+              "collection": [
+                {
+                  "sourceId": "bleepingcomputer",
+                  "attemptedAt": "2026-08-07T05:59:00.000Z",
+                  "status": "rate_limited",
+                  "items": 0,
+                  "skipped": 2
+                }
+              ],
               "stats": $STATS_JSON,
               "items": [{$STORY_JSON}]
             }
@@ -157,10 +200,15 @@ class EditionParsingTest {
         val edition = assertIs<DigestEdition>(EditionJson.decodeFromString<Edition>(json))
         assertEquals(1, edition.items.size)
         assertEquals("s1", edition.items[0].id)
+        val source = assertNotNull(edition.collection).single()
+        assertEquals("bleepingcomputer", source.sourceId)
+        assertEquals("rate_limited", source.status)
+        assertEquals(0, source.items)
+        assertEquals(2, source.skipped)
     }
 
     @Test
-    fun enrichedVulnerabilityMetadataDecodes() {
+    fun enrichedVulnerabilityMetadataDecodesIncludingKevActionAndDueDate() {
         val json = """
             {
               "mode": "article",
@@ -175,7 +223,11 @@ class EditionParsingTest {
                 "angle": "A", "cves": [{
                   "id": "CVE-2026-12345",
                   "knownExploited": true,
-                  "kev": {"knownRansomwareCampaignUse": "Known"},
+                  "kev": {
+                    "knownRansomwareCampaignUse": "Known",
+                    "requiredAction": "Apply vendor mitigations immediately.",
+                    "dueDate": "2026-08-28"
+                  },
                   "nvd": {"cvss": {"score": 9.8, "severity": "CRITICAL"}},
                   "provenance": {
                     "news": [],
@@ -193,7 +245,42 @@ class EditionParsingTest {
         assertEquals(true, cve.knownExploited)
         assertEquals(9.8, cve.nvd?.cvss?.score)
         assertEquals("Known", cve.kev?.knownRansomwareCampaignUse)
+        assertEquals("Apply vendor mitigations immediately.", cve.kev?.requiredAction)
+        assertEquals("2026-08-28", cve.kev?.dueDate)
         assertEquals("https://nvd.test/CVE-2026-12345", cve.provenance.nvd.recordUrl)
+    }
+
+    @Test
+    fun historicalKevRecordWithoutActionOrDueDateDefaultsToNull() {
+        val json = """
+            {
+              "mode": "article",
+              "date": "2026-08-07",
+              "generatedAt": "2026-08-07T06:00:00.000Z",
+              "degraded": [],
+              "stats": $STATS_JSON,
+              "headline": "H",
+              "standfirst": "S",
+              "bodyMarkdown": "B [[s1]]",
+              "selected": [{$STORY_JSON, "section": "exploited", "rank": 1,
+                "angle": "A", "cves": [{
+                  "id": "CVE-2026-12345",
+                  "knownExploited": true,
+                  "kev": {"knownRansomwareCampaignUse": "Unknown"},
+                  "nvd": null,
+                  "provenance": {
+                    "cisaKev": {"status": "found", "catalogUrl": "https://cisa.test/kev"},
+                    "nvd": {"status": "not_found", "recordUrl": "https://nvd.test/CVE-2026-12345"}
+                  }
+                }]}],
+              "alsoCollected": [],
+              "usage": $USAGE_JSON
+            }
+        """.trimIndent()
+        val edition = assertIs<ArticleEdition>(EditionJson.decodeFromString<Edition>(json))
+        val kev = assertNotNull(edition.selected.single().cves.single().kev)
+        assertEquals(null, kev.requiredAction)
+        assertEquals(null, kev.dueDate)
     }
 
     @Test
