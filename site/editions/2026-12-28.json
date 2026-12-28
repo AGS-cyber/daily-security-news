@@ -1,0 +1,1083 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T21:34:00.135Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-28T21:34:00.135Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [
+    {
+      "sourceId": "darkreading",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "publishedAt": "2027-02-09T16:00:00.000Z",
+      "reason": "future_event",
+      "observedAt": "2026-12-28T21:34:00.135Z"
+    }
+  ],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 229,
+    "deduped": 229,
+    "published": 31
+  },
+  "mode": "article",
+  "headline": "PaperCut told to unplug, HaloPSA pulled offline, as CISA lists three exploited flaws",
+  "standfirst": "PaperCut has no patch for exploited zero-days and is telling customers to disconnect servers from the internet; Halo took its entire hosted PSA platform offline after a no-login exploit chain went public. CISA added three actively exploited CVEs, Coinbase confirmed an eight-figure holiday theft, nine backdoored adalflow releases hit PyPI, and Apache and Cacti detailed new flaws.",
+  "bodyMarkdown": "## Actively exploited\n\nPaperCut NG/MF zero-days are being exploited in the wild, and with no patch yet the vendor is recommending customers disconnect servers from the internet until patches are released [[s25]]. No CVE identifiers, scores or affected versions were supplied, nor any detail on the attackers or scale of exploitation. Analysis: a vendor telling customers to unplug an internet-facing server is as blunt as guidance gets; treat reachable PaperCut instances as exposed, and expect missing CVE detail to be the first question asset owners ask.\n\nHalo has taken its hosted PSA platform entirely offline after a no-login exploit chain for HaloPSA was published with working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed it [[s30]]. HaloPSA handles support tickets, billing and client work for MSPs and IT teams, putting their downstream clients in scope. No CVE was supplied and no attribution is claimed. Analysis: for an MSP, the question is less whether its own instance was reachable than which credentials and tickets lived there.\n\nCISA's KEV update adds three entries on evidence of active exploitation, each carrying a federal remediation deadline three days after listing and a ransomware-use status of unknown [[s20]]. Severity is mixed. Movable Type's code injection, CVE-2026-139968, is 9.3 critical and may let a remote unauthenticated attacker execute arbitrary Perl code. SonicWall SMA1000's authentication bypass, CVE-2026-152654, is 9.8 critical: an unauthenticated attacker who can reach the management console REST API can read configuration and change security-relevant settings, with possible operating-system control where SSH is reachable. Rocket Terminal Emulator Web Edition, CVE-2026-155261, is a 6.9 medium, letting an unauthenticated attacker open WebSocket TCP connections to addresses the application can reach. NVD's description says all 10.* versions are affected while the supplied configuration range stops at 10.3.1.5 — a discrepancy worth resolving rather than assuming.\n\n## Breaches\n\nCoinbase confirmed a security incident after more than $80 million in cryptocurrency was stolen on Christmas Day, reported at $84 million in the headline; no cause, attribution or technical detail was supplied [[s6]]. Analysis: an eight-figure confirmed loss is a custody and controls question first, and nothing supplied distinguishes a platform compromise from a customer-facing one.\n\nSpringer Nature, which reportedly hosts more than 13 percent of the world's scientific papers, said platforms went offline after a cyberattack and that it has no evidence research records were affected, disrupting access to hundreds of journals [[s3]]. No attribution was supplied. Analysis: on the company's own account this is an availability problem for researchers rather than a data-loss one.\n\n## Research\n\nNine malicious versions of the Python library adalflow, 1.1.5 through 1.1.13, were pushed to PyPI within a two-hour window, according to StepSecurity, shipping a credential stealer aimed at AI API keys, cloud credentials and SSH — the excerpt is truncated there — that can survive uninstallation; the actors are unknown [[s8]]. Analysis: the target list is what lifts this above routine package poisoning, and surviving uninstall means cleaning an environment is not as simple as downgrading.\n\n## Vulnerabilities\n\nA critical Apache ActiveMQ Classic flaw allows unauthenticated remote code execution on any broker keeping a WebSocket connector enabled and reachable [[s29]]. Fixes 5.19.13 and 6.4.1 were already out when Apache disclosed it, alongside 11 advisories for Airflow provider packages; the excerpt truncates before the CVE identifier. Analysis: the WebSocket condition narrows triage — this is not a blanket \"every broker is exploitable\" — but it is an unwelcome thing to find on an internet-facing one.\n\nIn Cacti, an unauthenticated attacker can create a permanent administrator account, but only where nginx passes requests to PHP-FPM without first checking that the requested file exists [[s26]]. Versions 1.2.0 through 1.2.31 are listed as affected; the excerpt cuts off before the score, though the flaw is described as critical. Analysis: an account-creation primitive is persistent by design, which ranks it above a flaw that merely leaks data.",
+  "selected": [
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "publishedAt": "2026-12-28T07:27:09.000Z",
+      "excerpt": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks"
+      ],
+      "cves": [],
+      "id": "s25",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "PaperCut NG/MF zero-days are being exploited in the wild with no patch yet, and the vendor is telling customers to disconnect servers from the internet."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "publishedAt": "2026-12-28T03:49:24.000Z",
+      "excerpt": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed his code. HaloPSA is a platform that managed service providers (MSPs) and IT teams use to manage support tickets, billing, and client work, and its servers can",
+      "canonicalUrl": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+      ],
+      "cves": [],
+      "id": "s30",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "A public no-login exploit chain for HaloPSA prompted the vendor to take its entire hosted platform offline, putting MSPs and their downstream clients on alert."
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-139968",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Six Apart",
+            "product": "Movable Type",
+            "vulnerabilityName": "Six Apart Movable Type Code Injection Vulnerability",
+            "dateAdded": "2026-12-28",
+            "shortDescription": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-31",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html ; https://movabletype.org/news/2026/12/mt-933-released.html ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+            "cwes": [
+              "CWE-94"
+            ]
+          },
+          "nvd": {
+            "description": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "vultures@jpcert.or.jp",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-94"
+            ],
+            "published": "2026-12-23T06:18:08.570",
+            "lastModified": "2026-12-28T20:19:10.710",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://jvn.jp/en/jp/JVN87281170/",
+                "source": "vultures@jpcert.or.jp",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://movabletype.org/news/2026/12/mt-933-released.html",
+                "source": "vultures@jpcert.or.jp",
+                "tags": [
+                  "Mitigation",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+                "source": "vultures@jpcert.or.jp",
+                "tags": [
+                  "Release Notes",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139968",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C3FA16B0-1486-4667-BA11-DB03BC5498D1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.21"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7F886EE7-4723-420F-9E23-02C25060F4B6",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.21"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3A6B9F03-F666-4745-9C80-E5909DFE4762",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.8.9"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "F9F9A7B8-698A-44DE-8A91-45EA97DA2BDF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "8.8.9"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7199B240-5604-4DDA-AE57-30B4862FEAE9",
+                "versionStartIncluding": "9.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.0.13"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9697C103-BC3B-4E87-9C18-7914BE433A16",
+                "versionStartIncluding": "9.0.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.0.13"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "7A0B4134-F5E0-4579-8BAC-BE943EE6AC3F",
+                "versionStartIncluding": "9.0.5",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.0.13"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "5C69FBC1-FB6E-4B50-8238-C6F83519A1BC",
+                "versionStartIncluding": "9.0.5",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.0.13"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CA8D3108-A0F3-4AA3-BF48-BE63C8499605",
+                "versionStartIncluding": "9.3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.3.3"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "E294AA84-6D25-4FFA-9FC0-39DA8E262BFB",
+                "versionStartIncluding": "9.3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.3.3"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A15F8897-EAFF-4806-B648-BE796F1E6238",
+                "versionStartIncluding": "9.3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.3.3"
+              },
+              {
+                "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9B085F41-DD83-403A-A658-034B484CC347",
+                "versionStartIncluding": "9.3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.3.3"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.28",
+              "dateReleased": "2026-12-28T18:50:03.3861Z",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-139968%2CCVE-2026-152654%2CCVE-2026-155261%2CCVE-2026-160591",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-152654",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "SonicWall",
+            "product": "SMA1000 Appliances",
+            "vulnerabilityName": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "dateAdded": "2026-12-28",
+            "shortDescription": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-31",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+            "cwes": [
+              "CWE-288"
+            ]
+          },
+          "nvd": {
+            "description": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.8,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-288"
+            ],
+            "published": "2026-12-17T20:18:28.637",
+            "lastModified": "2026-12-28T20:19:13.477",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+                "source": "PSIRT@sonicwall.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:sonicwall:sma8200v:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B9DA4ED9-434F-4B56-98E8-BEB2A828323B",
+                "versionStartIncluding": "12.4.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "12.4.3-03670"
+              },
+              {
+                "criteria": "cpe:2.3:o:sonicwall:sma7210_firmware:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "49B1CEC5-FC15-4917-9C9C-2D3CF2694143",
+                "versionStartIncluding": "12.4.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "12.4.3-03670"
+              },
+              {
+                "criteria": "cpe:2.3:h:sonicwall:sma7210:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "E9B414C5-C376-4216-A267-ABC0930905CE",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:o:sonicwall:sma6210_firmware:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "DA944911-5A6B-4F90-AD15-5194F59BEB8F",
+                "versionStartIncluding": "12.4.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "12.4.3-03670"
+              },
+              {
+                "criteria": "cpe:2.3:h:sonicwall:sma6210:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "7B24D300-1154-49A1-A1F3-FB0CC717166A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.28",
+              "dateReleased": "2026-12-28T18:50:03.3861Z",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-139968%2CCVE-2026-152654%2CCVE-2026-155261%2CCVE-2026-160591",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-155261",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Rocket Software",
+            "product": "Rocket Terminal Emulator",
+            "vulnerabilityName": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+            "dateAdded": "2026-12-28",
+            "shortDescription": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-31",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+            "cwes": [
+              "CWE-306",
+              "CWE-441"
+            ]
+          },
+          "nvd": {
+            "description": "Rocket Terminal Emulator Web Edition (RTE Web)  allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. All 10.* versions of RTE Web are affected.",
+            "cvss": {
+              "version": "4.0",
+              "score": 6.9,
+              "severity": "MEDIUM",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-306",
+              "CWE-441"
+            ],
+            "published": "2026-12-18T17:18:19.860",
+            "lastModified": "2026-12-28T20:19:15.280",
+            "vulnStatus": "Undergoing Analysis",
+            "references": [
+              {
+                "url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+                "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cve.org/CVERecord?id=CVE-2026-155261",
+                "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                "tags": [
+                  "Third Party Advisory",
+                  "VDB Entry"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:rocketsoftware:rocket_terminal_emulator:*:*:*:*:web:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "76ADDD64-3346-4210-AFAD-951D3C86D5E9",
+                "versionStartIncluding": "10.1.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "10.3.1.5"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.28",
+              "dateReleased": "2026-12-28T18:50:03.3861Z",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-139968%2CCVE-2026-152654%2CCVE-2026-155261%2CCVE-2026-160591",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            }
+          }
+        }
+      ],
+      "id": "s20",
+      "section": "exploited",
+      "rank": 3,
+      "angle": "CISA added three actively exploited flaws to its KEV catalog — including a 9.8-severity SonicWall SMA1000 authentication bypass — with a three-day remediation deadline."
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
+      "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "publishedAt": "2026-12-28T16:45:00.000Z",
+      "excerpt": "Coinbase suffered a security incident on Christmas that involved the theft of more than $80 million worth of cryptocurrency.",
+      "canonicalUrl": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/coinbase-crypto-theft-cyberattack"
+      ],
+      "cves": [],
+      "id": "s6",
+      "section": "breaches",
+      "rank": 4,
+      "angle": "Coinbase has confirmed an incident behind more than $80 million in cryptocurrency stolen on Christmas Day, a major test of exchange security."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "publishedAt": "2026-12-28T16:09:24.000Z",
+      "excerpt": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH",
+      "canonicalUrl": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+      ],
+      "cves": [],
+      "id": "s8",
+      "section": "research",
+      "rank": 5,
+      "angle": "Nine backdoored AdalFlow releases hit PyPI in two hours, shipping a stealer aimed at AI API keys and cloud credentials that survives uninstallation — a direct supply-chain threat to AI developers."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "publishedAt": "2026-12-28T04:16:20.000Z",
+      "excerpt": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages. The vulnerability, tracked as",
+      "canonicalUrl": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+      ],
+      "cves": [],
+      "id": "s29",
+      "section": "vulnerabilities",
+      "rank": 6,
+      "angle": "A critical unauthenticated RCE in Apache ActiveMQ Classic hits brokers with WebSocket connectors enabled; fixed versions 5.19.13 and 6.4.1 are already out alongside 11 Airflow advisories."
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Cyberattack disrupts access to hundreds of scientific journals",
+      "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+      "publishedAt": "2026-12-28T18:59:00.000Z",
+      "excerpt": "Springer Nature, which reportedly hosts more than 13 percent of the world’s scientific papers, said in a Sunday press release that there is no evidence that research records have been affected by the breach.",
+      "canonicalUrl": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/cyberattack-disrupts-access-to-science-journals"
+      ],
+      "cves": [],
+      "id": "s3",
+      "section": "breaches",
+      "rank": 7,
+      "angle": "Springer Nature, which hosts a huge share of the world's scientific papers, has taken platforms offline after a Christmas Eve cyberattack — a reminder that research publishing is critical infrastructure."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "publishedAt": "2026-12-28T05:46:55.000Z",
+      "excerpt": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists. The advisory, published yesterday on the Cacti project's GitHub page, lists versions 1.2.0 through 1.2.31 as affected, scores the flaw",
+      "canonicalUrl": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+      ],
+      "cves": [],
+      "id": "s26",
+      "section": "vulnerabilities",
+      "rank": 8,
+      "angle": "A critical Cacti flaw lets an unauthenticated attacker mint a permanent admin account on certain nginx/PHP-FPM setups, affecting versions 1.2.0 through 1.2.31."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "publishedAt": "2026-12-28T19:59:35.000Z",
+      "excerpt": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks"
+      ],
+      "cves": [],
+      "id": "s1"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "University of Arizona delays classes after cyberattack",
+      "url": "https://therecord.media/arizona-cyberattack-university-ai",
+      "publishedAt": "2026-12-28T19:15:00.000Z",
+      "excerpt": "A cyberattack forced the University of Arizona to shut down most campus systems and delay winter classes.",
+      "canonicalUrl": "https://therecord.media/arizona-cyberattack-university-ai",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/arizona-cyberattack-university-ai"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+      "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+      "publishedAt": "2026-12-28T17:15:00.000Z",
+      "excerpt": "The fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.",
+      "canonicalUrl": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/cyberattack-targets-hamburg-hacker-conference"
+      ],
+      "cves": [],
+      "id": "s4"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "publishedAt": "2026-12-28T17:00:39.000Z",
+      "excerpt": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.",
+      "canonicalUrl": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+      ],
+      "cves": [],
+      "id": "s5"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "publishedAt": "2026-12-28T16:27:40.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"",
+      "canonicalUrl": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "publishedAt": "2026-12-28T16:04:50.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are",
+      "canonicalUrl": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "publishedAt": "2026-12-28T15:47:05.000Z",
+      "excerpt": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security",
+      "canonicalUrl": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html"
+      ],
+      "cves": [],
+      "id": "s10"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "publishedAt": "2026-12-28T15:45:22.000Z",
+      "excerpt": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach"
+      ],
+      "cves": [],
+      "id": "s11"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "publishedAt": "2026-12-28T15:23:54.000Z",
+      "excerpt": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash"
+      ],
+      "cves": [],
+      "id": "s12"
+    },
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "Abuse With RMMs: The Needle in a Haystack",
+      "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
+      "publishedAt": "2026-12-28T15:00:14.000Z",
+      "excerpt": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting"
+      ],
+      "cves": [],
+      "id": "s13"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+      "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "publishedAt": "2026-12-28T14:45:00.000Z",
+      "excerpt": "A prominent French law firm whose clients have included Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident.",
+      "canonicalUrl": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/france-cyberattack-ransomware-anubis"
+      ],
+      "cves": [],
+      "id": "s14"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft to disable Exchange Online basic auth by default in January",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "publishedAt": "2026-12-28T14:39:18.000Z",
+      "excerpt": "Microsoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january"
+      ],
+      "cves": [],
+      "id": "s15"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Re-Evaluating the Cyber Crystal Ball: Did 2026 Live Up to Expectations?",
+      "url": "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation",
+      "publishedAt": "2026-12-28T14:00:00.000Z",
+      "excerpt": "A year after Dark Reading’s 2026 prediction roundup, the results show which cybersecurity trends accelerated, which stalled, and where AI changed the story without rewriting the fundamentals.",
+      "canonicalUrl": "https://darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Microsoft Teams now lets admins block custom file extensions",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+      "publishedAt": "2026-12-28T13:28:56.000Z",
+      "excerpt": "Microsoft Teams now lets administrators modify the list of file extensions commonly associated with security threats to meet their company's security requirements. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions"
+      ],
+      "cves": [],
+      "id": "s17"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Academic publishing giant Springer Nature hit by cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+      "publishedAt": "2026-12-28T12:23:41.000Z",
+      "excerpt": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack"
+      ],
+      "cves": [],
+      "id": "s18"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+      "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+      "publishedAt": "2026-12-28T12:15:22.000Z",
+      "excerpt": "An intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories. The post Mistral AI Discloses Security Breach Affecting Vibe Users appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users"
+      ],
+      "cves": [],
+      "id": "s19"
+    },
+    {
+      "sourceId": "securelist",
+      "sourceKind": "rss",
+      "title": "What happens after infection? A look at common C2 communication methods",
+      "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/",
+      "publishedAt": "2026-12-28T11:00:16.000Z",
+      "excerpt": "Kaspersky experts looked at how malware talks to C2 servers, from common methods to rare ones: proxies, beaconing, LOLC2, and dead drop resolvers. We explain how these methods are used in real attacks and how to detect them with KATA.",
+      "canonicalUrl": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579"
+      ],
+      "cves": [],
+      "id": "s21"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+      "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+      "publishedAt": "2026-12-28T09:57:23.000Z",
+      "excerpt": "The company said “limited information” about some customers was accessed and that affected users were told by email. The post UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack"
+      ],
+      "cves": [],
+      "id": "s22"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Blackboard Breach Triggers Global Learning Platform Outage",
+      "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+      "publishedAt": "2026-12-28T09:04:53.000Z",
+      "excerpt": "The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud. The post Blackboard Breach Triggers Global Learning Platform Outage appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/blackboard-breach-triggers-global-learning-platform-outage",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/blackboard-breach-triggers-global-learning-platform-outage"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+      "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/",
+      "publishedAt": "2026-12-28T07:50:08.000Z",
+      "excerpt": "The court said the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. The post Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns"
+      ],
+      "cves": [],
+      "id": "s24"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+      "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+      "publishedAt": "2026-12-28T05:41:08.000Z",
+      "excerpt": "Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces. The post Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026"
+      ],
+      "cves": [],
+      "id": "s27"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "publishedAt": "2026-12-28T04:34:56.000Z",
+      "excerpt": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe,",
+      "canonicalUrl": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+      ],
+      "cves": [],
+      "id": "s28"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "publishedAt": "2026-12-28T03:04:29.000Z",
+      "excerpt": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the",
+      "canonicalUrl": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-160591",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "Vim is an open source, command line text editor. Prior to 9.2.1608, a key code (t_xx or a <key> name) can be set from a modeline or in the sandbox, even with 'modelinestrict', so a crafted file can turn the responses the terminal sends by itself into key presses and execute commands when the file is opened.",
+            "cvss": {
+              "version": "4.0",
+              "score": 8.5,
+              "severity": "HIGH",
+              "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "1ac3178b-115c-4b7b-8719-4d2aa83a04a2",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-78"
+            ],
+            "published": "2026-12-27T20:19:40.590",
+            "lastModified": "2026-12-27T20:19:40.590",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://github.com/vim/vim/commit/d94aed75ce6b32b93d5f76e8a748ae1fd93ef268",
+                "source": "1ac3178b-115c-4b7b-8719-4d2aa83a04a2",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh",
+                "source": "1ac3178b-115c-4b7b-8719-4d2aa83a04a2",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.28",
+              "dateReleased": "2026-12-28T18:50:03.3861Z",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-139968%2CCVE-2026-152654%2CCVE-2026-155261%2CCVE-2026-160591",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160591",
+              "retrievedAt": "2026-12-28T21:34:00.135Z"
+            }
+          }
+        }
+      ],
+      "id": "s31"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 12378,
+    "outputTokens": 6657,
+    "estimatedCostUsd": 0.0036004640000000003
+  }
+}
