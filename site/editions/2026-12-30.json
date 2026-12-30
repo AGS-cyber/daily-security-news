@@ -1,0 +1,1206 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T18:31:49.228Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-30T18:31:49.228Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [
+    {
+      "sourceId": "darkreading",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "publishedAt": "2027-02-09T16:00:00.000Z",
+      "reason": "future_event",
+      "observedAt": "2026-12-30T18:31:49.228Z"
+    }
+  ],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 229,
+    "deduped": 228,
+    "published": 28
+  },
+  "mode": "article",
+  "headline": "NetScaler mass exploitation anchors a KEV-heavy day",
+  "standfirst": "A mass campaign against Citrix NetScaler, four CISA KEV additions, reported attacks on ByteDance's UI-TARS agent and emergency PaperCut fixes fill the actively exploited file. A long-lived glibc root escalation and UniFi OS patches sit behind them, while Oscar Health and the Apache Software Foundation disclosed breaches.",
+  "bodyMarkdown": "## Actively exploited\n\nA mass exploitation campaign targeted CVE-2026-19490, a Citrix NetScaler authentication bypass, scanning 9,337 endpoints across 69 countries [[s4]]. The flaw is rated 9.3 Critical under CVSS 4.0 and is a CWE-288 alternate-path authentication issue. CISA's KEV catalog confirms active exploitation, and its required action directs agencies to apply vendor mitigations under risk-based guidance—not a universal deadline.\n\nCISA also added four actively exploited flaws to KEV, affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors and Nu.Validator [[s20]]. The only one named in the excerpt is CVE-2020-15175, a GLPI files-or-directories exposure issue. The excerpt gives it a CVSS score of 7.4, while NVD enrichment records 9.1 Critical; the supplied material leaves that discrepancy unresolved. The item's title links the additions to a W3C breach, but the excerpt does not explain that connection.\n\nByteDance's open-source UI-TARS agent is reported under attack via CVE-2026-81735, a 10.0 Critical command-execution flaw [[s27]]. The issue is severe in design: certain MCP server entry points passed no authentication middleware, and a default listen address of `::` exposed the commands server's `run_command` tool to unauthenticated clients that could reach the port, allowing arbitrary commands as the server user; the filesystem server's read and write tools were exposed on the same terms. The fix changed the default listen address to 127.0.0.1 in a commit, while the package version stayed at 1.2.4, making the commit—not a release—the boundary. CISA KEV does not list this CVE, but the story explicitly reports exploitation; Analysis: KEV absence does not contradict that reporting.\n\nPaperCut issued emergency updates for seven flaws in its NG and MF print-management software, some already exploited against internet-exposed servers [[s25]]. No CVE identifiers or severity ratings for that set were supplied.\n\n## Vulnerabilities\n\nA 26-year-old local privilege-escalation flaw in the GNU C Library (glibc) lets unprivileged local attackers gain root on default installations of major Linux distributions [[s11]]. No CVE identifier, severity score or affected-version list was supplied; the described prerequisite is local access, and no remote exploitation is described.\n\nUbiquiti released updates for 10 flaws in UniFi OS, including critical and high-severity issues on routers, gateways and firewalls [[s5]]. The named flaw, CVE-2026-162355, is rated 9.6 Critical; NVD describes external control of a file name or path, exploitable by an attacker with network access and low privileges, to obtain sensitive information that could be used for unauthorized changes to user accounts in an external directory. The headline and excerpt describe an authentication bypass among the critical issues, while the enriched entry for this CVE describes a path-control flaw with network and low-privilege prerequisites. No exploitation is reported, and the CVE is not in KEV.\n\n## Breaches\n\nOscar Health disclosed three separate incidents affecting 8.1 million people, with contact information, Social Security numbers and health insurance details stolen [[s14]]. The supplied summary does not identify a cause.\n\nThe Apache Software Foundation said an intruder reached internal systems, backups and credentials stored there through a public demo of its Apache Syncope identity-management software [[s21]]. According to the excerpt, the demo gave visitors administrator credentials; the supplied text does not detail the full scope.",
+  "selected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "publishedAt": "2026-12-30T15:18:58.000Z",
+      "excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by",
+      "canonicalUrl": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-19490",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Citrix",
+            "product": "NetScaler",
+            "vulnerabilityName": "Citrix NetScaler Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "dateAdded": "2026-09-09",
+            "shortDescription": "Citrix NetScaler ADC and NetScaler Gateway contain an authentication-bypass vulnerability involving an alternate path or channel. When the NetScaler appliance is configured as an AAA virtual server or as a Gateway (SSL VPN, ICA Proxy, CVPN, or RDP Proxy), an unauthenticated remote threat actor may be able to bypass authentication.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-09-12",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://support.citrix.com/external/article/CTX696939/netscaler-adc-and-netscaler-gateway-secu.html ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-19490",
+            "cwes": [
+              "CWE-288"
+            ]
+          },
+          "nvd": {
+            "description": "Vulnerability in NetScaler ADC and NetScaler Gateway.\n\nThis issue affects ADC: from 14.1 through 73.32 and from 13.1 through 63.21; Gateway: from 14.1 through 73.32 and from 13.1 through 63.21.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "50a63c94-1ea7-4568-8c11-eb79e7c5a2b5",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-288"
+            ],
+            "published": "2026-08-19T13:17:45.000",
+            "lastModified": "2026-10-26T13:10:00.140",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696939",
+                "source": "50a63c94-1ea7-4568-8c11-eb79e7c5a2b5",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-19490",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_application_delivery_controller:*:*:*:*:fips:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2F90F173-E24C-4189-87FF-2157DBBECE4A",
+                "versionStartIncluding": "13.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "13.1-37.277"
+              },
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_application_delivery_controller:*:*:*:*:ndcpp:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "2CD7AEA1-F0D9-47E9-A4BF-6E72E2083934",
+                "versionStartIncluding": "13.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "13.1-37.277"
+              },
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_application_delivery_controller:*:*:*:*:-:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "07826E3F-A0BA-42DB-97DD-677E2F1E99B8",
+                "versionStartIncluding": "13.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "13.1-63.21"
+              },
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_application_delivery_controller:*:*:*:*:-:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "12664220-1266-43A3-A5B9-011E06C56A3E",
+                "versionStartIncluding": "14.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "14.1-73.32"
+              },
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_application_delivery_controller:*:*:*:*:fips:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "98857F06-6895-4454-A52D-E200D2109B19",
+                "versionStartIncluding": "14.1-66.68",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "14.1-73.32",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_gateway:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "0ACEC99D-8145-45D4-BFCC-ADC11999D2CF",
+                "versionStartIncluding": "13.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "13.1-63.21"
+              },
+              {
+                "criteria": "cpe:2.3:a:citrix:netscaler_gateway:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "45606A9C-06AF-4A4B-80B4-CB1A29230C85",
+                "versionStartIncluding": "14.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "14.1-73.32"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        }
+      ],
+      "id": "s4",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "Mass exploitation of a critical Citrix NetScaler authentication bypass has scanned thousands of endpoints across 69 countries, and CISA KEV confirms active exploitation."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "publishedAt": "2026-12-30T05:18:45.000Z",
+      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external",
+      "canonicalUrl": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2020-15175",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "GLPI Project / Teclib",
+            "product": "GLPI",
+            "vulnerabilityName": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+            "dateAdded": "2026-12-29",
+            "shortDescription": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-01",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp ; https://www.glpi-project.org/en/glpi-9-5-2; https://github.com/glpi-project/glpi/security ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+            "cwes": [
+              "CWE-552"
+            ]
+          },
+          "nvd": {
+            "description": "In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. An attacker would be able to get the Administrators session token and use that to authenticate. The issue is patched in version 9.5.2.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.1,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            },
+            "cwes": [
+              "CWE-552"
+            ],
+            "published": "2020-10-07T19:15:12.627",
+            "lastModified": "2026-12-30T05:19:33.273",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Patch",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Third Party Advisory",
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:glpi-project:glpi:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C61ED1EB-1336-4D4B-AC36-DB49FD43A408",
+                "versionStartIncluding": "0.70",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.5.2"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        }
+      ],
+      "id": "s20",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "CISA added four actively exploited flaws affecting GLPI, pluginsGLPI, CAREL and Nu.Validator to KEV, tying the alerts to the W3C breach."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "publishedAt": "2026-12-29T19:17:32.000Z",
+      "excerpt": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-81735",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "startServer.ts in the mcp-http-server package of UI-TARS-desktop defaulted its listen address to '::' when no host was given, so startSseAndStreamableHttpMcpServer bound the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional: middlewares are applied only when a caller supplies them. The @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem entry points call startSseAndStreamableHttpMcpServer with a host and port alone and pass no middleware, so neither server required a credential. The commands server exposes a run_command tool that hands its caller-supplied command string to promisify(child_process.exec), so any unauthenticated client able to reach the port could run arbitrary commands as the user running the server, and the filesystem server exposed its file read and write tools on the same terms. The listen default became 127.0.0.1 in commit c2ad42e3eb9b27830db41a3e6f51ca7179d9b168; the package version stayed at 1.2.4 across that change, so the boundary is the commit rather than a release.",
+            "cvss": {
+              "version": "4.0",
+              "score": 10,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "disclosure@vulncheck.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-306"
+            ],
+            "published": "2026-08-27T17:21:03.677",
+            "lastModified": "2026-09-23T17:17:43.500",
+            "vulnStatus": "Deferred",
+            "references": [
+              {
+                "url": "https://github.com/bytedance/UI-TARS-desktop",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/bytedance/UI-TARS-desktop/blob/e9f3387288da4af2ad99972da2ac916cdabce093/packages/agent-infra/mcp-http-server/src/startServer.ts#L263",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              },
+              {
+                "url": "https://github.com/bytedance/UI-TARS-desktop/pull/1918",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              },
+              {
+                "url": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution",
+                "source": "disclosure@vulncheck.com",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "bleepingcomputer",
+                "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-81735",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        }
+      ],
+      "id": "s27",
+      "section": "exploited",
+      "rank": 3,
+      "angle": "A critical remote code execution bug in ByteDance's UI-TARS AI agent is being exploited to run commands without authentication."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+      "publishedAt": "2026-12-29T20:36:45.000Z",
+      "excerpt": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks"
+      ],
+      "cves": [],
+      "id": "s25",
+      "section": "exploited",
+      "rank": 4,
+      "angle": "PaperCut issued emergency fixes for seven flaws in NG and MF print management software, with some already exploited against internet-exposed servers."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+      "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+      "publishedAt": "2026-12-30T12:51:52.000Z",
+      "excerpt": "A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros"
+      ],
+      "cves": [],
+      "id": "s11",
+      "section": "vulnerabilities",
+      "rank": 5,
+      "angle": "A 26-year-old glibc local privilege escalation flaw can give unprivileged attackers root on default installations of major Linux distributions."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "publishedAt": "2026-12-30T15:07:26.000Z",
+      "excerpt": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the",
+      "canonicalUrl": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-162355",
+          "knownExploited": false,
+          "kev": null,
+          "nvd": {
+            "description": "A malicious actor with access to the network and low privileges could exploit an External Control of File Name or Path vulnerability found in UniFi OS to obtain sensitive information that could be used to make unauthorized changes to user accounts in an external directory.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.6,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+              "source": "fe490ce8-0395-4072-90d8-2707e1bdf984",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-73"
+            ],
+            "published": "2026-12-30T09:18:21.523",
+            "lastModified": "2026-12-30T17:18:16.157",
+            "vulnStatus": "Received",
+            "references": [
+              {
+                "url": "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6",
+                "source": "fe490ce8-0395-4072-90d8-2707e1bdf984",
+                "tags": []
+              }
+            ],
+            "affectedConfigurations": []
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "not_found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162355",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        }
+      ],
+      "id": "s5",
+      "section": "vulnerabilities",
+      "rank": 6,
+      "angle": "Ubiquiti patched a critical UniFi OS authentication bypass and nine other flaws in routers, gateways and firewalls."
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Oscar Health Data Breaches Impact 8.1 Million People",
+      "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+      "publishedAt": "2026-12-30T09:06:43.000Z",
+      "excerpt": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents. The post Oscar Health Data Breaches Impact 8.1 Million People appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/oscar-health-data-breach-impacts-8-1-million-people",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/oscar-health-data-breach-impacts-8-1-million-people"
+      ],
+      "cves": [],
+      "id": "s14",
+      "section": "breaches",
+      "rank": 7,
+      "angle": "Oscar Health disclosed three separate incidents exposing contact information, Social Security numbers and insurance details for 8.1 million people."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "publishedAt": "2026-12-30T02:38:42.000Z",
+      "excerpt": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for",
+      "canonicalUrl": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+      ],
+      "cves": [],
+      "id": "s21",
+      "section": "breaches",
+      "rank": 8,
+      "angle": "Apache Software Foundation attackers reached internal systems, backups and credentials through a public Apache Syncope demo."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "publishedAt": "2026-12-30T17:34:33.000Z",
+      "excerpt": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities"
+      ],
+      "cves": [],
+      "id": "s1"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "publishedAt": "2026-12-30T16:31:42.000Z",
+      "excerpt": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "publishedAt": "2026-12-30T15:26:18.000Z",
+      "excerpt": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes"
+      ],
+      "cves": [],
+      "id": "s3"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "publishedAt": "2026-12-30T14:00:00.000Z",
+      "excerpt": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+      "canonicalUrl": "https://darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation"
+      ],
+      "cves": [],
+      "id": "s6"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Apache Software Foundation discloses breach, resets credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+      "publishedAt": "2026-12-30T13:58:29.000Z",
+      "excerpt": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Slovakia confirms cyberattack on government systems",
+      "url": "https://therecord.media/slovakia-cyberattack-government-office",
+      "publishedAt": "2026-12-30T13:15:00.000Z",
+      "excerpt": "Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack.",
+      "canonicalUrl": "https://therecord.media/slovakia-cyberattack-government-office",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/slovakia-cyberattack-government-office"
+      ],
+      "cves": [],
+      "id": "s8"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Webinar: Why protecting passwords is no longer enough",
+      "url": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/",
+      "publishedAt": "2026-12-30T13:10:18.000Z",
+      "excerpt": "Attackers don't always need to steal passwords to compromise corporate accounts. Join BleepingComputer and Nord Security for a live webinar exploring browser-based attacks and the security blind spots they expose. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+      "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+      "publishedAt": "2026-12-30T13:00:00.000Z",
+      "excerpt": "A hacker used autonomous artificial intelligence to scan Uzbekistan’s internet infrastructure and reportedly gained access to dozens of systems in approximately 16 hours, according to new research.",
+      "canonicalUrl": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan"
+      ],
+      "cves": [],
+      "id": "s10"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "publishedAt": "2026-12-30T11:42:48.000Z",
+      "excerpt": "Cybersecurity researchers have disclosed a new macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater and can harvest a wide range of data from compromised Macs. According to Jamf Threat Labs, the malware can steal browser passwords, cryptocurrency wallet data, and credentials for artificial intelligence (AI) coding tools, including Claude Code, Codex, and",
+      "canonicalUrl": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+      ],
+      "cves": [],
+      "id": "s12"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+      "publishedAt": "2026-12-30T09:16:32.000Z",
+      "excerpt": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn't steal any customer funds. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers"
+      ],
+      "cves": [],
+      "id": "s13"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+      "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+      "publishedAt": "2026-12-30T09:03:21.000Z",
+      "excerpt": "Four December cyberattacks, two of them believed to be AI-assisted, disrupted state services and exposed personal information. The post Wyoming Becomes Fourth State to Declare Cyber Emergency in December appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december"
+      ],
+      "cves": [],
+      "id": "s15"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "publishedAt": "2026-12-30T08:22:42.000Z",
+      "excerpt": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+      "publishedAt": "2026-12-30T08:14:11.000Z",
+      "excerpt": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls"
+      ],
+      "cves": [],
+      "id": "s17"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+      "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "publishedAt": "2026-12-30T07:57:59.000Z",
+      "excerpt": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers,",
+      "canonicalUrl": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+      ],
+      "cves": [],
+      "id": "s18"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+      "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+      "publishedAt": "2026-12-30T07:23:20.000Z",
+      "excerpt": "ezTaxReturn provides online services for preparing and filing federal and state tax returns. The post ezTaxReturn Data Breach Impacts 2.6 Million People appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people"
+      ],
+      "cves": [],
+      "id": "s19"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
+      "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
+      "publishedAt": "2026-12-30T02:00:00.000Z",
+      "excerpt": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
+      "canonicalUrl": "https://darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
+      ],
+      "cves": [],
+      "id": "s22"
+    },
+    {
+      "sourceId": "krebs",
+      "sourceKind": "rss",
+      "title": "Happy 17th Birthday to KrebsOnSecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "publishedAt": "2026-12-29T23:17:21.000Z",
+      "excerpt": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of eyeballs in 2026. So thank you for your readership -- long-timers, newcomers and drive-by critics alike.",
+      "canonicalUrl": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Wyoming latest state to declare state of emergency after series of cyber intrusions",
+      "url": "https://therecord.media/wyoming-state-government-cyberattacks",
+      "publishedAt": "2026-12-29T21:19:00.000Z",
+      "excerpt": "The director of Wyoming's Department of Enterprise Technology Service said the state had “experienced a series of separate, similarly styled cyberattacks targeting state websites and infrastructure.”",
+      "canonicalUrl": "https://therecord.media/wyoming-state-government-cyberattacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/wyoming-state-government-cyberattacks"
+      ],
+      "cves": [],
+      "id": "s24"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Sony notifies players their data may be used for AI training, months after changing privacy policy",
+      "url": "https://therecord.media/playstation-privacy-policy-ai",
+      "publishedAt": "2026-12-29T19:45:00.000Z",
+      "excerpt": "Sony quietly changed its privacy policy in September to state that it can use PlayStation customers’ personal data to train artificial intelligence.",
+      "canonicalUrl": "https://therecord.media/playstation-privacy-policy-ai",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/playstation-privacy-policy-ai"
+      ],
+      "cves": [],
+      "id": "s26"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-29T12:00:00.000Z",
+      "excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2020-15175",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "GLPI Project / Teclib",
+            "product": "GLPI",
+            "vulnerabilityName": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+            "dateAdded": "2026-12-29",
+            "shortDescription": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-01",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp ; https://www.glpi-project.org/en/glpi-9-5-2; https://github.com/glpi-project/glpi/security ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+            "cwes": [
+              "CWE-552"
+            ]
+          },
+          "nvd": {
+            "description": "In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. An attacker would be able to get the Administrators session token and use that to authenticate. The issue is patched in version 9.5.2.",
+            "cvss": {
+              "version": "3.1",
+              "score": 9.1,
+              "severity": "CRITICAL",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            },
+            "cwes": [
+              "CWE-552"
+            ],
+            "published": "2020-10-07T19:15:12.627",
+            "lastModified": "2026-12-30T05:19:33.273",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Patch",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Third Party Advisory",
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:glpi-project:glpi:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C61ED1EB-1336-4D4B-AC36-DB49FD43A408",
+                "versionStartIncluding": "0.70",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.5.2"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-149358",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "CAREL",
+            "product": "boss Supervisors",
+            "vulnerabilityName": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+            "dateAdded": "2026-12-29",
+            "shortDescription": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-01",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://cmslr.carel.com/documents/d/global/202673_security_advisory ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+            "cwes": [
+              "CWE-1391"
+            ]
+          },
+          "nvd": null,
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "not_found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-52728",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "pluginsGLPI",
+            "product": "GenericObject",
+            "vulnerabilityName": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+            "dateAdded": "2026-12-29",
+            "shortDescription": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-01",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+            "cwes": [
+              "CWE-78",
+              "CWE-94"
+            ]
+          },
+          "nvd": {
+            "description": "GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.",
+            "cvss": {
+              "version": "4.0",
+              "score": 8.9,
+              "severity": "HIGH",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-78",
+              "CWE-94"
+            ],
+            "published": "2026-12-23T19:18:30.897",
+            "lastModified": "2026-12-30T05:19:38.957",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://github.com/pluginsGLPI/genericobject/blob/2.14.15/CHANGELOG.md",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/pluginsGLPI/genericobject/commit/0da1bdac3a087d1562863936b8886f4bcaea51c6",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Patch"
+                ]
+              },
+              {
+                "url": "https://github.com/pluginsGLPI/genericobject/releases/tag/2.14.15",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Release Notes"
+                ]
+              },
+              {
+                "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+                "source": "security-advisories@github.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52728",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:glpi-project:genericobject:*:*:*:*:*:glpi:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "594B9EC8-ACC6-4E1A-8891-924234B5724D",
+                "versionStartIncluding": "2.12.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.14.15"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.30",
+              "dateReleased": "2026-12-30T15:51:05.4745Z",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-19490%2CCVE-2026-162355%2CCVE-2020-15175%2CCVE-2026-81735%2CCVE-2026-149358%2CCVE-2026-52728",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+              "retrievedAt": "2026-12-30T18:31:49.228Z"
+            }
+          }
+        }
+      ],
+      "id": "s28"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 11577,
+    "outputTokens": 8573,
+    "estimatedCostUsd": 0.004024804
+  }
+}
