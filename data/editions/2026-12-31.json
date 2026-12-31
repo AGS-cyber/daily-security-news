@@ -1,0 +1,1566 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T18:52:08.582Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2026-12-31T18:52:08.582Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [
+    {
+      "sourceId": "darkreading",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "publishedAt": "2027-02-09T16:00:00.000Z",
+      "reason": "future_event",
+      "observedAt": "2026-12-31T18:52:08.582Z"
+    }
+  ],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 229,
+    "deduped": 229,
+    "published": 29
+  },
+  "mode": "article",
+  "headline": "CISA adds exploited Trellix, VMware, PaperCut and HaloPSA flaws",
+  "standfirst": "CISA's KEV catalog absorbed an eight-flaw batch spanning Trellix, VMware and PaperCut, plus a critical HaloPSA authentication bypass, while breach disclosures and service shutdowns dominated the rest of the day.",
+  "bodyMarkdown": "## Actively exploited\n\nCISA added eight flaws affecting Trellix HX Console, Broadcom VMware vCenter and PaperCut NG/MF to its KEV catalog on evidence of active exploitation [[s18]]. Supplied enrichment covers one of the eight: CVE-2026-107101, a CVSS 4.0 9.2 Critical authentication bypass by spoofing in HX 10.0.5, mapped to CWE-290. NVD describes host header injection that leads to an attacker gaining protected information; CISA's entry calls for mitigations under vendor instructions and BOD 26-04, with a federal remediation deadline. The other seven flaws are not detailed in the supplied material.\n\nA separate KEV addition covers CVE-2026-160777 in Halo Service Solutions HaloPSA, a CVSS 4.0 9.3 Critical authentication bypass using an alternate path or channel [[s11]]. NVD describes abuse of the `/api/Tickets` endpoint: setting the Slack import flags `_isimport` and `_importtype` to `slack` causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested `extra_actions`, including asset records with caller-defined custom fields whose `sqllookup` value runs arbitrary SQL as the HaloPSA database login—allowing creation of an Administrator API application, administrator password resets and ticket deletion. Affected builds are before 2.250.115 and beta builds before 2.264.9. CISA again points to BOD 26-04 mitigations and a federal deadline. Both enriched CVEs are marked as known exploited; ransomware campaign use is listed as unknown.\n\n## Breaches\n\nZeroTier disclosed a breach involving unauthorized access to its systems through a suspected zero-day in its Legacy Central platform [[s3]]. The company says the intrusion targeted its internal network, databases, limited billing data and potentially code repositories, and it is urging users to recreate networks.\n\nFrance took its tax website offline and suspended driver's-license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning of an unprecedented wave of attacks disrupting public services [[s8]].\n\nThe Inception extortion gang published stolen Vail Resorts data, leaving nearly 9 million email addresses leaked from systems covering 8.9 million guests [[s2]].\n\nAt least 18 banks in six European countries have restricted online services in recent weeks—some after security breaches, others as a precaution—amid concerns that AI-enabled attacks could cause widespread disruption to the financial sector [[s13]]. Analysis: these breach items are separate in the supplied evidence, and no shared actor or cause is established.\n\n## Research\n\nHaloPSA's anonymous ticket-creation functionality was abused by an AI-assisted operation 24 days before details of Halo2Shell became public [[s24]]. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator to break into websites; the observed session made anonymous POST requests to `/api/`. The excerpt is truncated. This is separate from the KEV-listed CVE-2026-160777, and the supplied text does not establish that the same flaw is involved.\n\n## Vulnerabilities\n\nGitHub said it acted immediately on a potential security issue that could have allowed a threat actor to compromise certain Actions workflows, temporarily disrupting Actions [[s12]]. Its CTO described learning of the issue the previous night in a social media post. The flaw's details and exploitation status were not supplied, and no CVE was included. Analysis: the significance is that the code-hosting control plane is itself a supply-chain dependency, but the supplied account does not establish that any workflows were actually compromised.",
+  "selected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "publishedAt": "2026-12-31T08:48:35.000Z",
+      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An",
+      "canonicalUrl": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-107101",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Trellix",
+            "product": "Trellix HX Console",
+            "vulnerabilityName": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+            "dateAdded": "2026-12-30",
+            "shortDescription": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-02",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+            "cwes": [
+              "CWE-290"
+            ]
+          },
+          "nvd": {
+            "description": "An authentication bypass via host header injection vulnerability, exists in HX version 10.0.5. It leads to the attacker gaining the protected information.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.2,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "trellixpsirt@trellix.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-290"
+            ],
+            "published": "2026-12-14T20:18:33.380",
+            "lastModified": "2026-12-31T05:19:34.173",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.trellix.com/s/article/000015975",
+                "source": "trellixpsirt@trellix.com",
+                "tags": [
+                  "Permissions Required"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:o:trellix:endpoint_security_hx_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6A0D7AC6-2AD2-43FB-B378-19919E3D7DB0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": "10.0.5",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        }
+      ],
+      "id": "s18",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "CISA's eight-flaw KEV batch confirms active exploitation in Trellix HX Console, VMware vCenter and PaperCut NG/MF, with federal remediation due Jan. 2."
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedAt": "2026-12-31T12:00:00.000Z",
+      "excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-160777",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Halo Service Solutions",
+            "product": "HaloPSA",
+            "vulnerabilityName": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "dateAdded": "2026-12-31",
+            "shortDescription": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-03",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306 ; https://www.usehalo.com/checking-for-a-halo2shell-exploit ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+            "cwes": [
+              "CWE-288"
+            ]
+          },
+          "nvd": {
+            "description": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "disclosure@vulncheck.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-288"
+            ],
+            "published": "2026-12-28T22:19:27.153",
+            "lastModified": "2026-12-31T18:31:45.340",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://blog.previdian.com/halo2shell-halopsa/",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/MSPNightmare/CVEs/tree/main/0-Days/Halo/Halo2Shell",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Exploit",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Exploit",
+                  "Mitigation",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Exploit",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Third Party Advisory",
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:usehalo:halopsa:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "09C99C4B-4F00-4975-9F8E-780CB4803D54",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.250.115"
+              },
+              {
+                "criteria": "cpe:2.3:a:usehalo:halopsa:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B2350D19-85E3-472B-8319-3CB979824311",
+                "versionStartIncluding": "2.251.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.264.9"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        }
+      ],
+      "id": "s11",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "A critical unauthenticated HaloPSA authentication bypass is now in KEV, giving HaloPSA administrators a Jan. 3 federal mitigation deadline."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "publishedAt": "2026-12-31T15:17:26.000Z",
+      "excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In",
+      "canonicalUrl": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+      ],
+      "cves": [],
+      "id": "s3",
+      "section": "breaches",
+      "rank": 3,
+      "angle": "ZeroTier is urging users to recreate networks after a suspected zero-day breach reached internal systems, databases and potentially code repositories."
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "publishedAt": "2026-12-31T14:15:00.000Z",
+      "excerpt": "The French government took its tax website offline and suspended driver’s license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning that an unprecedented wave of cyberattacks is disrupting public services.",
+      "canonicalUrl": "https://therecord.media/france-cyberattacks-website-offline",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/france-cyberattacks-website-offline"
+      ],
+      "cves": [],
+      "id": "s8",
+      "section": "breaches",
+      "rank": 4,
+      "angle": "A confirmed intrusion has forced France to take tax and driver's-license services offline as the government warns of an unprecedented attack wave."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "publishedAt": "2026-12-31T15:49:47.000Z",
+      "excerpt": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests"
+      ],
+      "cves": [],
+      "id": "s2",
+      "section": "breaches",
+      "rank": 5,
+      "angle": "The Inception extortion gang's publication of data tied to 8.9 million Vail Resorts guests turns the breach into a mass email exposure event."
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "European banks shut off online services as cyberattacks surge",
+      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "publishedAt": "2026-12-31T11:00:00.000Z",
+      "excerpt": "At least 18 banks in six European countries have restricted their online services over the past two weeks — some after security breaches, others as a precaution — amid growing concerns that AI-enabled cyberattacks could cause widespread disruption to the financial sector.",
+      "canonicalUrl": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/european-banks-shut-online-services-amid-ai-fears"
+      ],
+      "cves": [],
+      "id": "s13",
+      "section": "breaches",
+      "rank": 6,
+      "angle": "At least 18 banks in six European countries are restricting online services, showing how attack fears are already disrupting financial operations."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "publishedAt": "2026-12-31T01:14:13.000Z",
+      "excerpt": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/",
+      "canonicalUrl": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+      ],
+      "cves": [],
+      "id": "s24",
+      "section": "research",
+      "rank": 7,
+      "angle": "HaloPSA's anonymous ticket API was abused by an AI-assisted operation weeks before Halo2Shell disclosure, highlighting pre-disclosure attack activity."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "publishedAt": "2026-12-31T11:54:01.000Z",
+      "excerpt": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows,\" Vladimir Fedorov, GitHub's Chief Technology Officer, said in an X post. \"We took",
+      "canonicalUrl": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+      ],
+      "cves": [],
+      "id": "s12",
+      "section": "vulnerabilities",
+      "rank": 8,
+      "angle": "GitHub's emergency fix for a flaw that could compromise Actions workflows shows how quickly a code-hosting control plane becomes supply-chain risk."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "publishedAt": "2026-12-31T16:14:11.000Z",
+      "excerpt": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach"
+      ],
+      "cves": [],
+      "id": "s1"
+    },
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+      "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+      "publishedAt": "2026-12-31T15:00:31.000Z",
+      "excerpt": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting"
+      ],
+      "cves": [],
+      "id": "s4"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "publishedAt": "2026-12-31T14:45:30.000Z",
+      "excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts"
+      ],
+      "cves": [],
+      "id": "s5"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+      "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "publishedAt": "2026-12-31T14:37:00.000Z",
+      "excerpt": "The company said it received the demand on December 30 and was investigating whether the attack was linked to a breach disclosed earlier this month, when a ransomware group claimed to have stolen data from four major Italian luxury brands.",
+      "canonicalUrl": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom"
+      ],
+      "cves": [],
+      "id": "s6"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+      "publishedAt": "2026-12-31T14:30:54.000Z",
+      "canonicalUrl": "https://darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security"
+      ],
+      "cves": [],
+      "id": "s7"
+    },
+    {
+      "sourceId": "darkreading",
+      "sourceKind": "rss",
+      "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+      "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+      "publishedAt": "2026-12-31T14:00:00.000Z",
+      "excerpt": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+      "canonicalUrl": "https://darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026"
+      ],
+      "cves": [],
+      "id": "s9"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+      "url": "https://therecord.media/spain-football-rfef-cyberattack",
+      "publishedAt": "2026-12-31T13:15:00.000Z",
+      "excerpt": "Spain’s national soccer federation disclosed a cyberattack that affected the digital platform used to register players and issue licenses.",
+      "canonicalUrl": "https://therecord.media/spain-football-rfef-cyberattack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/spain-football-rfef-cyberattack"
+      ],
+      "cves": [],
+      "id": "s10"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "publishedAt": "2026-12-31T10:47:21.000Z",
+      "excerpt": "Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor"
+      ],
+      "cves": [],
+      "id": "s14"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+      "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+      "publishedAt": "2026-12-31T10:30:44.000Z",
+      "excerpt": "CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-149566",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Broadcom",
+            "product": "VMware vCenter",
+            "vulnerabilityName": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+            "dateAdded": "2026-12-30",
+            "shortDescription": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-02",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+            "cwes": [
+              "CWE-78"
+            ]
+          },
+          "nvd": {
+            "description": "VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and administrative privileges may be able to run arbitrary commands on vCenter.\nVMware vCenter 9.1.x.x: fixed in 9.1.2.0100\nVMware vCenter 9.0.x.x: affected (see advisory for remediation)\nVMware vCenter 8.0: fixed in 8.0 U3n\nVMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)\nVMware Telco Cloud Infrastructure (vCenter) 3.0: affected (see advisory for remediation)",
+            "cvss": {
+              "version": "3.1",
+              "score": 7.2,
+              "severity": "HIGH",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+              "source": "security@vmware.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-78"
+            ],
+            "published": "2026-12-17T17:20:29.443",
+            "lastModified": "2026-12-31T05:19:36.260",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+                "source": "security@vmware.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A2D6BAD1-7D15-41F2-9034-BC608ED27A0C",
+                "versionStartIncluding": "9.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.0.2.0400"
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8ABE4F74-21C2-4946-8797-18FEF1AA319C",
+                "versionStartIncluding": "9.1",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "9.1.2.0100"
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:cloud_foundation:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "31A7BB38-3238-413E-9736-F1A165D40867",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vsphere_foundation:-:*:*:*:*:*:*:*",
+                "vulnerable": false,
+                "matchCriteriaId": "03AD0AB7-45A3-4DC7-923D-1166346EEA12",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:-:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "CC974CA1-88D3-42E4-BF1F-28870F8171B5",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "EFE63984-F69B-4593-9AEC-D179D6D98B08",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "34D1F3B3-8E3F-4E4D-8EE6-2F593663B5CC",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "16F3D992-9F48-4604-9AAF-DC2D1CE98BE2",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "C745A7E6-4760-48CD-B7C4-1C2C20217F21",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A5522514-8ED9-45DB-9036-33FE40D77E7D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8C27C660-E917-4944-8B4C-41D9622B76D7",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "56CFB469-B3E6-4503-A47C-D18206D4D19A",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1d:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "67024A43-9E13-4F4E-B711-731792DA3840",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update1e:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "1188E9D6-53AD-40D0-8146-3728D071008D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "604F559F-1775-4F29-996E-9079B99345B6",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "61DC9400-5AEE-49AC-9925-0A96E32BD8C0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "98C1B77E-AB0E-4E8A-8294-2D3D230CDF9B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "8EC8BEF1-7908-46C0-841A-834778D1A863",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2d:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "89D5A7F9-3183-4EE7-828C-13BB9169E199",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2e:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9EB94E5F-9AFB-471C-887C-4C53B5169347",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update2f:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9D4A2CC5-A665-4629-891C-F23BBC192902",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D8C5E404-9A83-472C-AE97-25DAE332C327",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3a:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "78312C9E-4653-4C79-9886-A7A63DB98262",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3b:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "722B1899-0229-4BEA-94C4-1E475406E7AF",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3c:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "E1EA338E-4263-42A9-8E91-C3D91A7F8AD1",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3d:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "3EFDF451-E83B-4340-BF06-AA017B042841",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3e:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "20D28DF8-BAD2-4613-9325-A55B06FB1F21",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3g:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "FF925343-3889-46EC-87C5-82B8C3DC33ED",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3h:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D9BD9CEF-D37E-45AF-883F-120C32849E14",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3i:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "1D402845-1C50-40CE-BAA2-CDD5615B660D",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3j:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "9552133F-9C74-4368-857A-BAFA182BE8EA",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3k:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "73C27590-6F55-4752-8D82-DFEC5E3F3829",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:vcenter_server:8.0:update3m:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D4B7D3C7-4F20-4F06-A754-D1B89D70CF4B",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:cloud_foundation:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "A5274AFC-66BB-49C8-9A28-904945221B4F",
+                "versionStartIncluding": "5.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "5.2.5",
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:telco_cloud_infrastructure:3.0:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D11103A7-6AB5-4E78-BE11-BC2A04A09F19",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": null
+              },
+              {
+                "criteria": "cpe:2.3:a:vmware:telco_cloud_platform:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "320FDFEE-22D1-4650-B177-BF7B1E750D45",
+                "versionStartIncluding": "3.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": "5.2",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "securityweek",
+                "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        }
+      ],
+      "id": "s15"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+      "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+      "publishedAt": "2026-12-31T10:11:07.000Z",
+      "excerpt": "Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack"
+      ],
+      "cves": [],
+      "id": "s16"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "publishedAt": "2026-12-31T08:51:31.000Z",
+      "excerpt": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or",
+      "canonicalUrl": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+      ],
+      "cves": [],
+      "id": "s17"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+      "publishedAt": "2026-12-31T08:34:19.000Z",
+      "excerpt": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher",
+      "canonicalUrl": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+      ],
+      "cves": [],
+      "id": "s19"
+    },
+    {
+      "sourceId": "securityweek",
+      "sourceKind": "rss",
+      "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+      "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+      "publishedAt": "2026-12-31T08:33:19.000Z",
+      "excerpt": "Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 next. The post US Government Names Crypto Algorithms at Risk From AI Discoveries appeared first on SecurityWeek.",
+      "canonicalUrl": "https://securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries"
+      ],
+      "cves": [],
+      "id": "s20"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "publishedAt": "2026-12-31T08:15:23.000Z",
+      "excerpt": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened"
+      ],
+      "cves": [],
+      "id": "s21"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "publishedAt": "2026-12-31T02:17:50.000Z",
+      "excerpt": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two",
+      "canonicalUrl": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+      ],
+      "cves": [],
+      "id": "s22"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "publishedAt": "2026-12-31T01:18:44.000Z",
+      "excerpt": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications",
+      "canonicalUrl": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+      ],
+      "cves": [],
+      "id": "s23"
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "publishedAt": "2026-12-30T22:47:28.000Z",
+      "excerpt": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography"
+      ],
+      "cves": [],
+      "id": "s25"
+    },
+    {
+      "sourceId": "therecord",
+      "sourceKind": "rss",
+      "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+      "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "publishedAt": "2026-12-30T22:00:00.000Z",
+      "excerpt": "The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.",
+      "canonicalUrl": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"
+      ],
+      "cves": [],
+      "id": "s26"
+    },
+    {
+      "sourceId": "unit42",
+      "sourceKind": "rss",
+      "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+      "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+      "publishedAt": "2026-12-30T21:00:43.000Z",
+      "excerpt": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
+      "canonicalUrl": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails"
+      ],
+      "cves": [],
+      "id": "s27"
+    },
+    {
+      "sourceId": "microsoft-security",
+      "sourceKind": "rss",
+      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+      "publishedAt": "2026-12-30T21:00:00.000Z",
+      "excerpt": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog.",
+      "canonicalUrl": "https://microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks"
+      ],
+      "cves": [],
+      "id": "s28"
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "sourceKind": "rss",
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-30T12:00:00.000Z",
+      "excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console…",
+      "canonicalUrl": "https://cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-107101",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Trellix",
+            "product": "Trellix HX Console",
+            "vulnerabilityName": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+            "dateAdded": "2026-12-30",
+            "shortDescription": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-02",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+            "cwes": [
+              "CWE-290"
+            ]
+          },
+          "nvd": {
+            "description": "An authentication bypass via host header injection vulnerability, exists in HX version 10.0.5. It leads to the attacker gaining the protected information.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.2,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "trellixpsirt@trellix.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-290"
+            ],
+            "published": "2026-12-14T20:18:33.380",
+            "lastModified": "2026-12-31T05:19:34.173",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.trellix.com/s/article/000015975",
+                "source": "trellixpsirt@trellix.com",
+                "tags": [
+                  "Permissions Required"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:o:trellix:endpoint_security_hx_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6A0D7AC6-2AD2-43FB-B378-19919E3D7DB0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": "10.0.5",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-107105",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Trellix",
+            "product": "Trellix HX Console",
+            "vulnerabilityName": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "dateAdded": "2026-12-30",
+            "shortDescription": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-02",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.trellix.com/trust/information-security/security-advisory/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+            "cwes": [
+              "CWE-288"
+            ]
+          },
+          "nvd": {
+            "description": "An unauthenticated remote attacker with access to an HX Console 10.0.5, may send specially-crafted data to the HX console which bypasses all authorization controls across the application. This bypass enables uploading arbitrary files to the security content update directory with no restrictions.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.2,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "trellixpsirt@trellix.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-288"
+            ],
+            "published": "2026-12-14T20:18:33.527",
+            "lastModified": "2026-12-31T05:19:35.630",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.trellix.com/s/article/000015975",
+                "source": "trellixpsirt@trellix.com",
+                "tags": [
+                  "Permissions Required"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:o:trellix:endpoint_security_hx_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6A0D7AC6-2AD2-43FB-B378-19919E3D7DB0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": "10.0.5",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-13403",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Trellix",
+            "product": "Trellix HX Console",
+            "vulnerabilityName": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+            "dateAdded": "2026-12-30",
+            "shortDescription": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-02",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+            "cwes": [
+              "CWE-918"
+            ]
+          },
+          "nvd": {
+            "description": "An unauthenticated user executes arbitrary commands on the Trellix HX Console 10.0.5, it exposes a PDF generation endpoint and that can be accessed without authentication by supplying an arbitrary code query parameter which causes the server side request forgery.",
+            "cvss": {
+              "version": "4.0",
+              "score": 10,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "trellixpsirt@trellix.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-918"
+            ],
+            "published": "2026-12-14T20:18:34.073",
+            "lastModified": "2026-12-31T05:19:36.080",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://support.trellix.com/s/article/000015975",
+                "source": "trellixpsirt@trellix.com",
+                "tags": [
+                  "Permissions Required"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:o:trellix:endpoint_security_hx_server:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "6A0D7AC6-2AD2-43FB-B378-19919E3D7DB0",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": "10.0.5",
+                "versionEndExcluding": null
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        },
+        {
+          "id": "CVE-2026-94182",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "PaperCut",
+            "product": "PaperCut NG/MF",
+            "vulnerabilityName": "PaperCut NG/MF Weak Authentication Vulnerability",
+            "dateAdded": "2026-12-30",
+            "shortDescription": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-02",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+            "cwes": [
+              "CWE-1390"
+            ]
+          },
+          "nvd": {
+            "description": "A weak authentication vulnerability exists in PaperCut NG/MF’s XML-RPC system. Under some circumstances an attacker can obtain a valid token which may then be used to abuse restricted functionality.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "eb41dac7-0af8-4f84-9f6d-0272772514f4",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-1390"
+            ],
+            "published": "2026-12-10T05:20:13.563",
+            "lastModified": "2026-12-31T05:19:38.693",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+                "source": "eb41dac7-0af8-4f84-9f6d-0272772514f4",
+                "tags": [
+                  "Mitigation",
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-94182",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:papercut:papercut_mf:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "D0E97B3D-2195-4D3D-BB9E-33184EFED137",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "25.0.14"
+              },
+              {
+                "criteria": "cpe:2.3:a:papercut:papercut_mf:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "90FB744F-121E-4771-8DAD-AD8017ADDE40",
+                "versionStartIncluding": "26.0.2",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "26.0.7"
+              },
+              {
+                "criteria": "cpe:2.3:a:papercut:papercut_ng:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "94DE6143-7FAC-437F-ACCF-8DF290425DDB",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "25.0.14"
+              },
+              {
+                "criteria": "cpe:2.3:a:papercut:papercut_ng:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "E2B8C815-16FF-444F-A548-76848756645D",
+                "versionStartIncluding": "26.0.2",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "26.0.7"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "cisa-advisories",
+                "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777%2CCVE-2026-149566%2CCVE-2026-107101%2CCVE-2026-107105%2CCVE-2026-13403%2CCVE-2026-94182",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+              "retrievedAt": "2026-12-31T18:52:08.582Z"
+            }
+          }
+        }
+      ],
+      "id": "s29"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 13029,
+    "outputTokens": 8759,
+    "estimatedCostUsd": 0.004280164
+  }
+}

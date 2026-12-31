@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r7A+EokYH074HWJ4XdLBr1fpsUll8km8En0jAI4Gxuc='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b08">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22108%22%20height%3D%22108%22%20viewBox%3D%220%200%20108%20108%22%3E%0A%3Cpath%20d%3D%22M0%2C0h108v108h-108z%22%20fill%3D%22%23080b08%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%237dffa4%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate(54%2054)%20scale(1.45)%20translate(-54%20-54)%22%3E%0A%3Cpath%20d%3D%22M%2054%2044%20C%2054%2036%2043%2032.5%2036%2036%20C%2029.5%2039.5%2029.5%2048%2037.5%2052%20C%2046%2056%2054%2059.5%2053%2066.5%20C%2052%2073.5%2040.5%2075.5%2033%2071%22%2F%3E%0A%3Cpath%20d%3D%22M%2041.5%2027%20L%2041.5%2080%22%2F%3E%0A%3Cpath%20d%3D%22M%2064.5%2071.5%20L%2078.5%2071.5%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+<link rel="alternate" type="application/atom+xml" title="Daily Security News" href="feed.xml">
+<title>CISA adds exploited Trellix, VMware, PaperCut and HaloPSA flaws — 31 December 2026</title>
+<style>
+:root { color-scheme: dark;
+  --bg:#080b08; --fg:#c9f5d5; --bright:#7dffa4; --muted:#6aa87f; --dim:#4a7f5e;
+  --rule:#1e3327; --link:#79dfff; --warn:#ffb642; --warn-bg:#1e1505; --warn-fg:#ffdca6;
+  --note:#79dfff; --note-bg:#06181f;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scrollbar-color: var(--dim) var(--bg);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--fg); line-height: 1.6; font-family: var(--mono); font-size: 1rem;
+  overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at 50% -10%, #0f1c13 0%, var(--bg) 60%) no-repeat; }
+::selection { background: var(--bright); color: var(--bg); }
+main, header, footer { max-width: 76ch; margin: 0 auto; padding: 0 1rem; }
+main:focus { outline: none; }
+.skip { position: absolute; left: .5rem; top: -4rem; z-index: 10; padding: .5rem .75rem;
+  background: var(--bright); color: var(--bg); border: 0; }
+.skip:focus { top: .5rem; }
+header { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-top: 1.25rem; padding-bottom: .6rem; }
+header .brand { color: var(--bright); font-weight: 700; }
+header .brand::before { content: "root@sec:~$ "; color: var(--dim); font-weight: 400; }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+.nav a { border-bottom: 0; padding: .15rem 0; }
+.nav a::before { content: "["; color: var(--dim); }
+.nav a::after { content: "]"; color: var(--dim); }
+.nav a[aria-current="page"] { color: var(--bright); font-weight: 700; }
+.nav a:hover::before, .nav a:hover::after, .nav a:focus-visible::before, .nav a:focus-visible::after {
+  color: inherit; }
+a { color: var(--link); text-decoration: none; border-bottom: 1px dotted currentColor; }
+a:hover, a:focus-visible { background: var(--link); color: var(--bg); border-bottom-color: transparent; }
+:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+h1 { font-size: 1.4rem; line-height: 1.35; margin: 1.5rem 0 .75rem; color: var(--bright); }
+h1::before { content: "$ "; color: var(--dim); font-weight: 400; }
+h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 .5rem; color: var(--bright); }
+strong { color: var(--bright); }
+hr { border: 0; border-top: 1px dashed var(--rule); margin: 2rem 0; }
+code { color: var(--warn); }
+pre { border: 1px solid var(--rule); padding: .75rem; overflow-x: auto; }
+.summary { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+.summary::before { content: "// "; color: var(--dim); }
+.summary .warn { color: var(--warn); font-weight: 700; }
+.edition-status { border-left: 2px solid var(--dim); padding: .1rem 0 .1rem .9rem; margin: 0 0 1.5rem;
+  font-size: .875rem; color: var(--muted); }
+.edition-status p { margin: 0 0 .35rem; }
+.edition-status .kind { color: var(--fg); }
+.edition-status[data-state="due"], .edition-status[data-state="stale"],
+.edition-status[data-state="future"], .edition-status[data-state="invalid"] { border-left-color: var(--warn); }
+.age-status p { margin: .35rem 0 0; }
+.age-status .warn-line { color: var(--warn-fg); background: var(--warn-bg); border: 1px solid var(--warn);
+  padding: .5rem .75rem; }
+.age-status .warn-line strong { color: var(--warn); }
+.toc { margin: .35rem 0 0; }
+.toc ul { display: inline; list-style: none; margin: 0; padding: 0; }
+.toc li { display: inline; }
+.toc li + li::before { content: " \00B7 "; color: var(--dim); }
+.notice, .degraded { border: 1px solid; padding: .75rem 1rem; margin: 1.25rem 0; font-size: .9rem; }
+.notice::before, .degraded::before { display: block; letter-spacing: .12em; font-size: .75rem;
+  margin-bottom: .4rem; }
+.notice { border-color: var(--note); background: var(--note-bg); }
+.notice::before { content: "[ NOTICE ]"; color: var(--note); }
+.notice h2 { color: var(--note); font-size: .95rem; }
+.degraded { border-color: var(--warn); background: var(--warn-bg); color: var(--warn-fg); }
+.degraded::before { content: "[ !! DEGRADED ]"; color: var(--warn); }
+.degraded h2 { color: var(--warn); font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
+.degraded ul, .notice ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.degraded li, .notice li { padding-left: 2ch; text-indent: -2ch; }
+.degraded li::before { content: "! "; color: var(--warn); }
+.notice li::before { content: "- "; color: var(--note); }
+.standfirst { color: var(--fg); margin: 0 0 1.75rem; padding-left: 1rem; border-left: 2px solid var(--dim); }
+.article h2 { margin: 2rem 0 .75rem; }
+.article h2::before { content: "## "; color: var(--dim); }
+.article p { margin: 0 0 1.1rem; }
+.article ul, .article ol { padding-left: 2ch; }
+.article li { margin: 0 0 .35rem; }
+.article li::marker { color: var(--dim); }
+.block { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1.25rem; }
+.block > h2::before, .stories-block > h2::before { content: "## "; color: var(--dim); }
+.stories-block { margin-top: 1.5rem; }
+.block-intro { color: var(--muted); font-size: .875rem; margin: 0 0 1rem; }
+ol.stories { list-style: none; margin: 0; padding: 0; }
+ol.stories > li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.story-title { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; }
+.story-title::before { content: "[" attr(data-n) "] "; color: var(--dim); font-weight: 400; }
+.meta { color: var(--muted); font-size: .875rem; margin: 0 0 .45rem; }
+.excerpt { margin: .4rem 0 0; }
+.also { font-size: .875rem; color: var(--muted); margin: .5rem 0 0; }
+.filters { border: 1px solid var(--rule); padding: .75rem; margin: 0 0 1rem; font-size: .875rem; }
+.filters .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: flex-end; }
+.filters .field { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 1 1 12rem; }
+.filters label { color: var(--muted); }
+.filters input, .filters select, .filters button { font: inherit; font-size: 1rem; color: var(--fg); background: #0d140e;
+  border: 1px solid var(--dim); border-radius: 0; padding: .4rem .5rem; min-height: 2.75rem; max-width: 100%; }
+.filters button { cursor: pointer; color: var(--link); border-color: var(--link); flex: 0 0 auto; }
+.filters button:hover, .filters button:focus-visible { background: var(--link); color: var(--bg); }
+.filters .count { margin: .6rem 0 0; color: var(--fg); }
+.filters[data-active="true"] .count { color: var(--bright); }
+.filters .empty { padding: .5rem 0 0; }
+.vuln-list { list-style: none; margin: 0; padding: 0; }
+.vuln-list > li { color: var(--muted); font-size: .875rem; padding: .2rem 0; }
+.vuln-meta { margin: .35rem 0 0; }
+.vuln-meta > li::before { content: "> "; color: var(--dim); }
+.vuln-head span + span::before { content: " \00B7 "; color: var(--dim); }
+.vuln-summary .vuln-list > li { border-left: 2px solid var(--rule); padding: .5rem 0 .5rem .75rem; margin: 0 0 .75rem; }
+.vuln-summary .vuln-list > li.prio-known_exploited { border-left-color: var(--warn); }
+.vuln-summary .vuln-list > li.prio-critical { border-left-color: var(--bright); }
+.vuln-summary p { margin: .25rem 0; }
+.vuln-head { color: var(--fg); }
+.vuln-action { color: var(--fg); }
+.flag { color: var(--warn); }
+.coverage, .vuln-evidence { margin: .5rem 0; font-size: .875rem; color: var(--muted); }
+.coverage summary, .vuln-evidence summary { cursor: pointer; color: var(--link); padding: .2rem 0; }
+.vuln-evidence p { margin: .4rem 0; }
+.sources ul { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
+.sources li { padding: .3rem 0; border-top: 1px dashed var(--rule); color: var(--muted); }
+.sources .tag { display: inline-block; min-width: 9ch; color: var(--fg); }
+.sources .src-failed .tag, .sources .src-empty .tag, .sources .src-unknown .tag { color: var(--warn); }
+.sources p { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem; }
+table.cal { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 0 0 2rem; }
+table.cal caption { text-align: left; color: var(--bright); font-size: 1.05rem; padding: 1.5rem 0 .6rem; }
+table.cal caption::before { content: "## "; color: var(--dim); }
+table.cal caption .count { color: var(--muted); font-size: .875rem; }
+table.cal th { font-weight: 400; font-size: .75rem; letter-spacing: .1em; color: var(--muted);
+  padding: .35rem 0; text-align: center; }
+table.cal th abbr { text-decoration: none; }
+table.cal td { border: 1px solid var(--rule); padding: 0; text-align: center; font-size: .9rem; }
+table.cal td.pad { border-color: transparent; }
+table.cal td span, table.cal td a { display: block; padding: .6rem 0; }
+table.cal td.off { border-style: dashed; }
+table.cal td.off span { color: var(--muted); }
+table.cal td a { border-bottom: 0; }
+table.cal td a.article { color: var(--bright); font-weight: 700; }
+table.cal td.latest { outline: 2px dashed var(--muted); outline-offset: -4px; }
+table.cal td a:hover, table.cal td a:focus-visible { background: var(--link); color: var(--bg); }
+table.cal td a.article:hover, table.cal td a.article:focus-visible { background: var(--bright); }
+.legend { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+.edition-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem;
+  border-top: 1px dashed var(--rule); margin-top: 2.5rem; padding-top: 1rem; font-size: .875rem; }
+.edition-nav a { border-bottom: 0; padding: .35rem 0; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.edition-nav .edition-prev::before { content: "<-\00A0"; color: var(--dim); }
+.edition-nav .edition-next { margin-left: auto; }
+.edition-nav .edition-next::after { content: "\00A0->"; color: var(--dim); }
+.edition-nav a:hover::before, .edition-nav a:hover::after,
+.edition-nav a:focus-visible::before, .edition-nav a:focus-visible::after { color: inherit; }
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem;
+  padding-bottom: 3rem; color: var(--muted); font-size: .875rem; }
+footer::before { content: "// "; color: var(--dim); }
+.empty { color: var(--muted); padding: 1rem 0; }
+.empty::before { content: "# "; color: var(--dim); }
+@media (max-width: 30rem) {
+  body { font-size: .95rem; }
+  h1 { font-size: 1.2rem; }
+  main, header, footer { padding: 0 .75rem; }
+  table.cal td { font-size: .85rem; }
+}
+@media print {
+  .skip, .filters, .nav, .edition-nav { display: none !important; }
+  body { background: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<span class="brand">daily-security-news</span>
+<nav class="nav" aria-label="Site">
+<a href="index.html">latest</a>
+<a href="archive.html">archive</a>
+<a href="feed.xml">feed</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>CISA adds exploited Trellix, VMware, PaperCut and HaloPSA flaws</h1>
+<section class="edition-status" aria-label="Edition date and status" data-age data-role="edition" data-generated-at="2026-12-31T18:52:08.582Z">
+<p class="summary">8 of 29 stories written up · 12 sources configured; feeds 12 with entries · <a href="#edition-sources">source status</a> · generated 18:52 UTC</p>
+<p><strong>Edition 31 December 2026</strong> &middot; Generated <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time><span data-age-out hidden> (<span data-age-text></span>)</span>. Scheduled daily at 12:00 UTC; publication can be delayed.</p>
+<p class="kind"><strong>Stored edition</strong>: the permanent page for 31 December 2026. It is not updated after generation, so newer editions may exist; see <a href="index.html">latest</a> or the <a href="archive.html">archive</a>.</p>
+<div class="age-status" role="status"><p class="warn-line" data-age-when="future" hidden><strong>Clock mismatch.</strong> This page’s generation time is later than this device’s clock, so its age cannot be shown. Check the device’s date and time.</p><p class="warn-line" data-age-when="invalid" hidden><strong>Age unknown.</strong> The stored generation time could not be read.</p></div>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#edition-article">Article</a></li><li><a href="#edition-vulns">Vulnerability intelligence (2)</a></li><li><a href="#edition-stories-h">Also collected (21)</a></li><li><a href="#edition-sources">Source status</a></li></ul></nav>
+</section>
+<aside class="notice">1 future event listing was excluded from the news collection.</aside>
+<p class="standfirst">CISA&#39;s KEV catalog absorbed an eight-flaw batch spanning Trellix, VMware and PaperCut, plus a critical HaloPSA authentication bypass, while breach disclosures and service shutdowns dominated the rest of the day.</p>
+<div class="article" id="edition-article">
+<h2>Actively exploited</h2>
+<p>CISA added eight flaws affecting Trellix HX Console, Broadcom VMware vCenter and PaperCut NG/MF to its KEV catalog on evidence of active exploitation <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html">CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut</a>. Supplied enrichment covers one of the eight: CVE-2026-107101, a CVSS 4.0 9.2 Critical authentication bypass by spoofing in HX 10.0.5, mapped to CWE-290. NVD describes host header injection that leads to an attacker gaining protected information; CISA&#39;s entry calls for mitigations under vendor instructions and BOD 26-04, with a federal remediation deadline. The other seven flaws are not detailed in the supplied material.</p>
+<p>A separate KEV addition covers CVE-2026-160777 in Halo Service Solutions HaloPSA, a CVSS 4.0 9.3 Critical authentication bypass using an alternate path or channel <a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog">CISA Adds One Known Exploited Vulnerability to Catalog</a>. NVD describes abuse of the <code>/api/Tickets</code> endpoint: setting the Slack import flags <code>_isimport</code> and <code>_importtype</code> to <code>slack</code> causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested <code>extra_actions</code>, including asset records with caller-defined custom fields whose <code>sqllookup</code> value runs arbitrary SQL as the HaloPSA database login—allowing creation of an Administrator API application, administrator password resets and ticket deletion. Affected builds are before 2.250.115 and beta builds before 2.264.9. CISA again points to BOD 26-04 mitigations and a federal deadline. Both enriched CVEs are marked as known exploited; ransomware campaign use is listed as unknown.</p>
+<h2>Breaches</h2>
+<p>ZeroTier disclosed a breach involving unauthorized access to its systems through a suspected zero-day in its Legacy Central platform <a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html">ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks</a>. The company says the intrusion targeted its internal network, databases, limited billing data and potentially code repositories, and it is urging users to recreate networks.</p>
+<p>France took its tax website offline and suspended driver&#39;s-license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning of an unprecedented wave of attacks disrupting public services <a href="https://therecord.media/france-cyberattacks-website-offline">France pulls the plug on state websites amid ‘unprecedented’ hacks</a>.</p>
+<p>The Inception extortion gang published stolen Vail Resorts data, leaving nearly 9 million email addresses leaked from systems covering 8.9 million guests <a href="https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/">Vail Resorts data breach exposed personal info of 8.9 million guests</a>.</p>
+<p>At least 18 banks in six European countries have restricted online services in recent weeks—some after security breaches, others as a precaution—amid concerns that AI-enabled attacks could cause widespread disruption to the financial sector <a href="https://therecord.media/european-banks-shut-online-services-amid-ai-fears">European banks shut off online services as cyberattacks surge</a>. Analysis: these breach items are separate in the supplied evidence, and no shared actor or cause is established.</p>
+<h2>Research</h2>
+<p>HaloPSA&#39;s anonymous ticket-creation functionality was abused by an AI-assisted operation 24 days before details of Halo2Shell became public <a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html">AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</a>. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator to break into websites; the observed session made anonymous POST requests to <code>/api/</code>. The excerpt is truncated. This is separate from the KEV-listed CVE-2026-160777, and the supplied text does not establish that the same flaw is involved.</p>
+<h2>Vulnerabilities</h2>
+<p>GitHub said it acted immediately on a potential security issue that could have allowed a threat actor to compromise certain Actions workflows, temporarily disrupting Actions <a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html">GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions</a>. Its CTO described learning of the issue the previous night in a social media post. The flaw&#39;s details and exploitation status were not supplied, and no CVE was included. Analysis: the significance is that the code-hosting control plane is itself a supply-chain dependency, but the supplied account does not establish that any workflows were actually compromised.</p>
+
+</div>
+<section class="block vuln-summary" id="edition-vulns" aria-labelledby="edition-vulns-h">
+<h2 id="edition-vulns-h">Vulnerability intelligence</h2>
+<p class="block-intro">CVEs named in the stories this article covers that CISA lists as known exploited (KEV) or NVD rates High or Critical: KEV listings first, then by NVD CVSS score. Each source is shown as retrieved at the time given, not live.</p>
+<ul class="vuln-list"><li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777">CVE-2026-160777</a></span><span>CVSS 9.3 (4.0)</span><span>Critical</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog">CISA Adds One Known Exploited Vulnerability to Catalog</a> (CISA Advisories)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-03 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li class="prio-known_exploited"><p class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">CVE-2026-107101</a></span><span>CVSS 9.2 (4.0)</span><span>Critical</span><span>CISA KEV</span></p><p>Mentioned in: <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html">CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut</a> (The Hacker News)</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-02 (not a universal deadline).</p><details class="vuln-evidence"><summary>Sources</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+</section>
+<section class="block" aria-labelledby="edition-stories-h">
+<h2 id="edition-stories-h">Also collected in this edition</h2>
+<div class="filters" role="search" aria-label="Filter these stories" data-filters data-filter-target="edition-stories" hidden>
+<div class="controls">
+<div class="field"><label for="edition-stories-q">Search text</label><input id="edition-stories-q" type="search" data-filter="q" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label for="edition-stories-priority">Vulnerability priority</label><select id="edition-stories-priority" data-filter="priority"><option value="">All stories (21)</option><option value="cve">Mentions any CVE (2)</option><option value="high">High, Critical or CISA KEV (2)</option><option value="critical">Critical or CISA KEV (2)</option><option value="known_exploited">CISA KEV (known exploited) (2)</option></select></div>
+<div class="field"><label for="edition-stories-source">Source</label><select id="edition-stories-source" data-filter="source"><option value="">All sources (21)</option><option value="bleepingcomputer">BleepingComputer (4)</option><option value="cisa-advisories">CISA Advisories (1)</option><option value="darkreading">Dark Reading (2)</option><option value="microsoft-security">Microsoft Security (1)</option><option value="securityweek">SecurityWeek (4)</option><option value="thehackernews">The Hacker News (4)</option><option value="therecord">The Record (3)</option><option value="unit42">Unit 42 (2)</option></select></div><button type="button" data-filter-reset>Reset filters</button>
+</div>
+<p class="count" role="status" data-filter-count>Showing all 21 stories.</p>
+<p class="empty" data-filter-empty hidden>No stories match. Choose “Reset filters” to show all 21 stories again.</p>
+</div>
+<ol class="stories" id="edition-stories">
+<li id="s1" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="01"><a href="https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/">Anthropic confirms failed cyberattacks amid Google AI breach</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-31T16:14:11.000Z">31 December 2026 16:14 UTC</time></p>
+<p class="excerpt">Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]</p>
+
+</li>
+<li id="s4" data-story data-source="unit42" data-priority="none">
+<p class="story-title" data-n="02"><a href="https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/">Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns</a></p>
+<p class="meta">Unit 42 · <time datetime="2026-12-31T15:00:31.000Z">31 December 2026 15:00 UTC</time></p>
+<p class="excerpt">Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42.</p>
+
+</li>
+<li id="s5" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="03"><a href="https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/">Zoho confirms data breach after hackers compromise employee accounts</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-31T14:45:30.000Z">31 December 2026 14:45 UTC</time></p>
+<p class="excerpt">Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]</p>
+
+</li>
+<li id="s6" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="04"><a href="https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom">Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand</a></p>
+<p class="meta">The Record · <time datetime="2026-12-31T14:37:00.000Z">31 December 2026 14:37 UTC</time></p>
+<p class="excerpt">The company said it received the demand on December 30 and was investigating whether the attack was linked to a breach disclosed earlier this month, when a ransomware group claimed to have stolen data from four major Italian luxury brands.</p>
+
+</li>
+<li id="s7" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="05"><a href="https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security">Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-31T14:30:54.000Z">31 December 2026 14:30 UTC</time></p>
+
+
+</li>
+<li id="s9" data-story data-source="darkreading" data-priority="none">
+<p class="story-title" data-n="06"><a href="https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026">The Good News: Cybersecurity&#39;s Bright Spots in 2026</a></p>
+<p class="meta">Dark Reading · <time datetime="2026-12-31T14:00:00.000Z">31 December 2026 14:00 UTC</time></p>
+<p class="excerpt">Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.</p>
+
+</li>
+<li id="s10" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="07"><a href="https://therecord.media/spain-football-rfef-cyberattack">Spanish soccer federation hit by cyberattack ahead of winter transfer window</a></p>
+<p class="meta">The Record · <time datetime="2026-12-31T13:15:00.000Z">31 December 2026 13:15 UTC</time></p>
+<p class="excerpt">Spain’s national soccer federation disclosed a cyberattack that affected the digital platform used to register players and issue licenses.</p>
+
+</li>
+<li id="s14" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="08"><a href="https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/">In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-31T10:47:21.000Z">31 December 2026 10:47 UTC</time></p>
+<p class="excerpt">Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s15" data-story data-source="securityweek" data-priority="known_exploited">
+<p class="story-title" data-n="09"><a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/">Third VMware vCenter Flaw Flagged as Exploited in Two Months</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-31T10:30:44.000Z">31 December 2026 10:30 UTC</time></p>
+<p class="excerpt">CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek.</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">CVE-2026-149566</a></span><span>CVSS 7.2 (3.1)</span><span>High</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-02 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+<li id="s16" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="10"><a href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/">Zoho Customer Data Exfiltrated in Social Engineering Attack</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-31T10:11:07.000Z">31 December 2026 10:11 UTC</time></p>
+<p class="excerpt">Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s17" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="11"><a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html">Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-31T08:51:31.000Z">31 December 2026 08:51 UTC</time></p>
+<p class="excerpt">Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or</p>
+
+</li>
+<li id="s19" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="12"><a href="https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html">Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-31T08:34:19.000Z">31 December 2026 08:34 UTC</time></p>
+<p class="excerpt">Google has announced that it&#39;s upgrading Android&#39;s network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it&#39;s rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST&#39;s ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher</p>
+
+</li>
+<li id="s20" data-story data-source="securityweek" data-priority="none">
+<p class="story-title" data-n="13"><a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/">US Government Names Crypto Algorithms at Risk From AI Discoveries</a></p>
+<p class="meta">SecurityWeek · <time datetime="2026-12-31T08:33:19.000Z">31 December 2026 08:33 UTC</time></p>
+<p class="excerpt">Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 next. The post US Government Names Crypto Algorithms at Risk From AI Discoveries appeared first on SecurityWeek.</p>
+
+</li>
+<li id="s21" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="14"><a href="https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/">New Vim flaw allows Linux, macOS command execution when opening files</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-31T08:15:23.000Z">31 December 2026 08:15 UTC</time></p>
+<p class="excerpt">A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. [...]</p>
+
+</li>
+<li id="s22" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="15"><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html">NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-31T02:17:50.000Z">31 December 2026 02:17 UTC</time></p>
+<p class="excerpt">The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two</p>
+
+</li>
+<li id="s23" data-story data-source="thehackernews" data-priority="none">
+<p class="story-title" data-n="16"><a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html">Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts</a></p>
+<p class="meta">The Hacker News · <time datetime="2026-12-31T01:18:44.000Z">31 December 2026 01:18 UTC</time></p>
+<p class="excerpt">Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to &quot;copy information from the system where we keep our customer records,&quot; the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications</p>
+
+</li>
+<li id="s25" data-story data-source="bleepingcomputer" data-priority="none">
+<p class="story-title" data-n="17"><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/">NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</a></p>
+<p class="meta">BleepingComputer · <time datetime="2026-12-30T22:47:28.000Z">30 December 2026 22:47 UTC</time></p>
+<p class="excerpt">The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]</p>
+
+</li>
+<li id="s26" data-story data-source="therecord" data-priority="none">
+<p class="story-title" data-n="18"><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades">Intelligence and security agencies specify four cryptologic algorithms that need attention now</a></p>
+<p class="meta">The Record · <time datetime="2026-12-30T22:00:00.000Z">30 December 2026 22:00 UTC</time></p>
+<p class="excerpt">The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.</p>
+
+</li>
+<li id="s27" data-story data-source="unit42" data-priority="none">
+<p class="story-title" data-n="19"><a href="https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/">Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails</a></p>
+<p class="meta">Unit 42 · <time datetime="2026-12-30T21:00:43.000Z">30 December 2026 21:00 UTC</time></p>
+<p class="excerpt">Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.</p>
+
+</li>
+<li id="s28" data-story data-source="microsoft-security" data-priority="none">
+<p class="story-title" data-n="20"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/">Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks</a></p>
+<p class="meta">Microsoft Security · <time datetime="2026-12-30T21:00:00.000Z">30 December 2026 21:00 UTC</time></p>
+<p class="excerpt">Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog.</p>
+
+</li>
+<li id="s29" data-story data-source="cisa-advisories" data-priority="known_exploited">
+<p class="story-title" data-n="21"><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog">CISA Adds Eight Known Exploited Vulnerabilities to Catalog</a></p>
+<p class="meta">CISA Advisories · <time datetime="2026-12-30T12:00:00.000Z">30 December 2026 12:00 UTC</time> · 30 hours before this edition</p>
+<p class="excerpt">CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console…</p>
+<ul class="vuln-list vuln-meta"><li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403">CVE-2026-13403</a></span><span>CVSS 10.0 (4.0)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-02 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">CVE-2026-94182</a></span><span>CVSS 9.3 (4.0)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-02 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">CVE-2026-107101</a></span><span>CVSS 9.2 (4.0)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-02 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li>
+<li><span class="vuln-head"><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105">CVE-2026-107105</a></span><span>CVSS 9.2 (4.0)</span><span>Critical</span><span>CISA KEV</span></span><details class="vuln-evidence"><summary>Sources and required action</summary><p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105">NVD</a>: record found; retrieved <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</p><p class="vuln-action"><strong>CISA required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#39;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</p><p>CISA catalog due date: 2027-01-02 (not a universal deadline).</p><p>Absence from KEV does not establish absence of exploitation.</p></details></li></ul>
+
+</li>
+</ol>
+</section>
+<section class="block sources" id="edition-sources" aria-labelledby="edition-sources-h">
+<h2 id="edition-sources-h">Source status</h2>
+<p>All 12 configured sources have a recorded result: 12 with entries, 0 empty, 0 failed. Failures are listed first.</p>
+<p>Counts precede date validation, deduplication and the seven-day news window. A successful fetch does not establish that a source has new reporting.</p>
+<ul><li class="src-ok"><span class="tag">FETCHED</span> Krebs on Security: 10 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> BleepingComputer: 15 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> The Hacker News: 50 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> The Record: 5 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> SecurityWeek: 10 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Dark Reading: 50 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> CISA Advisories: 30 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Google Project Zero: 10 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Securelist: 10 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Cisco Talos: 15 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Unit 42: 15 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li><li class="src-ok"><span class="tag">FETCHED</span> Microsoft Security: 10 entries collected; checked <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>.</li></ul>
+<p>Excluded during normalization: 1 future event listing.</p>
+</section>
+<nav class="edition-nav" aria-label="Adjacent editions"><a class="edition-prev" rel="prev" href="2026-12-30.html">Previous edition: 30 December 2026</a></nav>
+</main>
+<footer>Edition generated <time datetime="2026-12-31T18:52:08.582Z">31 December 2026 18:52 UTC</time>; this page shows that run and is not regenerated with newer data. Stored record: <a href="editions/2026-12-31.json">editions/2026-12-31.json</a>.</footer>
+<script>(function () {
+"use strict";
+var ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+var GRACE = 7200000;
+var SKEW = 300000;
+var DAY = 86400000;
+var RANK = { none: 0, cve: 1, high: 2, critical: 3, known_exploited: 4 };
+function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function parseTime(value) {
+  if (typeof value !== "string" || !ISO.test(value)) return NaN;
+  var ms = Date.parse(value);
+  return isFinite(ms) ? ms : NaN;
+}
+function result(state, ageMs) { return { state: state, ageMs: ageMs }; }
+function ageState(role, generatedMs, dueMs, nowMs) {
+  var hasGen = isFinite(generatedMs);
+  var hasDue = role !== "edition" && isFinite(dueMs);
+  if (!isFinite(nowMs)) return result("invalid", NaN);
+  if (hasGen && generatedMs - nowMs > SKEW) return result("future", NaN);
+  if (hasDue && dueMs - nowMs > 1.5 * DAY) return result("future", NaN);
+  var age = hasGen ? Math.max(0, nowMs - generatedMs) : NaN;
+  if (!hasDue) return result(hasGen ? "ok" : "invalid", age);
+  if (nowMs < dueMs) return result("current", age);
+  if (nowMs < dueMs + GRACE) return result("due", age);
+  return result("stale", age);
+}
+function plural(n, unit) { return n + " " + unit + (n === 1 ? "" : "s"); }
+function formatAge(ms) {
+  if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "";
+  var minutes = Math.floor(ms / 60000);
+  if (minutes < 1) return "less than a minute ago";
+  if (minutes < 60) return plural(minutes, "minute") + " ago";
+  var hours = Math.floor(minutes / 60);
+  if (hours < 48) return plural(hours, "hour") + " ago";
+  return plural(Math.floor(hours / 24), "day") + " ago";
+}
+function queryTokens(query) {
+  var parts = String(query == null ? "" : query).toLowerCase().split(/\s+/);
+  var out = [];
+  for (var i = 0; i < parts.length && out.length < 20; i++) if (parts[i]) out.push(parts[i]);
+  return out;
+}
+function storyMatches(story, filter) {
+  var want = filter.priority || "";
+  if (want && own(RANK, want)) {
+    var have = own(RANK, story.priority) ? RANK[story.priority] : 0;
+    if (want === "known_exploited" ? story.priority !== "known_exploited" : have < RANK[want]) return false;
+  }
+  if (filter.source && story.source !== filter.source) return false;
+  for (var i = 0; i < filter.tokens.length; i++) {
+    if (story.text.indexOf(filter.tokens[i]) === -1) return false;
+  }
+  return true;
+}
+function countText(shown, total) {
+  var noun = total === 1 ? " story." : " stories.";
+  if (total === 0) return "There are no stories in this list.";
+  if (shown === total) return "Showing all " + total + noun;
+  if (shown === 0) return "No stories match these filters (0 of " + total + ").";
+  return "Showing " + shown + " of " + total + noun;
+}
+function decodePart(s) {
+  try { return decodeURIComponent(String(s).replace(/\+/g, " ")); }
+  catch (e) { return ""; }
+}
+function parseQuery(search) {
+  var out = { q: "", priority: "", source: "" };
+  var raw = String(search == null ? "" : search);
+  if (raw.charAt(0) === "?") raw = raw.slice(1);
+  if (!raw) return out;
+  var pairs = raw.split("&");
+  for (var i = 0; i < pairs.length; i++) {
+    if (!pairs[i]) continue;
+    var eq = pairs[i].indexOf("=");
+    var key = decodePart(eq === -1 ? pairs[i] : pairs[i].slice(0, eq));
+    var val = eq === -1 ? "" : decodePart(pairs[i].slice(eq + 1));
+    if (own(out, key)) out[key] = val;
+  }
+  return out;
+}
+function buildQuery(search, state) {
+  var kept = [];
+  var raw = String(search == null ? "" : search);
+  if (raw.charAt(0) === "?") raw = raw.slice(1);
+  if (raw) {
+    var pairs = raw.split("&");
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i]) continue;
+      var eq = pairs[i].indexOf("=");
+      var key = decodePart(eq === -1 ? pairs[i] : pairs[i].slice(0, eq));
+      if (key !== "q" && key !== "priority" && key !== "source") kept.push(pairs[i]);
+    }
+  }
+  var q = String(state && state.q != null ? state.q : "").replace(/^\s+|\s+$/g, "");
+  var p = String(state && state.priority != null ? state.priority : "");
+  var s = String(state && state.source != null ? state.source : "");
+  if (q) kept.push("q=" + encodeURIComponent(q));
+  if (p) kept.push("priority=" + encodeURIComponent(p));
+  if (s) kept.push("source=" + encodeURIComponent(s));
+  return kept.length ? "?" + kept.join("&") : "";
+}
+var logic = {
+  parseTime: parseTime, ageState: ageState, formatAge: formatAge,
+  queryTokens: queryTokens, storyMatches: storyMatches, countText: countText,
+  parseQuery: parseQuery, buildQuery: buildQuery
+};
+
+if (typeof document === "undefined" || !document.querySelectorAll) return;
+var ages = [];
+var filters = [];
+function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i]); }
+function show(el, on) { if (el && el.hidden === on) el.hidden = !on; }
+function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+function readSearch() {
+  try { return typeof window !== "undefined" && window.location ? String(window.location.search || "") : ""; }
+  catch (e) { return ""; }
+}
+function refreshAges() {
+  var now = Date.now();
+  each(ages, function (box) {
+    var r = logic.ageState(
+      box.getAttribute("data-role") || "edition",
+      logic.parseTime(box.getAttribute("data-generated-at")),
+      logic.parseTime(box.getAttribute("data-next-due")),
+      now
+    );
+    if (box.getAttribute("data-state") !== r.state) box.setAttribute("data-state", r.state);
+    var text = logic.formatAge(r.ageMs);
+    each(box.querySelectorAll("[data-age-text]"), function (el) { setText(el, text); });
+    each(box.querySelectorAll("[data-age-out]"), function (el) { show(el, text !== ""); });
+    each(box.querySelectorAll("[data-age-when]"), function (el) {
+      show(el, el.getAttribute("data-age-when") === r.state);
+    });
+  });
+}
+function bindFilters(box) {
+  var list = document.getElementById(box.getAttribute("data-filter-target") || "");
+  if (!list) return;
+  var q = box.querySelector('[data-filter="q"]');
+  var priority = box.querySelector('[data-filter="priority"]');
+  var source = box.querySelector('[data-filter="source"]');
+  var reset = box.querySelector("[data-filter-reset]");
+  var count = box.querySelector("[data-filter-count]");
+  var empty = box.querySelector("[data-filter-empty]");
+  var stories = [];
+  each(list.querySelectorAll("li[data-story]"), function (el) {
+    stories.push({
+      el: el,
+      text: String(el.textContent || "").toLowerCase(),
+      source: el.getAttribute("data-source") || "",
+      priority: el.getAttribute("data-priority") || "none"
+    });
+  });
+  var lastSearch = "";
+  function hasOption(select, val) {
+    if (!select || !val) return false;
+    var opts = select.querySelectorAll("option");
+    for (var i = 0; i < opts.length; i++) {
+      if ((opts[i].getAttribute("value") || "") === val) return true;
+    }
+    return false;
+  }
+  function hydrate(initial) {
+    var search = readSearch();
+    if (!initial && search === lastSearch) return;
+    lastSearch = search;
+    if (initial && !search) return;
+    var params = logic.parseQuery(search);
+    if (q) q.value = params.q;
+    if (priority) priority.value = hasOption(priority, params.priority) ? params.priority : "";
+    if (source) source.value = hasOption(source, params.source) ? params.source : "";
+  }
+  function writeUrl(state) {
+    try {
+      if (typeof window === "undefined" || !window.location || !window.history || !window.history.replaceState) return;
+      var loc = window.location;
+      var search = String(loc.search || "");
+      var nextSearch = logic.buildQuery(search, state);
+      if (nextSearch === search) return;
+      var nextUrl = String(loc.pathname || "/") + nextSearch + String(loc.hash || "");
+      window.history.replaceState(null, "", nextUrl);
+      lastSearch = nextSearch;
+    } catch (e) {}
+  }
+  function value(el) { return el ? String(el.value || "") : ""; }
+  function apply(sync) {
+    var rawQ = value(q);
+    var p = value(priority);
+    var src = value(source);
+    var f = { tokens: logic.queryTokens(rawQ), priority: p, source: src };
+    var shown = 0;
+    each(stories, function (s) {
+      var ok = logic.storyMatches(s, f);
+      if (ok) shown++;
+      show(s.el, ok);
+    });
+    setText(count, logic.countText(shown, stories.length));
+    show(empty, shown === 0 && stories.length > 0);
+    var active = f.tokens.length > 0 || f.priority !== "" || f.source !== "";
+    box.setAttribute("data-active", active ? "true" : "false");
+    if (sync) writeUrl({ q: rawQ, priority: p, source: src });
+  }
+  function onChange() { apply(true); }
+  function onResume() { hydrate(false); apply(false); }
+  if (q) q.addEventListener("input", onChange);
+  each([priority, source], function (el) {
+    if (!el) return;
+    el.addEventListener("change", onChange);
+    el.addEventListener("input", onChange);
+  });
+  if (reset) reset.addEventListener("click", function () {
+    if (q) q.value = "";
+    if (priority) priority.value = "";
+    if (source) source.value = "";
+    apply(true);
+  });
+  filters.push(onResume);
+  hydrate(true);
+  box.hidden = false;
+  apply(false);
+}
+each(document.querySelectorAll("[data-age]"), function (el) { ages.push(el); });
+each(document.querySelectorAll("[data-filters]"), bindFilters);
+refreshAges();
+function resume() {
+  refreshAges();
+  each(filters, function (apply) { apply(); });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
+window.addEventListener("pageshow", resume);
+window.addEventListener("focus", refreshAges);
+if (ages.length) setInterval(function () { if (!document.hidden) refreshAges(); }, 60000);
+})();</script>
+</body>
+</html>
