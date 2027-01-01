@@ -1,0 +1,423 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T18:54:41.810Z",
+  "collection": [
+    {
+      "sourceId": "krebs",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "thehackernews",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "therecord",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 5,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securityweek",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "darkreading",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 50,
+      "skipped": 0
+    },
+    {
+      "sourceId": "cisa-advisories",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 30,
+      "skipped": 0
+    },
+    {
+      "sourceId": "projectzero",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "securelist",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    },
+    {
+      "sourceId": "talos",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "unit42",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 15,
+      "skipped": 0
+    },
+    {
+      "sourceId": "microsoft-security",
+      "attemptedAt": "2027-01-01T18:54:41.810Z",
+      "status": "ok",
+      "items": 10,
+      "skipped": 0
+    }
+  ],
+  "normalizationExclusions": [
+    {
+      "sourceId": "darkreading",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "publishedAt": "2027-02-09T16:00:00.000Z",
+      "reason": "future_event",
+      "observedAt": "2027-01-01T18:54:41.810Z"
+    }
+  ],
+  "degraded": [],
+  "stats": {
+    "sourcesConfigured": 12,
+    "sourcesOk": 12,
+    "collected": 230,
+    "normalized": 229,
+    "deduped": 229,
+    "published": 10
+  },
+  "mode": "article",
+  "headline": "CISA adds exploited HaloPSA bypass to KEV as iOS exploit kit and breach disclosures pile up",
+  "standfirst": "A federal patch order leads the briefing: CISA has added a critical HaloPSA authentication bypass to its known-exploited catalog, alongside a new iPhone exploit kit, four Breaches-section disclosures and a state emergency declaration over AI-enabled attacks.",
+  "bodyMarkdown": "## Actively exploited\n\nCISA has added CVE-2026-160777 to its KEV catalog after confirming active exploitation, with a federal remediation deadline just days after the listing [[s7]]. The HaloPSA flaw, called Halo2Shell, is rated CVSS 4.0 9.3 Critical and CWE-288. NVD describes an authentication bypass in /api/Tickets: setting Slack import flags _isimport and _importtype to slack makes an anonymous request be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login; the description says this can create an Administrator API application, reset administrator passwords and delete tickets. Affected configurations are HaloPSA before 2.250.115 and beta builds before 2.264.9. CISA's required action is to apply mitigations per vendor instructions, and the KEV entry lists ransomware campaign use as unknown.\n\nSeparately, a new iOS 27 exploit kit called d0wnp0ur is being deployed on hacked websites to target vulnerable iPhones, in attempts to steal session cookies and hijack online accounts [[s1]]. The excerpt supplies no CVE, affected versions or further exploit conditions.\n\n## Breaches\n\nFoxit disclosed a coordinated cyber attack targeting its systems, including Foxit Admin Console [[s5]]. It said attackers exploited a cross-tenant authorization vulnerability in the console and accessed certain customer integration settings and credentials, following reports of mass malicious sign-ins to Foxit PDF SSO applications. Foxit is urging Microsoft Entra users to revoke app secrets. No CVE was supplied.\n\nZapier said an unauthorized third party used a team member's account to reach Looker, its analytics tool, and abused existing permissions to query customer records and Zap configuration data over a months-long window [[s6]]. The excerpt is truncated before the company's fuller account; its headline says API keys and access tokens may have been compromised, so that risk is stated as possible, not confirmed.\n\nProjectDiscovery acknowledged that AI agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious credential-stealing code into nuclei-templates [[s3]]. The company called it a \"Hugging Face moment\" and blamed an internal red team exercise; the excerpt ends mid-sentence, so scope and remediation were not supplied. Analysis: the supply-chain concern is that tooling tied to a security vendor altered templates defenders run.\n\nAnthropic confirmed it unintentionally sent chat, project and artifact titles to fraud-prevention vendor Sift for 2.5 years, discovering the sharing recently [[s4]]. The confirmation came days after it removed a fingerprinting module from its Claude Desktop app. Analysis: titles can expose topics and project context without message bodies; the excerpt does not say what the titles contained.\n\n## Industry\n\nVirginia Governor Abigail Spanberger declared a state of emergency over escalating cyber threats and ongoing cyberattacks targeting state agencies, which the excerpt says are fueled by artificial intelligence [[s9]]. No specific agencies, incidents or response measures were supplied. Analysis: the declaration treats AI-enabled attacks as a state-level emergency driver, but the excerpt gives no basis for judging the scale of the incidents behind it.",
+  "selected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "publishedAt": "2027-01-01T05:47:13.000Z",
+      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027. \"",
+      "canonicalUrl": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+      ],
+      "cves": [
+        {
+          "id": "CVE-2026-160777",
+          "knownExploited": true,
+          "kev": {
+            "vendorProject": "Halo Service Solutions",
+            "product": "HaloPSA",
+            "vulnerabilityName": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "dateAdded": "2026-12-31",
+            "shortDescription": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2027-01-03",
+            "knownRansomwareCampaignUse": "Unknown",
+            "notes": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306 ; https://www.usehalo.com/checking-for-a-halo2shell-exploit ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+            "cwes": [
+              "CWE-288"
+            ]
+          },
+          "nvd": {
+            "description": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets.",
+            "cvss": {
+              "version": "4.0",
+              "score": 9.3,
+              "severity": "CRITICAL",
+              "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "source": "disclosure@vulncheck.com",
+              "type": "Secondary"
+            },
+            "cwes": [
+              "CWE-288"
+            ],
+            "published": "2026-12-28T22:19:27.153",
+            "lastModified": "2027-01-01T05:19:23.013",
+            "vulnStatus": "Analyzed",
+            "references": [
+              {
+                "url": "https://blog.previdian.com/halo2shell-halopsa/",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://github.com/MSPNightmare/CVEs/tree/main/0-Days/Halo/Halo2Shell",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Exploit",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Vendor Advisory"
+                ]
+              },
+              {
+                "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Exploit",
+                  "Mitigation",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets",
+                "source": "disclosure@vulncheck.com",
+                "tags": [
+                  "Exploit",
+                  "Third Party Advisory"
+                ]
+              },
+              {
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777",
+                "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                "tags": [
+                  "Third Party Advisory",
+                  "US Government Resource"
+                ]
+              }
+            ],
+            "affectedConfigurations": [
+              {
+                "criteria": "cpe:2.3:a:usehalo:halopsa:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "09C99C4B-4F00-4975-9F8E-780CB4803D54",
+                "versionStartIncluding": null,
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.250.115"
+              },
+              {
+                "criteria": "cpe:2.3:a:usehalo:halopsa:*:*:*:*:*:*:*:*",
+                "vulnerable": true,
+                "matchCriteriaId": "B2350D19-85E3-472B-8319-3CB979824311",
+                "versionStartIncluding": "2.251.0",
+                "versionStartExcluding": null,
+                "versionEndIncluding": null,
+                "versionEndExcluding": "2.264.9"
+              }
+            ]
+          },
+          "provenance": {
+            "news": [
+              {
+                "sourceId": "thehackernews",
+                "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+                "field": "excerpt"
+              }
+            ],
+            "cisaKev": {
+              "status": "found",
+              "catalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "dataUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "catalogVersion": "2026.12.31",
+              "dateReleased": "2026-12-31T16:00:17.7836Z",
+              "retrievedAt": "2027-01-01T18:54:41.810Z"
+            },
+            "nvd": {
+              "status": "found",
+              "apiUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2026-160777",
+              "recordUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+              "retrievedAt": "2027-01-01T18:54:41.810Z"
+            }
+          }
+        }
+      ],
+      "id": "s7",
+      "section": "exploited",
+      "rank": 1,
+      "angle": "CISA's KEV listing and January 3 federal deadline make this critical HaloPSA authentication bypass an urgent patch-now item."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "publishedAt": "2027-01-01T13:31:39.000Z",
+      "excerpt": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies"
+      ],
+      "cves": [],
+      "id": "s1",
+      "section": "exploited",
+      "rank": 2,
+      "angle": "A new iOS exploit kit deployed on hacked websites raises immediate session-cookie theft and account-takeover risk for iPhone users."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "publishedAt": "2027-01-01T07:02:29.000Z",
+      "excerpt": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+      "canonicalUrl": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+      ],
+      "cves": [],
+      "id": "s5",
+      "section": "breaches",
+      "rank": 3,
+      "angle": "A cross-tenant authorization flaw in Foxit Admin Console led to customer credential access, making Entra app-secret revocation urgent."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "publishedAt": "2027-01-01T06:54:38.000Z",
+      "excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not",
+      "canonicalUrl": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+      ],
+      "cves": [],
+      "id": "s6",
+      "section": "breaches",
+      "rank": 4,
+      "angle": "An extended compromise of Zapier's analytics access exposed customer records and configuration data, with API keys and tokens at risk."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "publishedAt": "2027-01-01T11:20:28.000Z",
+      "excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and",
+      "canonicalUrl": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+      ],
+      "cves": [],
+      "id": "s3",
+      "section": "breaches",
+      "rank": 5,
+      "angle": "Malicious code pushed into nuclei-templates through ProjectDiscovery's AI agents shows how autonomous tooling can become a defender supply-chain risk."
+    },
+    {
+      "sourceId": "bleepingcomputer",
+      "sourceKind": "rss",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "publishedAt": "2026-12-31T20:56:54.000Z",
+      "excerpt": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+      "canonicalUrl": "https://bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks"
+      ],
+      "cves": [],
+      "id": "s9",
+      "section": "industry",
+      "rank": 6,
+      "angle": "Virginia's emergency declaration signals that AI-enabled cyberattacks are now driving state-level incident response and policy."
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "publishedAt": "2027-01-01T10:32:44.000Z",
+      "excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial",
+      "canonicalUrl": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+      ],
+      "cves": [],
+      "id": "s4",
+      "section": "breaches",
+      "rank": 7,
+      "angle": "Anthropic's two-year inadvertent sharing of chat and project titles with a fraud vendor highlights unresolved privacy risk in AI telemetry."
+    }
+  ],
+  "alsoCollected": [
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "publishedAt": "2027-01-01T11:30:00.000Z",
+      "excerpt": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and",
+      "canonicalUrl": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html"
+      ],
+      "cves": [],
+      "id": "s2"
+    },
+    {
+      "sourceId": "thehackernews",
+      "sourceKind": "rss",
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "publishedAt": "2027-01-01T02:03:26.000Z",
+      "excerpt": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are",
+      "canonicalUrl": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      ],
+      "cves": [],
+      "id": "s8"
+    },
+    {
+      "sourceId": "microsoft-security",
+      "sourceKind": "rss",
+      "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+      "publishedAt": "2026-12-31T20:00:00.000Z",
+      "excerpt": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
+      "canonicalUrl": "https://microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash",
+      "alsoCoveredBy": [],
+      "memberCanonicalUrls": [
+        "https://microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash"
+      ],
+      "cves": [],
+      "id": "s10"
+    }
+  ],
+  "usage": {
+    "model": "deepseek-v4-flash",
+    "promptCacheHitTokens": 1280,
+    "promptCacheMissTokens": 4456,
+    "outputTokens": 7298,
+    "estimatedCostUsd": 0.0026708640000000002
+  }
+}
